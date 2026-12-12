@@ -7,17 +7,18 @@ const M=ctx.Maof,ORIGIN=process.env.ORIGIN||'TLV',SITE=process.env.SITE_URL||'ht
 const now=new Date(process.env.DATE||Date.now());
 const day=Math.floor(now/864e5);
 const ym=M.plusMonths(1,now);
-const kinds=['season','beach','ski','city','honeymoon','family','anywhere'];
+const kinds=['season','beach','ski','city','honeymoon','family','anywhere','bike'];
 let kind=kinds[day%kinds.length];
 const mo=+ym.slice(5);
-if(kind==='ski'&&![12,1,2,3].includes(mo)&&![11,12,1,2].includes(mo-1))kind='season';
-const types={beach:['beach'],ski:['ski'],city:['city'],honeymoon:['romantic'],family:['family']}[kind]||[];
+if(kind==='ski'&&![12,1,2,3].includes(mo))kind='season';
+if(kind==='bike'&&![3,4,5,6,7,8,9,10].includes(mo))kind='season';
+const types={bike:['bike'],beach:['beach'],ski:['ski'],city:['city'],honeymoon:['romantic'],family:['family']}[kind]||[];
 const q=Object.assign(M.parse(''),{from:ORIGIN,month:ym,types,adults:1,nights:7,region:kind==='city'?'eu':null});
 let pool=M.suggest(q,12).filter(x=>{const v=M.verdict(x.d.c,q);return v&&v.lvl==='good';});
 if(!pool.length)pool=M.suggest(q,12);
 const pick=pool[day%pool.length].d,v=M.verdict(pick.c,q),p=M.price(q,pick.c);
 const mn=new Intl.DateTimeFormat('en-GB',{month:'long'}).format(new Date(2027,mo-1,15));
-const hook={season:`${pick.en} is calling in ${mn}`,beach:`Beach weather in ${pick.en}`,ski:`Fresh snow near ${pick.en}`,city:`${mn} city break: ${pick.en}`,honeymoon:`Honeymoon idea: ${pick.en}`,family:`Family trip: ${pick.en}`,anywhere:`Where to in ${mn}? ${pick.en}`}[kind];
+const hook={season:`${pick.en} is calling in ${mn}`,beach:`Beach weather in ${pick.en}`,ski:`Fresh snow near ${pick.en}`,city:`${mn} city break: ${pick.en}`,honeymoon:`Honeymoon idea: ${pick.en}`,family:`Family trip: ${pick.en}`,anywhere:`Where to in ${mn}? ${pick.en}`,bike:`Ride season near ${pick.en}`}[kind];
 const why=ctx.I18N['w_'+v.why][1],whyHe=ctx.I18N['w_'+v.why][0];
 const caption=[`✈️ ${hook}`,``,`🌡️ ${v.lo}°–${v.hi}°C in ${mn}. ${why}`,`💸 Round trip from about $${p.lo} per person (estimate).`,``,
  `Tell Aerivo your trip in your own words and compare Skyscanner, Google Flights, Kayak & more in one tap.`,`🔗 ${SITE}`,``,

@@ -20,6 +20,14 @@ t_usa:['ארצות הברית','USA','États-Unis','Estados Unidos','США','ا
 t_fe:['המזרח הרחוק','Far East','Asie','Asia','Азия','الشرق الأقصى','亚洲'],
 t_romantic:['ירח דבש','Honeymoon','Lune de miel','Luna de miel','Медовый месяц','شهر العسل','蜜月'],
 t_any:['הפתעה','Surprise me','Surprenez-moi','Sorpréndeme','Удивите меня','فاجئني','随便去哪儿'],
+t_bike:['אופניים','Cycling','Vélo','Ciclismo','Велосипед','دراجات','骑行'],
+s_bike:['פארקי אופניים, כביש ושבילים','Bike parks, road and trails','Bike parks, route et sentiers','Bike parks, carretera y senderos','Байк-парки, шоссе и тропы','حدائق دراجات وطرق ومسارات','山地公园、公路与步道'],
+bikeBtn:['מסלולי האופניים באזור','Nearby riding areas','Zones de vélo proches','Zonas para pedalear','Где кататься рядом','مناطق الدراجات القريبة','附近骑行地'],
+bikeT:['אזורי רכיבה ליד {c}','Riding areas near {c}','Où rouler près de {c}','Dónde pedalear cerca de {c}','Где кататься рядом с {c}','مناطق ركوب الدراجات قرب {c}','{c}附近的骑行地'],
+bikeS:['לכל אזור העונה שלו · זמן נסיעה משוער מהשדה','Each area has its own season · approx. drive from the airport','Chaque zone a sa saison · trajet approx. depuis l’aéroport','Cada zona tiene su temporada · trayecto aprox. desde el aeropuerto','У каждой зоны свой сезон · примерно от аэропорта','لكل منطقة موسمها · مدة القيادة التقريبية من المطار','各区域季节不同·距机场大约车程'],
+openM:['פתוח: {m}','Open: {m}','Ouvert : {m}','Abierto: {m}','Сезон: {m}','مفتوح: {m}','开放：{m}'],
+w_bike_good:['עונת הרכיבה פתוחה באזורים הסמוכים.','Riding season is open in nearby areas.','La saison vélo est ouverte à proximité.','La temporada de bici está abierta cerca.','Сезон катания открыт поблизости.','موسم ركوب الدراجات مفتوح في المناطق القريبة.','附近骑行季已开放。'],
+w_bike_closed:['מחוץ לעונת הרכיבה כאן: הפארקים סגורים או שמזג האוויר לא מתאים.','Outside the riding season here: parks are closed or the weather doesn’t suit.','Hors saison vélo ici : parcs fermés ou météo peu adaptée.','Fuera de temporada aquí: parques cerrados o clima poco adecuado.','Здесь не сезон: парки закрыты или погода не подходит.','خارج موسم الدراجات هنا: الحدائق مغلقة أو الطقس غير مناسب.','此时非骑行季：公园关闭或天气不宜。'],
 t_nature:['טבע','Nature','Nature','Naturaleza','Природа','طبيعة','自然'],
 t_party:['מסיבות','Party','Fête','Fiesta','Вечеринки','حفلات','派对'],
 t_family:['משפחות','Family','Famille','Familia','Семья','عائلة','家庭'],
@@ -146,6 +154,12 @@ footer:['Aerivo אינה סוכנות נסיעות. המחירים, הזמינו
 howT:['איך זה עובד','How it works','Comment ça marche','Cómo funciona','Как это работает','كيف يعمل','使用方法']
 };
 var TAGS={
+bikepark:['פארק אופניים עם רכבל','Lift-served bike park','Bike park avec remontées','Bike park con remontes','Байк-парк с подъёмниками','حديقة دراجات بالمصاعد','缆车山地公园'],huge:['אזור עצום','Huge area','Domaine immense','Zona enorme','Огромная зона','منطقة ضخمة','超大区域'],
+enduro:['אנדורו ושבילים טבעיים','Enduro & natural trails','Enduro et sentiers','Enduro y senderos','Эндуро и тропы','إندورو ومسارات طبيعية','耐力赛与天然小径'],road:['רכיבת כביש','Road cycling','Vélo de route','Ciclismo de carretera','Шоссе','دراجات الطريق','公路骑行'],
+gravel:['גראבל','Gravel','Gravel','Gravel','Грэвел','حصى','砾石路'],flow:['שבילי פלואו','Flow trails','Flow trails','Flow trails','Флоу-трейлы','مسارات انسيابية','流畅小径'],climbs:['עליות אגדיות','Legendary climbs','Cols mythiques','Puertos míticos','Легендарные подъёмы','صعود أسطوري','经典爬坡'],
+lake:['ליד אגם','By a lake','Au bord du lac','Junto al lago','У озера','بجانب بحيرة','湖畔'],sea:['ליד הים','By the sea','En bord de mer','Junto al mar','У моря','قرب البحر','海边'],worldcup:['מסלולי גביע עולם','World Cup tracks','Pistes de Coupe du monde','Pistas de Copa del Mundo','Трассы Кубка мира','مسارات كأس العالم','世界杯赛道'],
+ebike:['מתאים לאופניים חשמליים','E-bike friendly','Idéal VAE','Apto e-bike','Для электровелосипедов','مناسب للدراجات الكهربائية','适合电助力车'],flat:['מישורי וקל','Flat and easy','Plat et facile','Llano y fácil','Ровно и легко','مستوٍ وسهل','平坦轻松'],wine:['כרמים ויין','Vineyards & wine','Vignobles','Viñedos','Виноградники','كروم ونبيذ','葡萄园'],
+jumps:['קפיצות','Jump lines','Sauts','Saltos','Прыжки','قفزات','跳台'],city:['רכיבה עירונית','City riding','Vélo en ville','Bici urbana','Город','ركوب في المدينة','城市骑行'],
 big:['אזור סקי ענק','Huge ski area','Vaste domaine','Gran dominio','Огромная зона','منطقة واسعة','超大雪域'],family:['מתאים למשפחות','Family-friendly','Familial','Familiar','Для семей','مناسب للعائلات','适合家庭'],
 advanced:['למתקדמים','For advanced skiers','Pour skieurs confirmés','Para expertos','Для опытных','للمتقدمين','适合高手'],beginners:['למתחילים','Great for beginners','Idéal débutants','Para principiantes','Для новичков','للمبتدئين','适合新手'],
 nightlife:['חיי לילה ואפרה־סקי','Nightlife & après-ski','Après-ski animé','Après-ski y fiesta','Апре-ски','حياة ليلية','夜生活'],snow:['שלג אמין','Reliable snow','Neige fiable','Nieve fiable','Надёжный снег','ثلج مضمون','积雪稳定'],

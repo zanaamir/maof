@@ -30,7 +30,7 @@ for(const t of tests){
  for(const p of M.rank(q)){let u;try{u=p.url(q);new URL(u);}catch(x){u='ERR '+x.message;}
   if(/undefined|NaN|null|ERR/.test(u)){linkBad++;(fails.links=fails.links||[]).push({q:t.q,p:p.id,u});}}
  // סינון לפי סוג חופשה: כל היעדים המוצעים חייבים להתאים לסוג
- if(e.type&&!r.to&&!r.cands.length){const sg=M.suggest(r,8);all&=rec('typeFilter',sg.length>0&&sg.every(x=>x.d.t.includes(e.type)&&(e.type!=='ski'||M.SKI[x.d.c])&&(e.type!=='beach'||M.HOTELS[x.d.c])),t,sg.map(x=>x.d.c));
+ if(e.type&&!r.to&&!r.cands.length){const sg=M.suggest(r,8);all&=rec('typeFilter',sg.length>0&&sg.every(x=>x.d.t.includes(e.type)&&(e.type!=='ski'||M.SKI[x.d.c])&&(e.type!=='beach'||M.HOTELS[x.d.c])&&(e.type!=='bike'||M.BIKE[x.d.c])),t,sg.map(x=>x.d.c));
   const pool=M.typePool(r.types,r.region);all&=rec('dropdownFilter',pool.length>0&&pool.every(c=>M.DEST[c].t.includes(e.type)),t,pool);
   if(e.type==='beach')for(const x of sg){try{const u=new URL(M.bookingURL(x.d.c,Object.assign({adults:2},r)));all&=rec('bookingLink',u.searchParams.get('checkin')&&u.searchParams.getAll('age').length===(r.kids.length+r.infants)&&!/undefined|NaN|null/.test(u.href),t,u.href);}catch(z){all&=rec('bookingLink',false,t,z.message);}
    for(const h of M.HOTELS[x.d.c].h)all&=rec('hotelRatingLink',/^https:\/\/www\.google\.com\/maps\/search\/\?api=1&query=.+/.test(M.mapsURL(h[0]+' '+M.HOTELS[x.d.c].ss)),t,h[0]);}
@@ -40,7 +40,7 @@ for(const t of tests){
   const ok=!!v&&['good','ok','bad'].includes(v.lvl)&&v.lo<=v.hi&&c.hi===v.hi&&
    (v.why!=='beach_hot'||(v.hi>=26&&v.hi<=36&&!c.rain))&&(v.why!=='pleasant'||(v.hi>=16&&v.hi<32&&!c.rain))&&
    (v.why!=='cold'||v.hi<9)&&(v.why!=='beach_cold'||v.hi<23)&&(v.why!=='ski_peak'||M.SKI[r.to].peak.includes(mo))&&
-   (v.why!=='ski_closed'||!M.SKI[r.to].season.includes(mo))&&(v.why!=='rain'||c.rain)&&(v.lvl!=='good'||v.best.includes(mo));
+   (v.why!=='ski_closed'||!M.SKI[r.to].season.includes(mo))&&(v.why!=='bike_good'||M.BIKE[r.to].season.includes(mo))&&(v.why!=='bike_closed'||!M.BIKE[r.to].season.includes(mo))&&(v.why!=='rain'||c.rain)&&(v.lvl!=='good'||v.best.includes(mo));
   all&=rec('verdict',ok,t,v);
   const pr=M.price(r);all&=rec('priceRange',!!pr&&pr.lo>0&&pr.hi>pr.lo&&pr.cur==='USD'&&pr.hi<60000,t,pr);}
  // Google Flights: פענוח הקישור ובדיקה שהוא תואם לחיפוש

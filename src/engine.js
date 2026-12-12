@@ -155,6 +155,7 @@ var TYPES={
  nature:{he:'טבע וטרקים',w:['טבע','טרק','טרקים','טרקינג','הרים','הייקינג','נופים','תרמילאים','תרמילאי','מפלים','ג׳יפים','גיפים'],nights:10},
  romantic:{he:'רומנטי',w:['ירח דבש','רומנטי','רומנטית','זוגי','זוגית','יום נישואין','יום הולדת לאשתי','הצעת נישואין','honeymoon'],nights:6},
  party:{he:'מסיבות',w:['מסיבות','מסיבה','בילויים','רווקים','רווקות','מסיבת רווקים','מסיבת רווקות','חיי לילה','party'],nights:4},
+ bike:{he:'אופניים',w:['אופניים','אופני','גראבל','gravel','רכיבה','רכיבת','רכיבת שטח','רכיבת כביש','לרכוב','רוכבים','רוכב','מסלולי אופניים','мтб','маунтинбайк','вело','велотур','cyclisme','אופני הרים','אופני כביש','דאונהיל','אנדורו','bike park','biking','cycling','mtb','mountain bike','road bike','vélo','vtt','bicicleta','ciclismo','велосипед','велопрогулк','دراجات','دراجة','骑行','自行车','山地车'],nights:7},
  family:{he:'משפחתי',w:['משפחה','משפחתי','משפחתית','פארק שעשועים','פארקי שעשועים','עם הילדים','עם הקטנים','דיסני'],nights:6}
 };
 var ANY=['הפתעה','תפתיע','תפתיעו','לאן שזול','איפה שזול','לכל מקום','לא משנה לאן','כל יעד','הכי זול שיש','לאנשהו','לאן שהוא','anywhere','everywhere','לאן שיש מבצע','איפה שיש מבצע','לא אכפת לי לאן','כל מקום'];
@@ -241,6 +242,7 @@ var XW=[ // [regex source, replacement]
 ];
 function xlate(t){
  XL.forEach(function(p){t=t.replace(p[0],p[1]);});
+ t=t.replace(/(^|[^a-z])(in|during|for|early|late|mid) may(?![a-z])/g,'$1$2 במאי');
  XW.forEach(function(p){if(p[1]==='מ')return;t=t.replace(new RegExp('(^|[^a-zà-ÿа-яё])('+p[0]+')(?=$|[^a-zà-ÿа-яё])','gi'),function(m,a){return a+' '+p[1]+' ';});});
  return t.replace(/\s+/g,' ');
 }
@@ -285,6 +287,8 @@ function parse(input,now){
  if(regions.length)r.region=regions[0].g;
  // סוגים
  Object.keys(TYPES).forEach(function(k){if(has(w,TYPES[k].w))r.types.push(k);});
+ if(r.types.indexOf('bike')>=0)r.types=r.types.filter(function(x){return x!=='nature';});
+ if(r.types.indexOf('bike')>=0){if(/(כביש|road|route|carretera|шосс|طريق|公路|gravel|גראבל)/.test(w))r.bikeKind='road';else if(/(הרים|שטח|mtb|мтб|downhill|דאונהיל|אנדורו|enduro|bike ?park|vtt|горн|山地|ترابية)/.test(w))r.bikeKind='mtb';}
  if(r.types.indexOf('safari')<0&&r.region==='af'&&!r.to&&!r.cands.length&&!r.types.length)r.types.push('safari');
  if(has(w,ANY)&&!r.to&&!r.cands.length)r.anywhere=true;
  // מחלקה, ישיר, כיוון, כבודה
@@ -464,6 +468,26 @@ var SKI={
  TBS:{season:[12,1,2,3,4],peak:[1,2,3],r:[['גודאורי','2:00','מחירים נמוכים, שלג טוב ופריירייד','Gudauri ski resort'],['בקוריאני','3:00','משפחתי ושקט','Bakuriani ski resort']]},
  DEN:{season:[11,12,1,2,3,4],peak:[1,2,3],r:[['ברקנרידג׳','1:45','עיירת כורים מקסימה','Breckenridge Ski Resort'],['קיסטון','1:30','סקי לילה','Keystone Resort ski'],['ווייל','2:00','מהגדולים בצפון אמריקה','Vail Mountain'],['אספן','3:45','יוקרה, אפשר גם לטוס ישירות','Aspen Snowmass']]}
 };
+
+// אזורי רכיבה ליד כל שער: [שם, זמן נסיעה מהשדה, שם לחיפוש בגוגל, חודשי עונה, תגיות]
+var BIKE={
+ GVA:{r:[['מורזין–לה ז׳ה (פורט דו סולי)','1:15','Les Gets Bike Park',[6,7,8,9],['bikepark','huge','family']],['אבוריאז – פורט דו סולי','1:30','Avoriaz Bike Park',[7,8],['bikepark','jumps']],['ורבייה','2:00','Verbier Bike Park',[7,8,9],['enduro','views']]]},
+ GNB:{r:[['לה דז׳ אלפ','1:30','Les 2 Alpes Bike Park',[6,7,8],['bikepark','highalt']],['אלפ ד׳ואז','1:30','Alpe d’Huez Bike Park',[7,8],['enduro','huge']]]},
+ SZG:{r:[['לאוגאנג (Epic Bikepark)','1:15','Epic Bikepark Leogang',[5,6,7,8,9,10],['bikepark','worldcup']],['זלבאך–הינטרגלם','1:15','Saalbach Hinterglemm Bike Circus',[6,7,8,9,10],['huge','flow']]]},
+ INN:{r:[['זולדן (Bike Republic)','1:15','Bike Republic Sölden',[6,7,8,9],['bikepark','enduro']],['לאוגאנג','2:00','Epic Bikepark Leogang',[5,6,7,8,9,10],['bikepark','worldcup']]]},
+ ZRH:{r:[['לנצרהייד (Bike Kingdom)','1:45','Bike Kingdom Lenzerheide',[6,7,8,9,10],['bikepark','family']],['פלימס לאקס','1:45','Flims Laax bike trails',[6,7,8,9,10],['flow','views']],['דאבוס קלוסטרס','2:00','Davos Klosters mountain bike',[6,7,8,9],['enduro','huge']]]},
+ MIL:{r:[['ליביניו (Mottolino)','3:30','Mottolino Bike Park Livigno',[6,7,8,9],['bikepark','highalt']],['פינאלה ליגורה','2:30','Finale Ligure mountain bike',[3,4,5,9,10,11],['enduro','sea']]]},
+ VRN:{r:[['אגם גארדה – ריבה וטורבולה','1:00','Riva del Garda mountain bike',[3,4,5,6,9,10],['enduro','lake','ebike']],['ואל די סולה','2:30','Bike Park Val di Sole',[6,7,8,9],['bikepark','worldcup']]]},
+ NCE:{r:[['פינאלה ליגורה','2:30','Finale Ligure mountain bike',[3,4,5,9,10,11],['enduro','sea']],['קול דה לה מדון ועליות הריביירה','0:30','Col de la Madone',[3,4,5,6,9,10],['road','climbs']]]},
+ PMI:{r:[['הרי הטרמונטנה וסה קאלוברה','1:00','Sa Calobra',[3,4,5,9,10],['road','climbs']],['אלקודיה ופויינסה','1:00','Port de Pollença cycling',[2,3,4,5,9,10,11],['road','flat']]]},
+ TFS:{r:[['הר הטיידה','1:00','Mount Teide cycling',[11,12,1,2,3,4],['road','climbs','highalt']]]},
+ BCN:{r:[['ג׳ירונה','1:30','Girona cycling',[3,4,5,6,9,10,11],['road','gravel']]]},
+ SOF:{r:[['בנסקו','2:30','Bike Park Bansko',[6,7,8,9],['bikepark','value']]]},
+ DEN:{r:[['טרסל – וינטר פארק','1:30','Trestle Bike Park',[6,7,8,9],['bikepark','huge']]]},
+ VIE:{r:[['שביל הדנובה – עמק ואכאו','1:00','Danube Cycle Path Wachau',[5,6,7,8,9],['family','flat','wine']]]},
+ AMS:{r:[['אמסטרדם ושדות הצבעונים','0:30','Amsterdam bike tour',[4,5,6,7,8,9],['city','flat','family']]]}
+};
+Object.keys(BIKE).forEach(function(c){if(DEST[c]&&DEST[c].t.indexOf('bike')<0)DEST[c].t.push('bike');var u=[];BIKE[c].r.forEach(function(r){r[3].forEach(function(m){if(u.indexOf(m)<0)u.push(m);});});BIKE[c].season=u.sort(function(a,b){return a-b;});});
 // מלונות פופולריים ליעדי בטן גב: [שם, סגנון, אזור לחיפוש בבוקינג]
 var HOTELS={
  ETM:{ss:'Eilat',h:[['Dan Eilat','יוקרה על הטיילת'],['Isrotel Royal Beach','יוקרה, קרוב לחוף'],['Herods Palace Eilat','מתחם מלונות ובריכות'],['Isrotel King Solomon','משפחתי, הרבה פעילויות לילדים']]},
@@ -582,7 +606,9 @@ function verdict(code,q){
  var types=q.types||[],lvl,why,notes=[];
  var ski=types.indexOf('ski')>=0&&SKI[code];
  var beachy=types.indexOf('beach')>=0||(types.indexOf('romantic')>=0&&d.t.indexOf('beach')>=0)||(!types.length&&d.t[0]==='beach');
- if(ski){var k=SKI[code];if(k.season.indexOf(mo)<0){lvl='bad';why='ski_closed';}else if(k.peak.indexOf(mo)>=0){lvl='good';why='ski_peak';}else{lvl='ok';why='ski_edge';}}
+ var bk=types.indexOf('bike')>=0&&BIKE[code];
+ if(bk){lvl=BIKE[code].season.indexOf(mo)>=0?'good':'bad';why=lvl==='good'?'bike_good':'bike_closed';}
+ else if(ski){var k=SKI[code];if(k.season.indexOf(mo)<0){lvl='bad';why='ski_closed';}else if(k.peak.indexOf(mo)>=0){lvl='good';why='ski_peak';}else{lvl='ok';why='ski_edge';}}
  else if(types.indexOf('safari')>=0||d.t[0]==='safari'){if(d.m.indexOf(mo)>=0){lvl='good';why='safari_dry';}else{lvl=c.rain?'bad':'ok';why='safari_wet';}}
  else if(beachy){if(c.rain){lvl=c.hi>=26?'ok':'bad';why='rain';}else if(c.hi>=26&&c.hi<=36){lvl='good';why='beach_hot';}else if(c.hi>36){lvl='ok';why='very_hot';}else if(c.hi>=23){lvl='ok';why='beach_warm';}else{lvl='bad';why='beach_cold';}}
  else{if(c.rain){lvl='ok';why='rain';}else if(c.hi>=36){lvl='bad';why='very_hot';}else if(c.hi>=32){lvl='ok';why='hot';}else if(c.hi>=16){lvl='good';why='pleasant';}else if(c.hi>=9){lvl='ok';why='cool';}
@@ -593,6 +619,7 @@ function verdict(code,q){
  return {lvl:lvl,why:why,lo:c.lo,hi:c.hi,mo:mo,notes:notes,best:best};
 }
 function quick(code,q,m){var d=DEST[code],c=climate(code,m),types=q.types||[];
+ if(types.indexOf('bike')>=0&&BIKE[code])return BIKE[code].season.indexOf(m)>=0?'good':'x';
  if(types.indexOf('ski')>=0&&SKI[code])return SKI[code].peak.indexOf(m)>=0?'good':'x';
  if(types.indexOf('safari')>=0||d.t[0]==='safari')return d.m.indexOf(m)>=0?'good':'x';
  var beachy=types.indexOf('beach')>=0||(types.indexOf('romantic')>=0&&d.t.indexOf('beach')>=0)||(!types.length&&d.t[0]==='beach');
@@ -624,6 +651,7 @@ function typePool(types,region){
  return Object.keys(DEST).filter(function(c){var d=DEST[c];
   if(core.indexOf('ski')>=0&&!SKI[c])return false;
   if(core.indexOf('beach')>=0&&!HOTELS[c])return false;
+  if(core.indexOf('bike')>=0&&!BIKE[c])return false;
   if(!core.every(function(t){return d.t.indexOf(t)>=0;}))return false;
   if(region&&!(d.r===region||(region==='eu'&&d.r==='med')))return false;
   return true;});
@@ -650,6 +678,7 @@ function suggest(q,n){
   var hh=hours(q.from||'TLV',d.c);if(q.maxH){if(hh<=q.maxH)s+=2;else s-=10;}
   if(d.dir&&(q.from||'TLV')==='TLV'){s+=1;}
   if(fam&&hh<=5)s+=1;
+  if(q.bikeKind&&BIKE[d.c]){var want=q.bikeKind==='road'?['road','gravel']:['bikepark','enduro','flow'];if(BIKE[d.c].r.some(function(r){return r[4].some(function(x){return want.indexOf(x)>=0;});}))s+=5;}
   if(fam&&d.t.indexOf('family')>=0)s+=1.5;
   if(q.direct&&!d.dir&&(q.from||'TLV')==='TLV')s-=4;
   if(d.c==='ETM'&&(q.types||[]).indexOf('beach')<0)s-=5;
@@ -755,6 +784,6 @@ function validate(q){
  return e;
 }
 function plusMonths(n,now){var t=today(now),d=mk(t.getFullYear(),t.getMonth()+1+n,1);return d.getFullYear()+'-'+pad(d.getMonth()+1);}
-return {plusMonths:plusMonths,ORIG:ORIG,place:place,cname:cname,hours:hours,distKm:distKm,price:price,climate:climate,LANGS:LANGS,xlate:xlate,HOTELS:HOTELS,typePool:typePool,mapsURL:mapsURL,bookingURL:bookingURL,SKI:SKI,verdict:verdict,gTfs:gTfs,DEST:DEST,REG:REG,TYPES:TYPES,HOL:HOL,MN:MNAMES,parse:parse,suggest:suggest,PROV:PROV,rank:rank,dates:dates,validate:validate,iso:iso,pd:pd,add:add,diff:diff,today:today,norm:norm};
+return {BIKE:BIKE,plusMonths:plusMonths,ORIG:ORIG,place:place,cname:cname,hours:hours,distKm:distKm,price:price,climate:climate,LANGS:LANGS,xlate:xlate,HOTELS:HOTELS,typePool:typePool,mapsURL:mapsURL,bookingURL:bookingURL,SKI:SKI,verdict:verdict,gTfs:gTfs,DEST:DEST,REG:REG,TYPES:TYPES,HOL:HOL,MN:MNAMES,parse:parse,suggest:suggest,PROV:PROV,rank:rank,dates:dates,validate:validate,iso:iso,pd:pd,add:add,diff:diff,today:today,norm:norm};
 })();
 if(typeof module!=='undefined')module.exports=Maof;

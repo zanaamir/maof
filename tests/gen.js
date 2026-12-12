@@ -20,7 +20,7 @@ module.exports=function(seed,N){
    if(['הודו','מרוקו','טנזניה','גאורגיה','גרוזיה'].includes(name)){name=d.he;}
    exp.to=c;parts.push(pick(['ל','ל','ל-',' ל ','טיסה ל','לטוס ל','חופשה ב','טיול ל'])+name);}
   else if(dmode==='group'){const g=pick(['יוון','איטליה','ספרד','תאילנד','טורקיה','פורטוגל','קפריסין','בולגריה','האלפים']);exp.group=g;parts.push(pick(['ל','ב','טיול ב','חופשה ב'])+g);}
-  else if(dmode==='type'){const t=pick(['ski','beach','city','safari','nature','romantic','party']);exp.type=t;parts.push(pick(M.TYPES[t].w.filter(w=>!/[a-z]/.test(w)&&w.length>2)));}
+  else if(dmode==='type'){const t=pick(['ski','beach','city','safari','nature','romantic','party','bike']);exp.type=t;parts.push(pick(M.TYPES[t].w.filter(w=>!/[a-z]/.test(w)&&w.length>2)));}
   else if(dmode==='region'){const rg=pick([['אירופה','eu'],['המזרח הרחוק','fe'],['אפריקה','af'],['ארה״ב','usa'],['ארצות הברית','usa'],['דרום אמריקה','sa']]);exp.region=rg[1];parts.push(pick(['טיול ב','טיול ל','לטוס ל','חופשה ב'])+rg[0]);}
   else {exp.anywhere=true;parts.push(pick(['לאן שזול','הפתעה','לא משנה לאן','לכל מקום','איפה שזול']));}
   // נוסעים
