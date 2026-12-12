@@ -34,7 +34,7 @@ button,input,select{font:inherit;color:inherit}a{color:inherit}
 .lang{margin-inline-start:auto;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:8px 10px;min-height:42px;font-weight:700;font-size:15px}
 </style>
 <header class="top"><div class="wrap bar">
- <a class="logo" href="#top" aria-label="Aerivo"><svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#2E2238"/><path d="M13.5 36 22.6 12.5M25.4 12.5 34.5 36" stroke="#FFF8F2" stroke-width="5.5" stroke-linecap="round" fill="none"/><g fill="#F2A541"><circle cx="18.4" cy="27.6" r="1.9"/><circle cx="24" cy="26.2" r="1.9"/><circle cx="29.6" cy="27.6" r="1.9"/></g><path d="M24 3 28.4 12.2 24 10.2 19.6 12.2Z" fill="#E06C4F" transform="rotate(35 24 9)"/></svg><b>aerivo</b></a>
+ <a class="logo" href="#top" onclick="if(document.body.classList.contains('inplan')){event.preventDefault();goHome();}" aria-label="Aerivo"><svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#2E2238"/><path d="M13.5 36 22.6 12.5M25.4 12.5 34.5 36" stroke="#FFF8F2" stroke-width="5.5" stroke-linecap="round" fill="none"/><g fill="#F2A541"><circle cx="18.4" cy="27.6" r="1.9"/><circle cx="24" cy="26.2" r="1.9"/><circle cx="29.6" cy="27.6" r="1.9"/></g><path d="M24 3 28.4 12.2 24 10.2 19.6 12.2Z" fill="#E06C4F" transform="rotate(35 24 9)"/></svg><b>aerivo</b></a>
  <select class="lang" id="lang" aria-label="Language"></select>
 </div></header>
 
@@ -91,10 +91,32 @@ button,input,select{font:inherit;color:inherit}a{color:inherit}
 .ages{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-weight:700;font-size:14px}
 .ages select{border:2px solid var(--line);border-radius:10px;padding:6px;min-height:44px;background:var(--bg);font-size:16px}
 .warn{background:light-dark(#fff1d6,#3a2f1c);color:light-dark(#6b4800,#ffd98a);border-radius:14px;padding:10px 14px;font-weight:500;margin-top:12px}
+body.inplan .hero,body.inplan .trust,body.inplan .how,body.inplan .faqs{display:none}
+.prog{display:flex;align-items:center;gap:10px;padding:10px 0 2px}
+.back{border:0;background:var(--soft);color:var(--ink);border-radius:12px;min-height:44px;padding:0 14px;font-weight:800;font-size:15.5px;cursor:pointer;white-space:nowrap}
+.dots{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.dots i{font-style:normal;font-size:12.5px;font-weight:700;color:var(--mute);text-align:center;padding-top:7px;border-top:5px solid var(--line);border-radius:2px}
+.dots i.done{border-color:var(--teal);color:var(--teal)}.dots i.cur{border-color:var(--terra);color:var(--ink)}
+.qh{font-size:clamp(27px,5vw,36px);margin:14px 0 4px}
+.qs{color:var(--mute);font-size:15.5px;margin-bottom:12px;font-weight:500}
+.bigc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.bigc button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;min-height:62px;padding:10px;font-weight:800;font-size:17px;cursor:pointer;line-height:1.2}
+.bigc button small{display:block;font-weight:500;font-size:13px;color:var(--mute);margin-top:2px}
+.bigc button:hover,.big button.on{border-color:var(--terra);background:var(--terra);color:#fff}.bigc button:hover small,.bigc button.on small{color:#fff}
+.bigc button.wide{grid-column:1/-1;min-height:52px;background:none}
+.sub2{font-weight:800;font-size:16px;margin:18px 0 8px}
+.agesB{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.agesB label{display:flex;flex-direction:column;gap:5px;font-weight:800;font-size:16px}.agesB select{border:2px solid var(--line);border-radius:14px;min-height:56px;font-size:20px;font-weight:800;padding:0 12px;background:var(--card);color:var(--ink)}
+.cont{display:flex;justify-content:center;align-items:center;gap:10px;width:100%;margin-top:16px;border:0;background:var(--terra);color:#fff;border-radius:16px;min-height:58px;font-weight:900;font-size:19px;cursor:pointer}
+.dc{cursor:pointer;transition:border-color .12s,transform .12s}.dc:hover{border-color:var(--terra);transform:translateY(-2px)}
+.bdg{align-items:flex-start}.bdg .b{line-height:1.5}
+.dc .lk{align-self:flex-start;border:0;background:none;color:var(--teal);font-weight:700;font-size:14.5px;padding:4px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.tz{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;margin-top:16px}
+.tz h3{font-size:19px;margin-bottom:6px}
+.tz ol{margin:0 0 10px;padding-inline-start:22px;font-weight:600;line-height:1.6}
 </style>
 <section id="plan" class="hid" aria-live="polite">
  <div class="sum"><div class="wrap"><div class="sumt" id="sumt"></div><button class="edit" id="editBtn" type="button"></button></div></div>
- <div class="wrap" id="planIn"></div>
+ <div class="wrap" id="prog"></div><div class="wrap" id="planIn"></div>
 </section>
 
 <style>
@@ -177,7 +199,6 @@ button,input,select{font:inherit;color:inherit}a{color:inherit}
 <div class="modal hid" id="info" role="dialog" aria-modal="true"><div class="mbox" id="infoBox"></div></div>
 
 <style>
-.good{padding:8px 0 22px}
 .trust{background:var(--plum);color:#fff8f2;padding:16px 0;font-weight:500;font-size:16px}
 .how{padding:26px 0}.how h2,.faqs h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px}
 .hw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -255,9 +276,12 @@ function start(r,typeKey){S=r;S.lang=L;S.typeKey=typeKey||null;
  if(!r._fromSet&&r.from==='TLV'&&!/(תל אביב|tel aviv|נתבג|ישראל)/i.test(r._raw||''))S.from=defOrigin();
  if(S.adults==null){S.adults=2;S.askPax=true;}
  S.askKids=S.kidsAgeUnknown>0;S.showAll=false;
- $('#plan').classList.remove('hid');renderPlan();
- setTimeout(()=>$('#plan').scrollIntoView({block:'start'}),30);
- if(S.to)setTimeout(autoInfo,450);}
+ HIST=[];document.body.classList.add('inplan');$('#plan').classList.remove('hid');renderPlan();
+ setTimeout(()=>window.scrollTo(0,0),30);}
+let HIST=[];
+function push(){HIST.push(JSON.stringify(S));}
+function goBack(){if(HIST.length){S=JSON.parse(HIST.pop());renderPlan();window.scrollTo(0,0);}else goHome();}
+function goHome(){document.body.classList.remove('inplan');$('#plan').classList.add('hid');$('#stick').classList.remove('on');S=null;window.scrollTo(0,0);}
 $('#sform').addEventListener('submit',e=>{e.preventDefault();const v=$('#q').value.trim();if(!v){$('#q').focus();return;}const r=M.parse(v);r._raw=v;start(r);});
 $('#ex').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('#q').value=b.textContent;const r=M.parse(b.textContent);r._raw=b.textContent;start(r);}});
 $('#tiles').addEventListener('click',e=>{const b=e.target.closest('[data-type]');if(!b)return;const k=b.dataset.type;const r=M.parse('');
@@ -273,34 +297,38 @@ function renderSum(){const w=whenTxt();
  $('#sumt').innerHTML=`${esc(cn(S.from))} ${arrow()} ${esc(whereTxt())}<small>${esc(w||t('notSet'))} · ${esc(whoTxt())}${S.cabin!=='economy'?' · '+esc(t('c_'+S.cabin)):''}${S.bags?' · 23kg':''}</small>`;}
 
 // ---------- גוף התכנון
-function renderPlan(){S.lang=L;renderSum();const o=[];
- const missWhen=!S.dep&&!S.month;
- if(missWhen)o.push(`<div class="qc"><h3>${esc(t('whenQ'))}</h3><div class="chips" data-q="when">${quickWhen()}</div></div>`);
- if(S.askPax||S.askKids)o.push(`<div class="qc"><h3>${esc(S.askPax?t('whoQ'):t('kidAge'))}</h3>${paxHTML()}<div class="chips" style="margin-top:10px"><button type="button" class="on" data-pax-done="1">${esc(t('done'))}</button></div></div>`);
- o.push(warns());
- if(!S.to&&!S.anywhere){
+function stepOf(){if(!S.dep&&!S.month)return 0;if(S.askPax||S.askKids)return 1;if(!S.to&&!S.anywhere)return 2;return 3;}
+function renderProg(cur){const lb=[t('stWhen'),t('stWho'),t('stWhere'),t('stGo')];
+ $('#prog').innerHTML=`<div class="prog"><button type="button" class="back" id="backBtn">${L==='he'||L==='ar'?'→':'←'} ${esc(t('back'))}</button><div class="dots">${lb.map((x,i)=>`<i class="${i<cur?'done':i===cur?'cur':''}">${esc(x)}</i>`).join('')}</div></div>`;}
+function renderPlan(){S.lang=L;renderSum();const o=[],cur=stepOf();renderProg(cur);
+ if(cur===0){o.push(`<h2 class="qh">${esc(t('whenQ'))}</h2><div class="qs">${esc(t('whenS'))}</div><div class="bigc" data-q="when">${quickWhen()}</div>`);}
+ else if(cur===1){o.push(`<h2 class="qh">${esc(S.askPax?t('whoQ'):t('kidAge'))}</h2>`);
+  if(S.askPax)o.push(`<div class="bigc">${[[1,0,t('pSolo')],[2,0,t('pCouple')],[2,1,t('pC1')],[2,2,t('pC2')]].map(x=>`<button type="button" data-pre="${x[0]},${x[1]}"${S.adults===x[0]&&S.kids.length===x[1]&&!S.infants?' class="on"':''}>${esc(x[2])}</button>`).join('')}</div><div class="sub2">${esc(t('pExact'))}</div>`);
+  o.push((S.askPax?paxHTML():agesHTML())+warns()+`<button type="button" class="cont" data-pax-done="1">${esc(t('cont'))} ${arrow()}</button>`);}
+ else if(cur===2){
   const n=S.showAll?12:5,sug=M.suggest(S,S.cands.length||12);
   const title=S.cands.length?t('sugCands'):(S.types.length||S.region)?t('sugType'):t('sugIdeas');
-  o.push(`<h2 class="sh">${esc(title)}</h2><div class="dests">${sug.slice(0,n).map(destCard).join('')}</div>`);
+  o.push(`<h2 class="qh">${esc(title)}</h2><div class="qs">${esc(t('pickS'))}</div><div class="dests">${sug.slice(0,n).map(destCard).join('')}</div>`);
   if(sug.length>n)o.push(`<div class="tools"><button type="button" class="sec" data-more="1">${esc(t('more'))}</button></div>`);
- } else results(o);
+ } else{o.push(warns());results(o);}
  $('#planIn').innerHTML=o.join('');stickSet();
 }
 function quickWhen(){const o=[['m',M.plusMonths(1),t('nextMonth')],['m',M.plusMonths(2),t('in2')],['m',M.plusMonths(3),t('in3')]];
  const today=M.iso(M.today());
  if(L==='he')M.HOL.forEach(h=>{if(h.month||h.f>today)o.push(['h',h.he,h.he]);});
  else{o.push(['r','2027-07-01|2027-07-31',ymName('2027-07')]);if(L==='zh')o.push(['d','2027-02-04|2027-02-11','春节 2027']);}
- return o.slice(0,8).map(x=>`<button type="button" data-qw="${esc(x[0]+':'+x[1])}">${esc(x[2])}</button>`).join('')+`<button type="button" data-qw="x:">${esc(t('exact'))}</button>`;}
+ return o.slice(0,7).map(x=>`<button type="button" data-qw="${esc(x[0]+':'+x[1])}">${esc(x[2])}${x[0]==='m'?`<small>${esc(ymName(x[1]))}</small>`:''}</button>`).join('')+`<button type="button" class="wide" data-qw="x:">📅 ${esc(t('exact'))}</button>`;}
 function paxHTML(){const stp=(k,v,l)=>`<div class="st">${esc(l)}<div class="stp"><button type="button" data-st="${k}" data-d="-1" aria-label="−">−</button><b>${v}</b><button type="button" data-st="${k}" data-d="1" aria-label="+">+</button></div></div>`;
  return `<div class="steps">${stp('adults',S.adults,t('adults'))}${stp('kids',S.kids.length,t('kids'))}${stp('infants',S.infants,t('infants'))}</div>${S.kids.length?`<div class="ages">${esc(t('kidAge'))} ${S.kids.map((a,i)=>`<select data-age="${i}" aria-label="${i+1}">${Array.from({length:16},(_,k)=>k+2).map(v=>`<option${v===a?' selected':''}>${v}</option>`).join('')}</select>`).join('')}</div>`:''}`;}
+function agesHTML(){return `<div class="qs">${esc(t('agesS'))}</div><div class="agesB">${S.kids.map((a,i)=>`<label>${esc(t('kidN',{n:String(i+1)}))}<select data-age="${i}">${Array.from({length:16},(_,k)=>k+2).map(v=>`<option${v===a?' selected':''}>${v}</option>`).join('')}</select></label>`).join('')}</div>`;}
 function warns(){const w=[],tot=S.adults+S.kids.length+S.infants;
  if(tot>9)w.push(t('e_tooMany'));if(S.infants>S.adults)w.push(t('e_inf'));if(S.dep&&S.ret&&S.ret<S.dep)w.push(t('e_ret'));if(S.dep&&S.dep<M.iso(M.today()))w.push(t('e_past'));
  return w.map(x=>`<div class="warn">${esc(x)}</div>`).join('');}
 function vBadge(c){const v=M.verdict(c,S);return v?`<span class="b ${v.lvl}">${esc(t('b_'+v.lvl))}</span>`:'';}
 function ppFrom(c){const p=M.price(Object.assign({},S,{adults:1,kids:[],infants:0,bags:false}),c);return p?usd(p.lo):'';}
 function destCard(x){const d=x.d,h=M.hours(S.from,d.c);
- const extra=(S.types.includes('ski')&&M.SKI[d.c]?`<button type="button" class="sec" data-ski="${d.c}">${esc(t('skiBtn'))}</button>`:'')+(S.types.includes('bike')&&M.BIKE[d.c]?`<button type="button" class="sec" data-bike="${d.c}">${esc(t('bikeBtn'))}</button>`:'')+(S.types.includes('beach')&&M.HOTELS[d.c]?`<button type="button" class="sec" data-hot="${d.c}">${esc(t('hotBtn'))}</button>`:'');
- return `<div class="dc"><h3>${esc(cn(d.c))}</h3><div class="meta">${esc(country(d.iso))} · ${esc(t('hrs',{h:String(h)}))}</div>
+ const extra=(S.types.includes('ski')&&M.SKI[d.c]?`<button type="button" class="lk" data-ski="${d.c}">${esc(t('skiBtn'))}</button>`:'')+(S.types.includes('bike')&&M.BIKE[d.c]?`<button type="button" class="lk" data-bike="${d.c}">${esc(t('bikeBtn'))}</button>`:'')+(S.types.includes('beach')&&M.HOTELS[d.c]?`<button type="button" class="lk" data-hot="${d.c}">${esc(t('hotBtn'))}</button>`:'');
+ return `<div class="dc" data-pick="${d.c}"><h3>${esc(cn(d.c))}</h3><div class="meta">${esc(country(d.iso))} · ${esc(t('hrs',{h:String(h)}))}</div>
  <div class="bdg">${vBadge(d.c)}${S.from==='TLV'&&d.dir?`<span class="b">${esc(t('directB'))}</span>`:''}</div>
  <div class="pp">${esc(t('fromPP',{p:ppFrom(d.c)}))} <small>(${esc(t('estimate'))})</small></div>${extra}
  <button type="button" class="pick" data-pick="${d.c}">${esc(t('pickD',{c:cn(d.c)}))} ${arrow()}</button></div>`;}
@@ -322,15 +350,19 @@ function results(o){
   if(v){vh=`<div class="v v-${v.lvl}"><h3><span class="ico">${v.lvl==='good'?'✓':v.lvl==='ok'?'~':'!'}</span>${esc(t('v_'+v.lvl))}</h3><p>${esc(tempTxt({m:mon(v.mo),c:cn(S.to),lo:v.lo,hi:v.hi}))} ${esc(t('w_'+v.why))}</p>${v.lvl!=='good'&&v.best.length?`<p class="n">${esc(t('bestM',{m:v.best.map(mon).join(', ')}))}</p>`:''}${v.notes.map(n=>`<p class="n">${esc(t('n_'+n))}</p>`).join('')}</div>`;}
   const pc=p?`<div class="v price"><h3>${esc(t('priceT'))}</h3><span class="big">${usd(p.lo)}–${usd(p.hi)}</span><p>${esc(S.oneway?t('oneway'):t('priceRT'))}${S.bags?' · '+esc(t('priceBag')):''}</p><p class="n">${esc(t('priceN'))}</p></div>`:'';
   o.push(`<div class="vcard">${vh||''}${pc}</div>`);
-  const k=[];if(M.SKI[S.to]&&(S.types.includes('ski')||M.DEST[S.to].t.includes('ski')))k.push(`<button type="button" class="sec" data-ski="${S.to}">${esc(t('skiBtn'))}</button>`);
-  if(M.BIKE[S.to]&&S.types.includes('bike'))k.push(`<button type="button" class="sec" data-bike="${S.to}">${esc(t('bikeBtn'))}</button>`);
-  if(M.HOTELS[S.to])k.push(`<button type="button" class="sec" data-hot="${S.to}">${esc(t('hotBtn'))}</button>`);
-  if(k.length)o.push(`<div class="tools">${k.join('')}</div>`);
+  o.push(teaser());
  }
  o.push(`<div class="tools">${S.to?`<button type="button" class="sec" data-change="1">${esc(t('changeDest'))}</button>`:''}<button type="button" class="sec" data-copy="1">${esc(t('copyAll'))}</button></div>`);
 }
 
 
+// המלצות באתר היעד – כרטיס בתוך הדף במקום חלון קופץ
+function teaser(){const c=S.to;let ttl,names,btn,at;
+ if(S.types.includes('bike')&&M.BIKE[c]){ttl=t('bikeT',{c:cn(c)});names=M.BIKE[c].r.map(r=>L==='he'?r[0]:r[2].replace(/ (mountain bike|cycling|bike trails|bike tour)$/i,''));btn=t('bikeBtn');at='data-bike';}
+ else if(M.SKI[c]&&(S.types.includes('ski')||M.DEST[c].t.includes('ski'))){ttl=t('skiT',{c:cn(c)});names=M.SKI[c].r.map(r=>L==='he'?r[0]:r[3].replace(/ (ski|ski resort|ski area|Resort ski)$/i,''));btn=t('skiBtn');at='data-ski';}
+ else if(M.HOTELS[c]){ttl=t('hotT',{c:cn(c)});names=M.HOTELS[c].h.map(h=>h[0]);btn=t('hotBtn');at='data-hot';}
+ else return '';
+ return `<div class="tz"><h3>${esc(ttl)}</h3><ol>${names.slice(0,3).map(n=>`<li>${esc(n)}</li>`).join('')}</ol><button type="button" class="sec" ${at}="${c}">${esc(btn)} ${arrow()}</button></div>`;}
 // כפתור צף בתחתית המסך: מופיע כשכרטיס האתר המומלץ לא נראה
 let stIO=null;
 function stickSet(){const m=$('#planIn [data-main]'),st=$('#stick');if(stIO)stIO.disconnect();
@@ -338,21 +370,23 @@ function stickSet(){const m=$('#planIn [data-main]'),st=$('#stick');if(stIO)stIO
  $('#stickA').href=m.href;$('#stickA').innerHTML=esc(m.querySelector('b').textContent)+' '+arrow();
  stIO=new IntersectionObserver(es=>{const e=es[0];const below=e.boundingClientRect.top>window.innerHeight;st.classList.toggle('on',!e.isIntersecting&&!below&&!$('#plan').classList.contains('hid'));});stIO.observe(m);}
 // ---------- אירועים בגוף התכנון
+$('#prog').addEventListener('click',e=>{if(e.target.closest('#backBtn'))goBack();});
 $('#planIn').addEventListener('click',e=>{
- const g=e.target.closest('[data-qw]');if(g){const [k,v]=g.dataset.qw.split(/:(.*)/s);
+ const pre=e.target.closest('[data-pre]');if(pre){const [a,k]=pre.dataset.pre.split(',').map(Number);push();S.adults=a;S.infants=0;S.kids=Array(k).fill(8);S.kidsAgeUnknown=k;S.askPax=false;S.askKids=k>0;renderPlan();window.scrollTo(0,0);return;}
+ const g=e.target.closest('[data-qw]');if(g){const [k,v]=g.dataset.qw.split(/:(.*)/s);push();
   if(k==='m'){S.month=v;S.dep=null;S.ret=null;S.nights=S.nights||7;}
   else if(k==='h'){const h=M.HOL.find(x=>x.he===v);S.holiday=h.he;if(h.month){S.month=h.month;S.dep=null;}else{S.dep=h.f;S.ret=h.t;S.month=null;S.nights=M.diff(h.f,h.t);}}
   else if(k==='r'||k==='d'){const [a,b]=v.split('|');if(k==='r'){S.month=a.slice(0,7);S.dep=null;}else{S.dep=a;S.ret=b;S.month=null;S.nights=M.diff(a,b);}}
   else{const w=M.dates(S);S.dep=w.dep;S.ret=w.ret;S.month=null;renderPlan();openSheet();return;}
-  renderPlan();return;}
+  renderPlan();window.scrollTo(0,0);return;}
  const st=e.target.closest('[data-st]');if(st){step(st.dataset.st,+st.dataset.d);renderPlan();return;}
- if(e.target.closest('[data-pax-done]')){S.askPax=false;S.askKids=false;renderPlan();return;}
+ if(e.target.closest('[data-pax-done]')){push();S.askPax=false;S.askKids=false;renderPlan();window.scrollTo(0,0);return;}
  const sk=e.target.closest('[data-ski]');if(sk){openSki(sk.dataset.ski);return;}
  const ht=e.target.closest('[data-hot]');if(ht){openHot(ht.dataset.hot);return;}
  const bk=e.target.closest('[data-bike]');if(bk){openBike(bk.dataset.bike);return;}
- const p=e.target.closest('[data-pick]');if(p){S.to=p.dataset.pick;S.anywhere=false;renderPlan();$('#plan').scrollIntoView({block:'start'});autoInfo();return;}
+ const p=e.target.closest('[data-pick]');if(p){push();S.to=p.dataset.pick;S.anywhere=false;renderPlan();window.scrollTo(0,0);return;}
  if(e.target.closest('[data-more]')){S.showAll=true;renderPlan();return;}
- if(e.target.closest('[data-change]')){S.to=null;renderPlan();return;}
+ if(e.target.closest('[data-change]')){push();S.to=null;renderPlan();window.scrollTo(0,0);return;}
  const c=e.target.closest('[data-copy]');if(c){const txt=M.rank(S).map(p=>p.name+': '+p.url(S)).join('\n');
   try{navigator.clipboard.writeText(txt).then(()=>{c.textContent=t('copied');},()=>{});}catch(x){}}
 });
@@ -381,7 +415,7 @@ function openSheet(){const all=Object.keys(M.DEST).concat(Object.keys(M.ORIG)).f
  <button type="button" class="mdone" id="eDone">${esc(t('done'))}</button>`;
  $('#sheet').classList.remove('hid');}
 $('#sheet').addEventListener('click',e=>{
- if(e.target.id==='sheet'||e.target.id==='eDone'){$('#sheet').classList.add('hid');S.askPax=false;renderPlan();if(e.target.id==='eDone'&&S.to)autoInfo();return;}
+ if(e.target.id==='sheet'||e.target.id==='eDone'){$('#sheet').classList.add('hid');S.askPax=false;renderPlan();return;}
  const m=e.target.closest('[data-m]');if(m){if(m.dataset.m==='m'){S.month=S.month||(S.dep?S.dep.slice(0,7):M.plusMonths(1));S.dep=null;S.ret=null;S.nights=S.nights||7;}else if(!S.dep){const w=M.dates(S);S.dep=w.dep;S.ret=w.ret;S.month=null;}openSheet();return;}
  const st=e.target.closest('[data-st]');if(st){step(st.dataset.st,+st.dataset.d);openSheet();renderPlan();}
 });
