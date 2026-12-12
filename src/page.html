@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מעוף — חיפוש טיסות חכם</title>
+<meta name="claude:search" content="Hebrew flight search and comparison site called Maof. Type a trip in your own words, pick a vacation type such as ski, beach, Europe, Africa or USA, or use an exact form; the site works out destination, dates and passengers and opens ready-filled searches on Skyscanner, Google Flights, Kayak, Momondo and Expedia. Warm coral sunset poster look with a sun, plane and sea illustration.">
+<meta name="description" content="מעוף: כותבים לאן ומתי במילים שלכם, ומקבלים חיפוש מוכן בכל אתרי השוואת הטיסות המובילים — עם תאריכים, נוסעים וגילאי ילדים.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800;900&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sun:light-dark(#df6d52,#ec8a70);--sunh:light-dark(#c95a40,#f29d86);--sun2:#f0a38a;--gold:#f2b860;--sea:#5a9e9a;--ink:light-dark(#2e2536,#f4ece6);--bg:light-dark(#fffaf6,#1b1720);--card:light-dark(#ffffff,#25202b);--soft:light-dark(#fbeee5,#2f2836);--line:light-dark(#f0e1d6,#3d3445);--mute:light-dark(#76687a,#b8abb9);--hero:light-dark(#fbe1d1,#2a2330);--onhero:light-dark(#2e2536,#f4ece6);--seaink:light-dark(#3d7f7b,#8fd0cb);--band:light-dark(#3a3245,#14111a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Heebo,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.r{font-family:Rubik,Heebo,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--hero);color:var(--onhero)}
+.nav{display:flex;align-items:center;gap:14px;padding:10px 16px;max-width:1240px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand b{font:900 30px/1 Rubik,sans-serif;letter-spacing:-.5px}
+.brand small{display:block;font:500 12px/1 Heebo;opacity:.85;margin-top:3px}
+.nav nav{margin-inline-start:auto;display:flex;gap:4px;flex-wrap:wrap}
+.nav nav a{text-decoration:none;font-weight:700;padding:8px 12px;border-radius:999px}
+.nav nav a:hover{background:rgba(255,255,255,.5)}
+@media(max-width:700px){.nav nav{display:none}}
+</style>
+<header class="top">
+ <div class="nav">
+  <a class="brand" href="#top" aria-label="מעוף — עמוד ראשי">
+   <svg width="46" height="46" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#3a3245"/><circle cx="40" cy="25" r="12" fill="#f6c27a"/><path d="M8 47c14-2 28-10 42-26" fill="none" stroke="#ec8a70" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 7"/><path d="M50 14 30 33l7 2 3 8 4-11 11-4z" fill="#fff"/><path d="M37 35l13-17" stroke="#3a3245" stroke-width="1.6"/></svg>
+   <span><b>מעוף</b><small>חיפוש טיסות חכם</small></span>
+  </a>
+  <nav aria-label="ניווט"><a href="#search">חיפוש</a><a href="#types">סוגי חופשה</a><a href="#how">איך זה עובד</a><a href="#faq">שאלות</a></nav>
+ </div>
+</header>
+
+<style>
+.hero{background:var(--hero);color:var(--onhero);padding:8px 0 26px;position:relative}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:18px;align-items:center}
+.hero h1{font-size:clamp(40px,7vw,72px);font-weight:900;letter-spacing:-1px}
+.hero .sub{font-size:clamp(18px,2.2vw,22px);font-weight:500;margin:10px 0 16px;max-width:36ch}
+.art{width:100%;height:auto;display:block}
+@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}.artbox{order:-1;margin:0 -16px;max-height:210px;overflow:hidden}.art{margin-top:-30px}}
+.card{background:var(--card);color:var(--ink);border-radius:22px;box-shadow:0 14px 34px rgba(120,70,50,.16);padding:14px}
+.tabs{display:flex;gap:6px;background:var(--soft);padding:5px;border-radius:16px}
+.tabs button{flex:1;border:0;background:none;border-radius:12px;padding:11px 6px;font:700 16px Rubik,sans-serif;cursor:pointer;min-height:44px;color:var(--mute)}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.pane{padding-top:12px}.pane[hidden]{display:none}
+textarea{width:100%;min-height:96px;border:2px solid var(--line);border-radius:16px;padding:12px 14px;font-size:18px;font-weight:500;resize:vertical;background:var(--bg)}
+textarea:focus{border-color:var(--sun);outline:0}
+.ex{display:flex;gap:6px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}
+.ex button{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 12px;font-size:14px;font-weight:500;cursor:pointer;min-height:40px}
+.go{width:100%;border:0;background:var(--sun);color:#fff;font:800 21px Rubik,sans-serif;border-radius:16px;padding:15px;cursor:pointer;margin-top:8px;min-height:54px;display:flex;align-items:center;justify-content:center;gap:10px}
+.go:hover{background:var(--sunh)}
+.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.types button{border:2px solid var(--line);background:var(--card);border-radius:16px;padding:10px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font:700 15px Rubik,sans-serif;min-height:92px}
+.types button:hover,.types button.on{border-color:var(--sun);background:var(--soft)}
+.types svg{width:38px;height:38px}
+.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fld{display:flex;flex-direction:column;gap:3px;font:700 13px Heebo}
+.fld input,.fld select{border:2px solid var(--line);border-radius:12px;padding:10px;font-size:16px;font-weight:500;min-height:46px;background:var(--bg);width:100%}
+.row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:8px;font-weight:500;font-size:15px}
+.row label{display:flex;align-items:center;gap:6px;min-height:40px;cursor:pointer}
+.row input[type=checkbox]{width:20px;height:20px;accent-color:var(--sun)}
+.claim{font-size:14px;opacity:.92;margin-top:10px;font-weight:500}
+</style>
+<section class="hero" id="top">
+ <div class="wrap hgrid">
+  <div id="search">
+   <h1>לאן טסים?</h1>
+   <p class="sub">כתבו במילים שלכם לאן, מתי ועם מי. אנחנו מבינים, מחפשים בכל אתרי ההשוואה המובילים ומביאים אתכם ישר לתוצאות.</p>
+   <div class="card">
+    <div class="tabs" role="tablist">
+     <button role="tab" aria-selected="true" data-tab="p1" id="t1">במילים שלי</button>
+     <button role="tab" aria-selected="false" data-tab="p2" id="t2">סוג חופשה</button>
+     <button role="tab" aria-selected="false" data-tab="p3" id="t3">חיפוש מדויק</button>
+    </div>
+    <div class="pane" id="p1" role="tabpanel">
+     <label for="q" class="r" style="font-size:15px;color:var(--mute);display:block;margin-bottom:6px">ספרו לנו על הטיול</label>
+     <textarea id="q" placeholder="למשל: זוג + 2 ילדים בני 4 ו־7, בטן גב בפסח, עד 5 שעות טיסה"></textarea>
+     <div class="ex" id="ex"></div>
+     <button class="go" id="goText">מצאו לי טיסה <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l7 2 2 7z" fill="#fff"/></svg></button>
+    </div>
+    <div class="pane" id="p2" role="tabpanel" hidden>
+     <div class="types" id="typeGrid"></div>
+    </div>
+    <div class="pane" id="p3" role="tabpanel" hidden>
+     <div class="f2">
+      <label class="fld">מאיפה<input id="xFrom" list="dl" value="תל אביב (TLV)" autocomplete="off"></label>
+      <label class="fld">לאן<input id="xTo" list="dl" placeholder="עיר או קוד שדה" autocomplete="off"></label>
+      <label class="fld">יציאה<input type="date" id="xDep"></label>
+      <label class="fld">חזרה<input type="date" id="xRet"></label>
+      <label class="fld">מבוגרים<select id="xA"></select></label>
+      <label class="fld">ילדים (2–17)<select id="xK"></select></label>
+      <label class="fld">תינוקות (0–2)<select id="xI"></select></label>
+      <label class="fld">מחלקה<select id="xC"><option value="economy">תיירים</option><option value="premiumeconomy">פרימיום</option><option value="business">עסקים</option><option value="first">ראשונה</option></select></label>
+     </div>
+     <div class="row"><label><input type="checkbox" id="xOw"> כיוון אחד</label><label><input type="checkbox" id="xDir"> רק טיסות ישירות</label><label><input type="checkbox" id="xFlex"> גמיש ±3 ימים</label></div>
+     <datalist id="dl"></datalist>
+     <button class="go" id="goExact">השוו מחירים</button>
+    </div>
+   </div>
+   <p class="claim">כנראה מנוע חיפוש הטיסות החכם ביותר שנבנה בעברית עד היום. מבין חגים, גילאי ילדים, תקציב וסגנון חופשה.</p>
+  </div>
+  <div class="artbox" aria-hidden="true">
+   <svg class="art" viewBox="0 0 600 470">
+    <circle cx="380" cy="170" r="112" fill="#f6c27a"/>
+    <circle cx="380" cy="170" r="146" fill="none" stroke="#f6c27a" stroke-opacity=".4" stroke-width="14"/>
+    <g fill="#fff" opacity=".95"><path d="M60 120c0-16 13-28 29-28 9 0 17 4 22 11 4-2 8-3 12-3 15 0 27 12 27 27H60z"/><path d="M440 72c0-12 10-22 22-22 7 0 13 3 17 8 3-1 6-2 9-2 11 0 20 9 20 20h-68z"/></g>
+    <path d="M0 330 110 190l62 74 58-60 120 126z" fill="#6c5f80"/>
+    <path d="M110 190l30 36-16-4-14 14-12-10-14 8z" fill="#fff"/>
+    <path d="M230 204l28 30-14-2-14 10z" fill="#fff" opacity=".9"/>
+    <g fill="#8a7a99"><rect x="300" y="236" width="34" height="94"/><rect x="338" y="206" width="26" height="124"/><path d="M368 330V226l20-26 20 26v104z"/><rect x="412" y="250" width="40" height="80"/><rect x="456" y="226" width="22" height="104"/><circle cx="500" cy="262" r="20"/><rect x="480" y="262" width="40" height="68"/></g>
+    <g fill="#fbe1d1" opacity=".9"><rect x="308" y="250" width="6" height="8"/><rect x="320" y="270" width="6" height="8"/><rect x="345" y="222" width="5" height="8"/><rect x="420" y="264" width="6" height="8"/><rect x="436" y="282" width="6" height="8"/><rect x="384" y="244" width="6" height="10"/></g>
+    <path d="M0 330h600v140H0z" fill="#7dbdb7"/>
+    <path d="M0 350c40-10 80 10 120 0s80-10 120 0 80 10 120 0 80-10 120 0 80 10 120 0v12c-40 10-80-10-120 0s-80 10-120 0-80-10-120 0-80 10-120 0-80-10-120 0z" fill="#a6d6d0" opacity=".8"/>
+    <path d="M0 392c50-8 100 8 150 0s100-8 150 0 100 8 150 0 100-8 150 0" fill="none" stroke="#d4eeea" stroke-width="5" opacity=".7"/>
+    <path d="M462 470c4-40 14-70 34-96" stroke="#5b4f6c" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <g fill="#5b4f6c"><path d="M496 374c-22-8-48-2-60 10 20-4 40-4 60-10z"/><path d="M496 374c4-22 22-38 44-38-14 10-28 22-44 38z"/><path d="M496 374c22-10 50-6 62 8-20-4-42-4-62-8z"/><path d="M496 374c-14-16-36-22-54-14 20 2 38 6 54 14z"/></g>
+    <path d="M40 300C150 120 330 60 520 40" fill="none" stroke="#df6d52" stroke-width="4" stroke-dasharray="2 14" stroke-linecap="round"/>
+    <g transform="translate(522 38) rotate(-16)" stroke="#df6d52" stroke-width="2" stroke-linejoin="round"><path d="M0 0-58 10-46 0-58-10z" fill="#fff"/><path d="M-20 0-40 26h-9l9-26z" fill="#fff"/><path d="M-20 0-40-26h-9l9 26z" fill="#fff"/><path d="M-52 0-62 10h-5l3-10z" fill="#fff"/><path d="M-52 0-62-10h-5l3 10z" fill="#fff"/></g>
+   </svg>
+  </div>
+ </div>
+</section>
+
+<style>
+#plan{padding:22px 0 10px}
+#plan[hidden]{display:none}
+.ph{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.ph h2{font-size:clamp(28px,4vw,40px);font-weight:900}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.chip{background:var(--soft);border-radius:999px;padding:7px 13px;font:700 15px Heebo;display:inline-flex;gap:6px;align-items:center}
+.chip.miss{background:#ffe3d9;color:#9a2a10;outline:2px dashed var(--sun)}
+@media (prefers-color-scheme:dark){.chip.miss{background:#4a2218;color:#ffc4b3}}
+:root[data-theme=dark] .chip.miss{background:#4a2218;color:#ffc4b3}:root[data-theme=light] .chip.miss{background:#ffe3d9;color:#9a2a10}
+.ed{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ed .wide{grid-column:span 2}
+@media(max-width:860px){.ed{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.q{grid-column:1/-1;font:800 19px Rubik,sans-serif;color:var(--sun);display:flex;gap:8px;align-items:center;margin-top:2px}
+.qq{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.qq button{border:2px solid var(--sun);background:none;color:var(--ink);border-radius:999px;padding:8px 14px;font:700 15px Heebo;cursor:pointer;min-height:42px}
+.qq button:hover{background:var(--sun);color:#fff}
+.step{display:flex;align-items:center;justify-content:space-between;border:2px solid var(--line);border-radius:12px;padding:4px;min-height:46px;background:var(--bg)}
+.step button{width:38px;height:38px;border:0;border-radius:10px;background:var(--soft);font:800 20px Rubik;cursor:pointer}
+.step b{font:800 18px Rubik}
+.ages{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:700;font-size:14px}
+.ages select{border:2px solid var(--line);border-radius:10px;padding:6px;min-height:42px;background:var(--bg);font-size:16px}
+.seg{display:flex;background:var(--soft);border-radius:12px;padding:3px}
+.seg button{flex:1;border:0;background:none;border-radius:9px;padding:8px;font:700 14px Heebo;cursor:pointer;min-height:40px}
+.seg button.on{background:var(--card);box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.warn{background:#fff3cd;color:#6b4b00;border-radius:14px;padding:10px 14px;font-weight:500;margin:10px 0}
+@media (prefers-color-scheme:dark){.warn{background:#3b3013;color:#ffe08a}}
+:root[data-theme=dark] .warn{background:#3b3013;color:#ffe08a}:root[data-theme=light] .warn{background:#fff3cd;color:#6b4b00}
+</style>
+<section id="plan" hidden aria-live="polite">
+ <div class="wrap">
+  <div class="ph"><h2 id="planTitle">הבנתי ככה</h2><span style="color:var(--mute);font-weight:500">אפשר לתקן כל פרט, והתוצאות מתעדכנות מיד</span></div>
+  <div class="chips" id="chips"></div>
+  <div class="ed" id="ed"></div>
+  <div id="warns"></div>
+ </div>
+</section>
+
+<style>
+#resIn{padding:8px 16px 26px}#resIn:empty{display:none}
+.sh{font-size:clamp(24px,3.4vw,34px);font-weight:900;margin:14px 0 10px}
+.dests{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.dest{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.dest h3{font-size:26px;font-weight:800}
+.dest .co{color:var(--mute);font-weight:500;font-size:15px}
+.badges{display:flex;flex-wrap:wrap;gap:5px}
+.bd{font:700 13px Heebo;border-radius:8px;padding:3px 8px;background:var(--soft)}
+.bd.ok{background:light-dark(#dff5ee,#173a33);color:light-dark(#0b5e46,#8fe3c6)}
+.bd.no{background:light-dark(#ffe6dc,#45231a);color:light-dark(#9a2a10,#ffb39f)}
+.dest .note{font-size:15px;color:var(--mute)}
+.pick{margin-top:auto;border:0;background:var(--sea);color:#fff;border-radius:12px;padding:11px;font:800 16px Rubik;cursor:pointer;min-height:46px}
+.pick:hover{background:var(--sun);color:#fff}
+.prov{display:grid;gap:10px}
+.pv{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 14px}
+.pv .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font:900 22px Rubik;color:#fff}
+.pv h3{font-size:22px;font-weight:800}.pv p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.pv a.open{background:var(--sun);color:#fff;text-decoration:none;font:800 17px Rubik;border-radius:12px;padding:12px 16px;white-space:nowrap;min-height:46px;display:flex;align-items:center}
+.pv a.open:hover{background:var(--sunh)}
+.pv.top{border-color:var(--sun);background:linear-gradient(0deg,var(--card),var(--card)) padding-box}
+.pv.top .tag{display:inline-block;margin-bottom:4px;background:var(--gold);color:#1d1729;font:800 12px Heebo;border-radius:6px;padding:2px 7px;margin-inline-start:6px;vertical-align:middle}
+@media(max-width:600px){.pv{grid-template-columns:auto minmax(0,1fr)}.pv a.open{grid-column:1/-1;justify-content:center}}
+.tips{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-top:6px}
+.tip{background:var(--soft);border-radius:16px;padding:12px 14px;font-weight:500}
+.tip b{display:block;font:800 17px Rubik;margin-bottom:2px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tools button{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;font:700 15px Heebo;cursor:pointer;min-height:44px}
+.honest{font-size:14px;color:var(--mute);margin-top:10px}
+.verdict{border-radius:20px;padding:14px 16px;margin:6px 0 4px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:start}
+.verdict .vi{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:900 22px Rubik;color:#fff;grid-row:span 3}
+.verdict h3{font-size:21px;font-weight:800}.verdict p{margin:0;font-weight:500}
+.v-good{background:light-dark(#e3f3ee,#1d3530)}.v-good .vi{background:#4f9d8a}
+.v-ok{background:light-dark(#fdf1dc,#3a3020)}.v-ok .vi{background:#d9a24e}
+.v-bad{background:light-dark(#fbe6e2,#3d2526)}.v-bad .vi{background:#cf6e5e}
+.vnote{font-size:15px;color:var(--mute)}
+.skib{border:2px solid var(--sea);background:none;color:var(--seaink);border-radius:12px;padding:9px 12px;font:700 15px Heebo;cursor:pointer;min-height:44px}
+.skib:hover{background:var(--sea);color:#fff}
+.modal{position:fixed;inset:0;background:rgba(30,22,36,.5);display:grid;place-items:center;padding:16px;z-index:50}
+.modal[hidden]{display:none}
+.mbox{background:var(--card);color:var(--ink);border-radius:22px;max-width:520px;width:100%;max-height:86vh;overflow:auto;padding:18px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.mbox h3{font-size:26px;font-weight:900;margin-bottom:2px}
+.mbox .sub2{color:var(--mute);font-weight:500;margin-bottom:10px}
+.res{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 0;border-top:1.5px solid var(--line)}
+.res b{font:800 18px Rubik}.res span{color:var(--mute);font-size:15px;grid-column:1}.res i{font-style:normal;font-weight:700;color:var(--seaink);grid-row:span 2;align-self:center;white-space:nowrap}
+.gr{grid-column:1/-1;font-size:14px;font-weight:700;color:var(--seaink);text-decoration:none;padding:4px 0;min-height:30px}
+.gr:hover{text-decoration:underline}
+.mclose{width:100%;margin-top:12px;border:0;background:var(--sun);color:#fff;border-radius:12px;padding:12px;font:800 17px Rubik;cursor:pointer;min-height:46px}
+
+</style>
+<section id="res"><div class="wrap" id="resIn"></div></section>
+<div class="modal" id="skiM" hidden role="dialog" aria-modal="true" aria-labelledby="skiT"><div class="mbox" id="skiBox"></div></div>
+
+<style>
+.band{background:var(--band);color:#f4ece6;padding:30px 0}
+.band h2{font-size:clamp(30px,4.4vw,46px);font-weight:900;margin-bottom:14px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.st{border-top:5px solid var(--sun);padding-top:10px}
+.st h3{font-size:24px;font-weight:800;margin-bottom:4px;color:var(--gold)}
+.st p{margin:0;font-size:17px;opacity:.9}
+.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+@media(max-width:860px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ft{background:rgba(255,255,255,.07);border-radius:16px;padding:14px}
+
+.ft b{display:block;font:900 30px Rubik;color:var(--sun2)}
+.ft span{font-weight:500;font-size:15px}
+</style>
+<section class="band" id="how">
+ <div class="wrap">
+  <h2>שלושה צעדים, בלי טפסים מתישים</h2>
+  <div class="steps">
+   <div class="st"><h3>1. מספרים</h3><p>כותבים חופשי, בוחרים סוג חופשה, או ממלאים טופס. המערכת מבינה חגים, „סופ״ש בנובמבר״, גילאי ילדים ותקציב.</p></div>
+   <div class="st"><h3>2. משלימים</h3><p>חסר פרט? נשאל שאלה אחת קצרה. אין יעד? נציע יעדים שמתאימים לעונה, למשפחה ולאורך הטיסה שאתם רוצים.</p></div>
+   <div class="st"><h3>3. משווים</h3><p>בלחיצה אחת נפתח חיפוש מוכן באתר ההשוואה, כבר עם כל הפרטים. אנחנו גם ממליצים באיזה אתר להתחיל.</p></div>
+  </div>
+  <div class="feat">
+   <div class="ft"><b>5</b><span>מנועי השוואה מובילים, כל קישור נבדק</span></div>
+   <div class="ft"><b id="nDest">100+</b><span>יעדים עם עונה מומלצת ומשך טיסה</span></div>
+   <div class="ft"><b>8</b><span>סוגי חופשה: סקי, בטן גב, ספארי ועוד</span></div>
+   <div class="ft"><b>30,000</b><span>תרחישי חיפוש שבהם נבדקה הבנת העברית</span></div>
+  </div>
+ </div>
+</section>
+
+<style>
+#types2{padding:28px 0}
+#types2 h2{font-size:clamp(28px,4vw,42px);font-weight:900;margin-bottom:12px}
+.big{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:760px){.big{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.big button{border:0;border-radius:20px;padding:16px 12px;text-align:start;cursor:pointer;color:#fff;min-height:130px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.big button b{font:900 24px Rubik}
+.big button span{font-size:14px;font-weight:500;opacity:.95}
+.big svg{width:44px;height:44px}
+</style>
+<section id="types2"><div class="wrap" id="types">
+ <h2>לא בטוחים לאן? תתחילו מהסגנון</h2>
+ <div class="big" id="bigTypes"></div>
+</div></section>
+
+<style>
+#faq{padding:6px 0 30px}
+#faq h2{font-size:clamp(28px,4vw,42px);font-weight:900;margin-bottom:10px}
+details{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 16px;margin-bottom:8px}
+summary{font:800 19px Rubik;cursor:pointer;min-height:30px}
+details p{margin:8px 0 0}
+footer{background:var(--band);color:#f4ece6;padding:20px 0;font-size:15px}
+footer .wrap{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+</style>
+<section id="faq"><div class="wrap">
+ <h2>שאלות נפוצות</h2>
+ <details><summary>האם מעוף מוכרת כרטיסים?</summary><p>לא. מעוף מבינה מה אתם מחפשים ופותחת עבורכם חיפוש מוכן באתרי ההשוואה הגדולים. ההזמנה והתשלום נעשים שם, ישירות מול חברת התעופה או הסוכנות.</p></details>
+ <details><summary>למה לחפש בכמה אתרים ולא באחד?</summary><p>לכל אתר השוואה יש שותפים אחרים. Skyscanner חזק בחודש גמיש וב„לכל מקום״, Kayak ומומונדו מוצאים סוכנויות זולות, ו־Google Flights מראה מהר את מחירי חברות התעופה עצמן. בדיקה בשניים־שלושה אתרים מוצאת לעתים קרובות מחיר נמוך יותר.</p></details>
+ <details><summary>למה צריך את גילאי הילדים?</summary><p>מחיר כרטיס לילד ולתינוק נקבע לפי הגיל ביום הטיסה. תינוק עד גיל שנתיים יושב על הברכיים ומשלם מחיר מופחת, ולכן אנחנו מעבירים לכל אתר את הגילאים המדויקים.</p></details>
+ <details><summary>אילו תאריכים משמשים לחגים?</summary><p>פסח 2027: 21–28 באפריל. סוכות: 15–23 באוקטובר 2027. חנוכה: 24 בדצמבר 2027 עד 1 בינואר 2028. אפשר לשנות כל תאריך בעורך שמופיע אחרי החיפוש.</p></details>
+ <details><summary>המחירים כוללים מזוודה?</summary><p>תלוי בכרטיס. באתרי ההשוואה מופיע סמל מזוודה ליד כל תוצאה, ובחברות לואו־קוסט בדרך כלל משלמים בנפרד על כבודה. כדאי לסנן לפי „כבודה כלולה״ אחרי שהתוצאות נטענות.</p></details>
+</div></section>
+<footer><div class="wrap"><b class="r" style="font-size:22px">מעוף</b><span>מעוף אינה סוכנות נסיעות. המחירים, הזמינות וההזמנה הם של אתרי ההשוואה וחברות התעופה. זמני הטיסה והעונות המומלצות מוצגים בקירוב.</span></div></footer>
+
+<script>
+/*ENGINE*/
+</script>
+<script>
+{
+const M=Maof,$=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const IC={
+ ski:'<path d="M4 34 18 12l7 10 5-6 14 18z" fill="currentColor" opacity=".9"/><path d="M18 12l4 6-3-1-2 3-2-2-3 1z" fill="#fff"/><path d="M6 40h36" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',
+ beach:'<circle cx="34" cy="12" r="6" fill="currentColor"/><path d="M8 26c4-10 18-12 26-4z" fill="currentColor"/><path d="M21 21l-6 17" stroke="currentColor" stroke-width="3"/><path d="M4 40c6-4 12 4 20 0s14 4 20 0" stroke="currentColor" stroke-width="3" fill="none"/>',
+ city:'<path d="M6 40V20h8v20M16 40V10h10v30M28 40V18h6v22M36 40V24h6v16" stroke="currentColor" stroke-width="3" fill="none" stroke-linejoin="round"/>',
+ safari:'<path d="M6 16c8-6 28-6 36 0-10 4-26 4-36 0z" fill="currentColor"/><path d="M24 18v22M24 26l-6-6M24 24l6-6" stroke="currentColor" stroke-width="3"/><path d="M4 40h40" stroke="currentColor" stroke-width="3"/>',
+ nature:'<path d="M2 40 16 16l8 12 6-8 16 20z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="36" cy="10" r="4" fill="currentColor"/>',
+ romantic:'<path d="M24 40S6 28 6 17a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 11-18 23-18 23z" fill="currentColor"/>',
+ party:'<path d="M14 8h20l-10 14z" fill="currentColor"/><path d="M24 22v16M16 40h16" stroke="currentColor" stroke-width="3"/><circle cx="38" cy="30" r="2.5" fill="currentColor"/><circle cx="9" cy="28" r="2" fill="currentColor"/><circle cx="40" cy="16" r="2" fill="currentColor"/>',
+ family:'<circle cx="14" cy="11" r="5" fill="currentColor"/><circle cx="32" cy="11" r="5" fill="currentColor"/><circle cx="24" cy="24" r="3.5" fill="currentColor"/><path d="M8 40V22a6 6 0 0 1 12 0v18M26 40V22a6 6 0 0 1 12 0v18M20 40v-6a4 4 0 0 1 8 0v6" fill="currentColor"/>',
+ any:'<circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="3"/><path d="M7 24h34M24 7c-8 8-8 26 0 34M24 7c8 8 8 26 0 34" stroke="currentColor" stroke-width="2.5" fill="none"/>'
+};
+const TY=[
+ ['beach','בטן גב','חופים, ים ובריכה','#4f9893'],['ski','סקי','אלפים, בולגריה וגאורגיה','#6283b8'],['city','טיול באירופה','ערים, אוכל ושופינג','#cf735c'],['safari','ספארי באפריקה','קניה, טנזניה, דרום אפריקה','#b98a4e'],
+ ['usa','ארה״ב','ניו יורק, פלורידה, קליפורניה','#5f6f8f'],['fe','המזרח הרחוק','תאילנד, יפן, וייטנאם','#a86b8c'],['romantic','ירח דבש','איים, שקיעות ופרטיות','#c9727f'],['any','הפתעה','לאן שהכי משתלם','#6c5f80']
+];
+const svg=k=>`<svg viewBox="0 0 48 48" aria-hidden="true">${IC[k==='usa'?'city':k==='fe'?'nature':k]||IC.any}</svg>`;
+$('#typeGrid').innerHTML=TY.map(t=>`<button data-type="${t[0]}" style="color:${t[3]}">${svg(t[0])}<span style="color:var(--ink)">${t[1]}</span></button>`).join('');
+$('#bigTypes').innerHTML=TY.map(t=>`<button data-type="${t[0]}" style="background:${t[3]}">${svg(t[0])}<span><b>${t[1]}</b><br>${t[2]}</span></button>`).join('');
+const EX=['זוג + 2 ילדים בני 4 ו־7, בטן גב בפסח, עד 5 שעות טיסה','סקי בפברואר לשבוע, 4 חברים','סופ״ש ברומא בנובמבר, אני ואשתי','לאן שזול בחודש הבא, לבד','ירח דבש במלדיביים ב־20.6, עסקים','ניו יורק 3–10/5 טיסה ישירה, 2 מבוגרים','ספארי בקניה באוגוסט, משפחה עם 2 ילדים בני 9 ו־12','מסיבת רווקות בבודפשט, 6 בנות, סוף שבוע במרץ'];
+$('#ex').innerHTML=EX.map(e=>`<button type="button">${esc(e)}</button>`).join('');
+const codes=Object.keys(M.DEST);
+$('#nDest').textContent=codes.length;
+$('#dl').innerHTML=codes.map(c=>`<option value="${esc(M.DEST[c].he)} (${c})">`).join('')+'<option value="תל אביב (TLV)">';
+const opt=(a,b,v)=>{let s='';for(let i=a;i<=b;i++)s+=`<option${i===v?' selected':''}>${i}</option>`;return s;};
+$('#xA').innerHTML=opt(1,9,2);$('#xK').innerHTML=opt(0,8,0);$('#xI').innerHTML=opt(0,4,0);
+const fmt=s=>{const d=M.pd(s);return d.getDate()+'.'+(d.getMonth()+1)+'.'+String(d.getFullYear()).slice(2);};
+const monthName=ym=>M.MN[+ym.slice(5)-1]+' '+ym.slice(0,4);
+const cabHe={economy:'תיירים',premiumeconomy:'פרימיום',business:'עסקים',first:'ראשונה'};
+const PCOL={sky:'#5f86c4',gf:'#6a9bd8',kayak:'#e0895c',momo:'#9a7bc0',exp:'#58708f'};
+const dname=c=>c==='TLV'?'תל אביב':M.DEST[c]?M.DEST[c].he:c;
+let S=null;
+
+// טאבים
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.pane').forEach(p=>p.hidden=p.id!==b.dataset.tab);}));
+$('#ex').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('#q').value=b.textContent;go();}});
+$('#goText').addEventListener('click',go);
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();go();}});
+function go(){const v=$('#q').value.trim();if(!v){$('#q').focus();$('#q').placeholder='כתבו משהו כמו: סקי בפברואר לשבוע, 4 חברים';return;}start(M.parse(v));}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-type]');if(!b)return;const t=b.dataset.type;
+ const r=M.parse('');r.ask=r.ask.filter(x=>x!=='where');
+ if(t==='usa')r.region='usa';else if(t==='fe')r.region='fe';else if(t==='any')r.anywhere=true;else if(t==='safari'){r.types=['safari'];r.region='af';}else if(t==='city'){r.types=['city'];r.region='eu';}else r.types=[t];
+ r.typeKey=t;start(r);});
+$('#goExact').addEventListener('click',()=>{
+ const code=v=>{const m=/\(([A-Z]{3})\)/.exec(v);if(m)return m[1];const r=M.parse('ל'+v);return r.to||(r.cands[0])||null;};
+ const r=M.parse('');r.from=code($('#xFrom').value)||'TLV';r.to=code($('#xTo').value);
+ r.dep=$('#xDep').value||null;r.oneway=$('#xOw').checked;r.ret=r.oneway?null:($('#xRet').value||null);
+ if(r.dep&&!r.ret&&!r.oneway)r.ret=M.iso(M.add(M.pd(r.dep),7));
+ if(r.dep&&r.ret)r.nights=M.diff(r.dep,r.ret);
+ r.adults=+$('#xA').value;r.kids=Array(+$('#xK').value).fill(8);r.kidsAgeUnknown=r.kids.length;r.infants=+$('#xI').value;
+ r.cabin=$('#xC').value;r.direct=$('#xDir').checked;r.flex=$('#xFlex').checked?3:0;
+ r.ask=[];if(!r.to)r.ask.push('where');if(!r.dep)r.ask.push('when');if(r.kids.length)r.ask.push('kids');
+ start(r);});
+
+function start(r){S=r;if(S.adults==null)S.adults=2;
+ if(S.to)setTimeout(autoInfo,400);
+ if(!S.to&&S.cands.length===0&&!S.anywhere&&!S.types.length&&!S.region&&!S.ask.includes('where'))S.ask.push('where');
+ $('#plan').hidden=false;renderEd();renderAll();
+ setTimeout(()=>$('#plan').scrollIntoView({block:'start'}),30);}
+
+function whenText(){if(S.dep)return fmt(S.dep)+(S.ret?' עד '+fmt(S.ret):' · כיוון אחד')+(S.flex?' · ±3 ימים':'');if(S.month)return monthName(S.month)+' · חודש גמיש'+(S.holiday?' ('+S.holiday+')':'');return null;}
+function paxText(){const p=[S.adults+(S.adults===1?' מבוגר':' מבוגרים')];if(S.kids.length)p.push(S.kids.length+(S.kids.length===1?' ילד':' ילדים')+(S.kidsAgeUnknown?'':' ('+S.kids.join(', ')+')'));if(S.infants)p.push(S.infants===1?'תינוק':S.infants+' תינוקות');return p.join(' + ');}
+function whereText(){if(S.to)return dname(S.to);if(S.anywhere)return 'לכל מקום — הכי משתלם';if(S.cands.length)return S.cands.slice(0,3).map(dname).join(' / ')+(S.cands.length>3?' ועוד':'');const ty=S.types.map(t=>M.TYPES[t].he);if(S.region)ty.push(M.REG[S.region]);return ty.length?ty.join(' · '):null;}
+function chips(){
+ const c=[];c.push(['מ'+dname(S.from)]);
+ const w=whereText();c.push([w?'אל: '+w:'לאן? עוד לא נבחר',!w]);
+ const wh=whenText();c.push([wh||'מתי? עוד לא נבחר',!wh]);
+ if(wh&&S.nights&&!S.dep)c.push([S.nights+' לילות']);
+ c.push([paxText(),S.ask.includes('pax')||S.ask.includes('kids')]);
+ if(S.cabin!=='economy')c.push(['מחלקת '+cabHe[S.cabin]]);if(S.direct)c.push(['רק ישירות']);
+ if(S.budget)c.push(['תקציב: עד '+S.budget.toLocaleString('he-IL')+' '+({ILS:'₪',USD:'$',EUR:'€'}[S.cur]||'₪')+(S.perPerson?' לאדם':'')]);
+ if(S.maxH)c.push(['טיסה עד כ־'+S.maxH+' שעות']);
+ $('#chips').innerHTML=c.map(x=>`<span class="chip${x[1]?' miss':''}">${esc(x[0])}</span>`).join('');
+}
+function months(){const t=M.today(),o=[];for(let i=0;i<14;i++){const d=new Date(t.getFullYear(),t.getMonth()+i,1);const ym=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');o.push(`<option value="${ym}"${S.month===ym?' selected':''}>${monthName(ym)}</option>`);}return o.join('');}
+function renderEd(){
+ const mode=S.dep?'d':S.month?'m':'d';
+ const pool=(S.types.filter(t=>t!=='family').length||S.region)?M.typePool(S.types,S.region):codes;if(S.to&&!pool.includes(S.to))pool.push(S.to);
+ const destOpts=Object.keys(M.REG).map(r=>{const l=pool.filter(c=>M.DEST[c].r===r).sort((a,b)=>M.DEST[a].he.localeCompare(M.DEST[b].he,'he'));return l.length?`<optgroup label="${M.REG[r]}">${l.map(c=>`<option value="${c}"${S.to===c?' selected':''}>${M.DEST[c].he}</option>`).join('')}</optgroup>`:'';}).join('');
+ let q='';
+ if(!whenText())q+=`<div class="q">מתי טסים?</div><div class="qq" data-q="when">${quickWhen()}</div>`;
+ if(S.ask.includes('pax'))q+=`<div class="q">כמה אתם? עדכנו כאן למטה</div>`;
+ const kidsAges=S.kids.length?`<div class="ages">${S.kidsAgeUnknown?'<span style="color:var(--sun)">בני כמה הילדים? </span>':'גילאי הילדים: '}${S.kids.map((a,i)=>`<select data-age="${i}" aria-label="גיל ילד ${i+1}">${Array.from({length:16},(_,k)=>k+2).map(v=>`<option${v===a?' selected':''}>${v}</option>`).join('')}</select>`).join('')}</div>`:'';
+ $('#ed').innerHTML=q+`
+  <label class="fld wide">לאן<select id="eTo"><option value="">${S.cands.length||S.types.length||S.region?'בחרו מההמלצות למטה':'בחרו יעד'}</option><option value="ANY"${S.anywhere&&!S.to?' selected':''}>לכל מקום — הכי זול</option>${destOpts}</select></label>
+  <div class="fld wide">מתי<div class="seg" id="eMode"><button type="button" data-m="d" class="${mode==='d'?'on':''}">תאריכים</button><button type="button" data-m="m" class="${mode==='m'?'on':''}">חודש גמיש</button></div></div>
+  ${mode==='d'?`<label class="fld">יציאה<input type="date" id="eDep" value="${S.dep||''}"></label><label class="fld">חזרה<input type="date" id="eRet" value="${S.ret||''}" ${S.oneway?'disabled':''}></label>`:`<label class="fld">חודש<select id="eMon"><option value="">בחרו</option>${months()}</select></label><label class="fld">לילות<input type="number" min="1" max="60" id="eN" value="${S.nights||7}"></label>`}
+  <div class="fld">מבוגרים<div class="step"><button type="button" data-st="adults" data-d="-1" aria-label="פחות מבוגרים">−</button><b>${S.adults}</b><button type="button" data-st="adults" data-d="1" aria-label="עוד מבוגר">+</button></div></div>
+  <div class="fld">ילדים 2–17<div class="step"><button type="button" data-st="kids" data-d="-1" aria-label="פחות ילדים">−</button><b>${S.kids.length}</b><button type="button" data-st="kids" data-d="1" aria-label="עוד ילד">+</button></div></div>
+  ${kidsAges}
+  <div class="fld">תינוקות עד 2<div class="step"><button type="button" data-st="infants" data-d="-1" aria-label="פחות תינוקות">−</button><b>${S.infants}</b><button type="button" data-st="infants" data-d="1" aria-label="עוד תינוק">+</button></div></div>
+  <label class="fld">מחלקה<select id="eCab">${Object.keys(cabHe).map(k=>`<option value="${k}"${S.cabin===k?' selected':''}>${cabHe[k]}</option>`).join('')}</select></label>
+  <div class="row" style="grid-column:1/-1;margin:0"><label><input type="checkbox" id="eOw"${S.oneway?' checked':''}> כיוון אחד</label><label><input type="checkbox" id="eDir"${S.direct?' checked':''}> רק ישירות</label>${mode==='d'?`<label><input type="checkbox" id="eFlex"${S.flex?' checked':''}> גמיש ±3 ימים</label>`:''}</div>`;
+}
+function quickWhen(){const t=M.today(),nm=new Date(t.getFullYear(),t.getMonth()+1,1);const o=[['m:'+nm.getFullYear()+'-'+String(nm.getMonth()+1).padStart(2,'0'),'בחודש הבא']];
+ M.HOL.forEach(h=>{if(h.month||h.f>M.iso(M.add(t,2)))o.push(['h:'+h.he,h.he]);});
+ return o.slice(0,7).map(x=>`<button type="button" data-qw="${esc(x[0])}">${esc(x[1])}</button>`).join('')+`<button type="button" data-qw="pick">תאריכים מדויקים</button>`;}
+$('#ed').addEventListener('click',e=>{
+ const st=e.target.closest('[data-st]');
+ if(st){const k=st.dataset.st,d=+st.dataset.d;
+  if(k==='adults')S.adults=Math.max(1,Math.min(9,S.adults+d));
+  if(k==='kids'){if(d>0&&S.kids.length<8)S.kids.push(8),S.kidsAgeUnknown++;else if(d<0&&S.kids.length)S.kids.pop(),S.kidsAgeUnknown=Math.max(0,S.kidsAgeUnknown-1);}
+  if(k==='infants')S.infants=Math.max(0,Math.min(S.adults,S.infants+d));
+  S.ask=S.ask.filter(x=>x!=='pax');renderEd();renderAll();return;}
+ const m=e.target.closest('[data-m]');
+ if(m){if(m.dataset.m==='m'&&!S.month){const t=M.today(),nm=new Date(t.getFullYear(),t.getMonth()+1,1);S.month=S.dep?S.dep.slice(0,7):nm.getFullYear()+'-'+String(nm.getMonth()+1).padStart(2,'0');}
+  if(m.dataset.m==='m'){S.dep=null;S.ret=null;}else if(!S.dep){const w=M.dates(S);S.dep=w.dep;S.ret=w.ret;S.month=null;}
+  renderEd();renderAll();return;}
+ const qw=e.target.closest('[data-qw]');
+ if(qw){const v=qw.dataset.qw;
+  if(v==='pick'){const w=M.dates(S);S.dep=w.dep;S.ret=w.ret;S.month=null;}
+  else if(v[0]==='m'){S.month=v.slice(2);S.dep=null;S.nights=S.nights||7;}
+  else {const h=M.HOL.find(x=>x.he===v.slice(2));S.holiday=h.he;if(h.month){S.month=h.month;S.dep=null;}else{S.dep=h.f;S.ret=h.t;S.month=null;S.nights=M.diff(h.f,h.t);}}
+  S.ask=S.ask.filter(x=>x!=='when');renderEd();renderAll();}
+});
+$('#ed').addEventListener('change',e=>{
+ const id=e.target.id,v=e.target.value;
+ if(e.target.dataset.age!=null){S.kids[+e.target.dataset.age]=+v;S.kidsAgeUnknown=0;S.ask=S.ask.filter(x=>x!=='kids');renderAll();return;}
+ if(id==='eTo'){if(v==='ANY'){S.to=null;S.anywhere=true;}else{S.to=v||null;S.anywhere=false;}}
+ if(id==='eTo'&&S.to)setTimeout(autoInfo,50);
+ if(id==='eDep'){S.dep=v||null;if(S.dep&&!S.oneway&&(!S.ret||S.ret<S.dep))S.ret=M.iso(M.add(M.pd(S.dep),S.nights||7));renderEd();}
+ if(id==='eRet'){S.ret=v||null;}
+ if(S.dep&&S.ret)S.nights=M.diff(S.dep,S.ret);
+ if(id==='eMon'){S.month=v||null;}
+ if(id==='eN'){S.nights=Math.max(1,Math.min(60,+v||7));}
+ if(id==='eCab')S.cabin=v;if(id==='eDir')S.direct=e.target.checked;if(id==='eFlex')S.flex=e.target.checked?3:0;
+ if(id==='eOw'){S.oneway=e.target.checked;if(S.oneway)S.ret=null;else if(S.dep)S.ret=M.iso(M.add(M.pd(S.dep),S.nights||7));renderEd();}
+ renderAll();
+});
+
+function warnings(){
+ const w=M.validate(S);
+ const mo=S.month?+S.month.slice(5):S.dep?+S.dep.slice(5,7):0;
+
+ if(S.types.includes('ski')&&!S.to&&mo&&![12,1,2,3,4].includes(mo))w.push('עונת הסקי היא בערך מדצמבר עד מרץ. בחודש שבחרתם רוב האתרים סגורים.');
+ if(S.direct&&S.to&&M.DEST[S.to]&&!M.DEST[S.to].dir)w.push(`ל${M.DEST[S.to].he} בדרך כלל אין טיסה ישירה מישראל, כך שסינון „רק ישירות״ עלול להחזיר מעט תוצאות.`);
+ if(S.notes.includes('past'))w.push('התאריך שזיהינו כבר עבר. בדקו את התאריכים בעורך.');
+ $('#warns').innerHTML=w.map(x=>`<div class="warn">${esc(x)}</div>`).join('');
+}
+function renderAll(){chips();warnings();
+ const out=[];
+ const ready=(S.to||S.anywhere)&&(S.dep||S.month);
+ const T=$('#planTitle');T.textContent=ready?'הכול מוכן, אפשר להשוות':'הבנתי ככה';
+ if(!S.to&&!S.anywhere){
+  const sug=M.suggest(S,S.cands.length||12);
+  const title=S.cands.length?'אלה היעדים שמצאנו':S.types.length||S.region?'היעדים שהכי מתאימים לכם':'כמה רעיונות לפי העונה';
+  out.push(`<h2 class="sh">${title}</h2><div class="dests">${sug.map(x=>destCard(x)).join('')}</div>`);
+  if(!(S.dep||S.month))out.push(`<p class="honest">בחרו מתי טסים למעלה, ונסדר את היעדים לפי העונה.</p>`);
+ }
+ if(S.to||S.anywhere){
+  const list=M.rank(S);
+  const d=M.dates(S);
+  const note=!S.dep&&!S.month?'<div class="warn">עוד לא בחרתם תאריכים, אז הקישורים נפתחים לחודש מהיום. עדכנו תאריכים למעלה לתוצאות מדויקות.</div>':'';
+  if(S.to)out.push(verdictPanel());
+  out.push(`<h2 class="sh">${S.to?'השוואת טיסות ל'+esc(dname(S.to)):'הכי משתלם מ'+esc(dname(S.from))+' לכל מקום'}</h2>${note}<div class="prov">${list.map((p,i)=>provRow(p,i===0,d)).join('')}</div>
+   <div class="tools"><button type="button" id="copyAll">העתקת כל הקישורים</button>${S.to?'<button type="button" id="backSug">החלפת יעד</button>':''}</div>`);
+  out.push(`<h2 class="sh">טיפים חכמים לחיפוש הזה</h2><div class="tips">${tips().map(t=>`<div class="tip"><b>${esc(t[0])}</b>${esc(t[1])}</div>`).join('')}</div>`);
+  out.push(`<p class="honest">מחירים עדכניים מוצגים באתרי ההשוואה עצמם, ואנחנו פותחים בהם חיפוש מוכן עם כל הפרטים שבחרתם. ${S.budget?'אחרי שהתוצאות נטענות אפשר לסנן לפי מחיר עד התקציב שלכם.':''}</p>`);
+ }
+ $('#resIn').innerHTML=out.join('');
+}
+function vb(c){const v=M.verdict(c,S);if(!v)return '';return `<span class="bd ${v.lvl==='good'?'ok':v.lvl==='bad'?'no':''}">${v.lvl==='good'?'מומלץ בתאריכים שלכם':v.lvl==='ok'?'על גבול העונה':'פחות מומלץ בתאריכים שלכם'}</span>`;}
+function verdictPanel(){const v=M.verdict(S.to,S),d=M.DEST[S.to];const ski=M.SKI[S.to]&&(S.types.includes('ski')||d.t.includes('ski'));
+ const hot=M.HOTELS[S.to]&&(S.types.includes('beach')||d.t[0]==='beach');
+ const btn=(ski?`<button class="skib" type="button" data-ski="${S.to}" style="margin-top:8px">אתרי הסקי בקרבת ${esc(d.he)}</button>`:'')+(hot?`<button class="skib" type="button" data-hot="${S.to}" style="margin-top:8px">מלונות מומלצים ב${esc(d.he)}</button>`:'');
+ if(!v)return `<div class="verdict v-ok"><div class="vi">?</div><h3>מתי הכי כדאי לטוס ל${esc(d.he)}?</h3><p>החודשים המומלצים: ${d.m.slice().sort((a,b)=>a-b).map(m=>M.MN[m-1]).join(', ')}. בחרו תאריכים ונגיד אם הם מתאימים.</p>${btn}</div>`;
+ const head={good:'מומלץ לטוס בתאריכים שבחרתם',ok:'אפשר לטוס, עם הסתייגות',bad:'פחות מומלץ בתאריכים שבחרתם'}[v.lvl];
+ return `<div class="verdict v-${v.lvl}"><div class="vi">${v.lvl==='good'?'✓':v.lvl==='ok'?'~':'!'}</div><h3>${head}</h3><p>${esc(v.txt)}</p>${v.lvl!=='good'?`<p class="vnote">העונה המומלצת: ${esc(v.best.join(', '))}</p>`:''}${v.notes.map(n=>`<p class="vnote">${esc(n)}</p>`).join('')}${btn}</div>`;}
+function autoInfo(){if(!S||!S.to)return;if(S.types.includes('ski')&&M.SKI[S.to])openSki(S.to);else if(S.types.includes('beach')&&M.HOTELS[S.to])openHot(S.to);}
+function openHot(c){const H=M.HOTELS[c],d=M.DEST[c];if(!H)return;
+ $('#skiBox').innerHTML=`<h3 id="skiT">מלונות פופולריים ב${esc(d.he)}</h3><div class="sub2">בחירה של מלונות מוכרים ואהובים באזור. המחיר והזמינות לתאריכים שלכם מופיעים בבוקינג.</div>${H.h.map(h=>`<div class="res"><b dir="ltr" style="text-align:right">${esc(h[0])}</b><span>${esc(h[1])}</span><a class="gr" href="${esc(M.mapsURL(h[0]+' '+H.ss))}" target="_blank" rel="noopener">★ דירוג וביקורות בגוגל ←</a></div>`).join('')}<a class="mclose" style="display:flex;justify-content:center;text-decoration:none;background:var(--sea)" href="${esc(M.bookingURL(c,S))}" target="_blank" rel="noopener">כל המלונות ב${esc(d.he)} בתאריכים שלכם ←</a><button class="mclose" type="button" id="skiX">הבנתי, נמשיך להשוואת טיסות</button>`;
+ $('#skiM').hidden=false;setTimeout(()=>$('#skiX').focus(),20);}
+function openSki(c){const k=M.SKI[c],d=M.DEST[c];if(!k)return;
+ $('#skiBox').innerHTML=`<h3 id="skiT">אתרי סקי ליד ${esc(d.he)}</h3><div class="sub2">עונה: ${k.season.map(m=>M.MN[m-1]).join(', ')} · זמן נסיעה משוער מהשדה</div>${k.r.map(r=>`<div class="res"><b>${esc(r[0])}</b><i>כ־${esc(r[1])} ש׳</i><span>${esc(r[2])}</span><a class="gr" href="${esc(M.mapsURL(r[3]))}" target="_blank" rel="noopener">★ דירוג וביקורות בגוגל ←</a></div>`).join('')}<button class="mclose" type="button" id="skiX">הבנתי, נמשיך להשוואת טיסות</button>`;
+ $('#skiM').hidden=false;setTimeout(()=>$('#skiX').focus(),20);}
+$('#skiM').addEventListener('click',e=>{if(e.target.id==='skiM'||e.target.id==='skiX')$('#skiM').hidden=true;});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#skiM').hidden=true;});
+function destCard(x){const d=x.d;const mo=S.month?+S.month.slice(5):S.dep?+S.dep.slice(5,7):0;
+ const q=Object.assign({},S,{to:d.c,anywhere:false});const sky=M.PROV[0].url(q);
+ return `<div class="dest"><h3>${esc(d.he)}</h3><div class="co">${esc(d.co)} · כ־${d.h<1.5?Math.round(d.h*60)+' דקות':String(d.h).replace(/\.0$/,'')+' שעות'} טיסה</div>
+ <div class="badges">${vb(d.c)}${d.dir?'<span class="bd ok">יש בדרך כלל ישירה</span>':'<span class="bd">עם עצירה</span>'}${d.t.slice(0,2).map(t=>`<span class="bd">${M.TYPES[t]?M.TYPES[t].he:''}</span>`).join('')}</div>
+ ${d.note?`<div class="note">${esc(d.note)}</div>`:''}
+ ${S.types.includes('ski')&&M.SKI[d.c]?`<button class="skib" type="button" data-ski="${d.c}">אתרי סקי בקרבת ${esc(d.he)}</button>`:''}${S.types.includes('beach')&&M.HOTELS[d.c]?`<button class="skib" type="button" data-hot="${d.c}">מלונות מומלצים ב${esc(d.he)}</button>`:''}
+ <button class="pick" type="button" data-pick="${d.c}">השוו טיסות ל${esc(d.he)}</button>
+ <a href="${esc(sky)}" target="_blank" rel="noopener" style="font-size:14px;font-weight:700;color:var(--seaink)">או פתחו ישר בסקייסקנר ←</a></div>`;}
+function provRow(p,top,d){const u=p.url(S);
+ const what=[];if(S.to)what.push(dname(S.from)+' → '+dname(S.to));else what.push('מ'+dname(S.from)+' לכל יעד');
+ what.push(S.month&&!S.dep?(p.id==='sky'?'כל '+monthName(S.month):fmt(d.dep)+(['kayak','momo'].includes(p.id)?' ±3':'')):fmt(d.dep)+(d.ret?' עד '+fmt(d.ret):''));
+ what.push(paxText());
+ return `<div class="pv${top?' top':''}"><div class="ic" style="background:${PCOL[p.id]}">${p.name[0]}</div>
+ <div>${top?'<span class="tag">מומלץ להתחיל כאן</span>':''}<h3 dir="ltr" style="text-align:right">${p.name}</h3><p>${esc(p.best)}</p><p style="color:var(--ink);font-weight:500;font-size:14px">${esc(what.join(' · '))}</p></div>
+ <a class="open" href="${esc(u)}" target="_blank" rel="noopener">פתחו חיפוש ←</a></div>`;}
+function tips(){const t=[],dst=S.to&&M.DEST[S.to];
+ if(S.holiday||(S.dep&&M.HOL.some(h=>h.f&&S.dep>=h.f&&S.dep<=h.t)))t.push(['חג = ביקוש שיא','הזזה של יום או יומיים לפני או אחרי החג חוסכת לעתים קרובות מאות שקלים לכרטיס. סמנו „גמיש ±3 ימים״.']);
+ if(S.month&&!S.dep)t.push(['חודש גמיש','בסקייסקנר ובגוגל פלייטס תראו לוח מחירים לכל החודש. בחרו את היום הכי זול, ואז השוו אותו גם בשאר האתרים.']);
+ if(S.kids.length||S.infants)t.push(['משפחות','השווינו עם הגילאים המדויקים. בחברות לואו־קוסט בדקו מראש מחיר עגלה, מושב לתינוק וכבודה לכל נוסע.']);
+ if(dst&&dst.h<=4.5&&!S.direct)t.push(['קו קצר = לואו־קוסט','לטיסות עד 4–5 שעות, מומונדו וקיאק מוצאים לעתים קרובות לואו־קוסט זול. שימו לב למחיר המזוודה.']);
+ if(dst&&dst.h>8)t.push(['טיסה ארוכה','כדאי להשוות גם מסלול עם עצירה אחת: לפעמים הוא זול משמעותית ומוסיף רק 2–3 שעות.']);
+ if(dst&&dst.note)t.push(['כדאי לדעת',dst.note+'.']);
+ if(S.budget)t.push(['התקציב שלכם','עד '+S.budget.toLocaleString('he-IL')+' '+({ILS:'₪',USD:'$',EUR:'€'}[S.cur]||'₪')+(S.perPerson?' לאדם':' לכולם')+'. אחרי שהתוצאות נטענות, הפעילו מסנן מחיר באתר ההשוואה.']);
+ if(S.anywhere)t.push(['„לכל מקום״','סקייסקנר וגוגל מציגים מפה של המחירים הזולים ביותר מישראל. מצאתם יעד? חזרו לכאן ובחרו אותו להשוואה מלאה.']);
+ t.push(['התראת מחיר','לא דחוף? הפעילו התראת מחיר ב־Google Flights או בסקייסקנר, וקבלו הודעה כשהמחיר יורד.']);
+ return t.slice(0,6);}
+$('#resIn').addEventListener('click',e=>{
+ const sk=e.target.closest('[data-ski]');if(sk){openSki(sk.dataset.ski);return;}
+ const ht=e.target.closest('[data-hot]');if(ht){openHot(ht.dataset.hot);return;}
+ const p=e.target.closest('[data-pick]');if(p){S.to=p.dataset.pick;S.anywhere=false;renderEd();renderAll();$('#res').scrollIntoView({block:'start'});autoInfo();return;}
+ if(e.target.id==='backSug'){S.to=null;renderEd();renderAll();return;}
+ if(e.target.id==='copyAll'){const txt=M.rank(S).map(p=>p.name+': '+p.url(S)).join('\n');
+  try{navigator.clipboard.writeText(txt).then(()=>{e.target.textContent='הועתק ✓';},()=>{e.target.textContent='לא ניתן להעתיק כאן';});}catch(x){e.target.textContent='לא ניתן להעתיק כאן';}}
+});
+// ברירות מחדל לטופס המדויק
+const t0=M.today();$('#xDep').value=M.iso(M.add(t0,30));$('#xRet').value=M.iso(M.add(t0,37));$('#xDep').min=$('#xRet').min=M.iso(t0);
+}
+</script>
+</body>
+</html>
