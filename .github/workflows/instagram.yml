@@ -1,0 +1,43 @@
+name: Instagram daily campaign
+on:
+  schedule:
+    - cron: '17 6 * * *'   # 08:17 שעון ישראל (חורף)
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install image tools
+        run: |
+          pip install pillow
+          mkdir -p fonts
+          curl -sL -o fonts/Rubik.ttf "https://github.com/google/fonts/raw/main/ofl/rubik/Rubik%5Bwght%5D.ttf"
+      - name: Pick today's campaign
+        env:
+          ORIGIN: ${{ vars.ORIGIN || 'TLV' }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://zanaamir.github.io/maof/' }}
+        run: node marketing/content.js > /tmp/content.json && cat /tmp/content.json
+      - name: Render image
+        run: |
+          D=$(date -u +%F)
+          python marketing/render.py /tmp/content.json marketing/out/$D.jpg
+          echo "IMG=marketing/out/$D.jpg" >> $GITHUB_ENV
+      - name: Commit image (Instagram needs a public URL)
+        run: |
+          git config user.name "aerivo-bot"
+          git config user.email "aerivo-bot@users.noreply.github.com"
+          git add "$IMG" && git commit -m "Instagram post $(date -u +%F)" && git push
+      - name: Wait until the image is public
+        run: |
+          URL="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/main/$IMG"
+          for i in $(seq 1 30); do code=$(curl -s -o /dev/null -w '%{http_code}' "$URL"); [ "$code" = "200" ] && break; sleep 10; done
+          echo "IMG_URL=$URL" >> $GITHUB_ENV
+      - name: Publish to Instagram
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          DRY_RUN: ${{ vars.DRY_RUN || '0' }}
+        run: python marketing/publish.py "$IMG_URL" /tmp/content.json

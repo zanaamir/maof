@@ -119,8 +119,16 @@ var D=[
 ['SYD','סידני','Sydney','אוסטרליה','אוסטרליה','oc','city,nature',[10,11,12,1,2,3,4],20,0,'']
 ];
 var REG={eu:'אירופה',med:'ים תיכון קרוב',usa:'צפון אמריקה',fe:'המזרח הרחוק',af:'אפריקה',me:'המפרץ',sa:'מרכז ודרום אמריקה',il:'ישראל',oc:'אוקיאניה'};
+var _DT=(typeof CITY!=='undefined')?{CITY:CITY,ORIGINS:ORIGINS,CLIM:CLIM,SKITAG:SKITAG,HOTTAG:HOTTAG}:require('./data.js');
+var LANGS=['he','en','fr','es','ru','ar','zh'];
 var DEST={};
-D.forEach(function(r){DEST[r[0]]={c:r[0],he:r[1],en:r[2],al:r[3]?r[3].split('|'):[],co:r[4],r:r[5],t:r[6].split(','),m:r[7],h:r[8],dir:!!r[9],note:r[10]};});
+D.forEach(function(r){var c=_DT.CITY[r[0]];DEST[r[0]]={c:r[0],he:r[1],en:r[2],al:r[3]?r[3].split('|'):[],co:r[4],r:r[5],t:r[6].split(','),m:r[7],h:r[8],dir:!!r[9],note:r[10],
+ n:{he:r[1],en:r[2],fr:c[0],es:c[1],ru:c[2],ar:c[3],zh:c[4]},iso:c[5],lat:c[6],lon:c[7],cl:c[8]};});
+var ORIG={};Object.keys(_DT.ORIGINS).forEach(function(k){var o=_DT.ORIGINS[k];ORIG[k]={c:k,n:{he:o[0],en:o[1],fr:o[2],es:o[3],ru:o[4],ar:o[5],zh:o[6]},iso:o[7],lat:o[8],lon:o[9]};});
+function place(c){return DEST[c]||ORIG[c]||null;}
+function cname(c,l){var p=place(c);return p?(p.n[l]||p.n.en):c;}
+function distKm(a,b){var p=place(a),q=place(b);if(!p||!q)return 3000;var R=6371,r=Math.PI/180,dl=(q.lat-p.lat)*r,dn=(q.lon-p.lon)*r;var x=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(p.lat*r)*Math.cos(q.lat*r)*Math.sin(dn/2)*Math.sin(dn/2);return 2*R*Math.asin(Math.sqrt(x));}
+function hours(from,to){var d=distKm(from,to);return Math.round((d/800+0.5)*2)/2;}
 var GROUPS={
  'יוון':['ATH','RHO','HER','JTR','JMK','SKG','CFU'],'האיים היוונים':['RHO','HER','JTR','JMK','CFU'],'איים יווניים':['RHO','HER','JTR','JMK','CFU'],
  'איטליה':['ROM','MIL','VCE','NAP','FLR'],'ספרד':['BCN','MAD','PMI','TFS'],'תאילנד':['BKK','HKT','USM'],'תאלנד':['BKK','HKT','USM'],
@@ -181,7 +189,8 @@ function today(now){var n=now?new Date(now):new Date();return mk(n.getFullYear()
 var IDX=[];
 (function(){
  function push(a,k,v){a=norm(a).replace(/-/g,' ');if(a.length>1)IDX.push({a:a,k:k,v:v});}
- Object.keys(DEST).forEach(function(c){var d=DEST[c];push(d.he,'d',c);push(d.en,'d',c);d.al.forEach(function(a){push(a,'d',c);});});
+ Object.keys(DEST).forEach(function(c){var d=DEST[c];LANGS.forEach(function(l){push(d.n[l],'d',c);});d.al.forEach(function(a){push(a,'d',c);});});
+ Object.keys(ORIG).forEach(function(c){LANGS.forEach(function(l){push(ORIG[c].n[l],'o2',c);});});
  Object.keys(GROUPS).forEach(function(g){push(g,'g',g);});
  Object.keys(REGIONS).forEach(function(g){push(g,'r',REGIONS[g]);});
  Object.keys(ORIGIN).forEach(function(g){push(g,'o',ORIGIN[g]);});
@@ -198,7 +207,7 @@ var HOL=[ // חגים ומועדים (תאריכי טיסה מומלצים)
  {k:['סילבסטר','ראש השנה האזרחית','השנה החדשה','new year'],he:'סילבסטר',f:'2026-12-29',t:'2027-01-02'},
  {k:['החופש הגדול','חופש הגדול','חופשת הקיץ','החופש','חופש גדול'],he:'החופש הגדול',month:'2027-07'}
 ];
-var MON=[['ינואר','jan'],['פברואר','פבואר','feb'],['מרץ','מרס','מארס','march'],['אפריל','april'],['מאי'],['יוני','june'],['יולי','july'],['אוגוסט','אוגסט','august'],['ספטמבר','september'],['אוקטובר','october'],['נובמבר','november'],['דצמבר','december']];
+var MON=[['ינואר','jan','january'],['פברואר','פבואר','feb','february'],['מרץ','מרס','מארס','march'],['אפריל','april','apr'],['מאי'],['יוני','june'],['יולי','july'],['אוגוסט','אוגסט','august','aug'],['ספטמבר','september','sept'],['אוקטובר','october','oct'],['נובמבר','november','nov'],['דצמבר','december','dec']];
 var MONTHRE=MON.map(function(a,i){return {i:i+1,re:a};});
 var MNAMES=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
 function monthAlt(){var all=[];MON.forEach(function(a){all=all.concat(a);});return all.sort(function(a,b){return b.length-a.length;}).join('|');}
@@ -206,10 +215,39 @@ var MALT=monthAlt();
 function monthIdx(w){for(var i=0;i<MON.length;i++)if(MON[i].indexOf(w)>=0)return i+1;return 0;}
 function yearFor(m,d,t0,y){if(y)return y<100?2000+y:y;var y0=t0.getFullYear();var cand=mk(y0,m,d||28);return cand<t0?y0+1:y0;}
 
+
+// מילות מפתח בשפות נוספות מתורגמות למילים שהמנתח מכיר
+var XL=[
+ [/(\d{1,2})\s*月\s*(\d{1,2})\s*[日号]/g,function(m,a,b){return ' '+b+' ב'+MNAMES[+a-1]+' ';}],
+ [/(?:^|\s)(\d{1,2})\s*月/g,function(m,a){return ' ב'+MNAMES[+a-1]+' ';}],
+ [/十二月/g,' בדצמבר '],[/十一月/g,' בנובמבר '],[/十月/g,' באוקטובר '],[/九月/g,' בספטמבר '],[/八月/g,' באוגוסט '],[/七月/g,' ביולי '],[/六月/g,' ביוני '],[/五月/g,' במאי '],[/四月/g,' באפריל '],[/三月/g,' במרץ '],[/二月/g,' בפברואר '],[/一月/g,' בינואר ']
+];
+var XW=[ // [regex source, replacement]
+ ['janvier|enero|январ[а-яё]*|يناير','ינואר'],['février|fevrier|febrero|феврал[а-яё]*|فبراير','פברואר'],['mars|marzo|март[а-яё]*|مارس','מרץ'],['avril|abril|апрел[а-яё]*|أبريل|ابريل','אפריל'],
+ ['mai|mayo|май|мая|мае|مايو','מאי'],['juin|junio|июн[а-яё]*|يونيو','יוני'],['juillet|julio|июл[а-яё]*|يوليو','יולי'],['août|aout|agosto|август[а-яё]*|أغسطس|اغسطس','אוגוסט'],
+ ['septembre|septiembre|сентябр[а-яё]*|سبتمبر','ספטמבר'],['octobre|octubre|октябр[а-яё]*|أكتوبر|اكتوبر','אוקטובר'],['novembre|noviembre|ноябр[а-яё]*|نوفمبر','נובמבר'],['décembre|decembre|diciembre|декабр[а-яё]*|ديسمبر','דצמבר'],
+ ['adultes?|adultos?|взрослы[хе]|взрослых|بالغين|بالغ|个?成人|大人','מבוגרים'],['enfants?|niños|niñas|hijos|дет[а-яё]*|ребен[а-яё]+|ребён[а-яё]+|أطفال|طفل|个?孩子|个?儿童|小孩','ילדים'],
+ ['bébé|bebe|bebé|младен[а-я]*|رضيع|婴儿|宝宝','תינוק'],['en couple|couple|pareja|пара|вдвоём|вдвоем|زوجين|夫妻|情侣|两个人','זוג'],['seule?|solo yo|один|одна|وحدي|一个人','לבד'],
+ ['nuits?|noches?|ноч[еий]+|ночь|ليال[يٍ]*|ليلة|晚|夜','לילות'],['jours?|días?|дн[яейи]+|день|أيام|يوم|天','ימים'],['semaines?|semanas?|недел[юяи]+|أسبوع|一周|周','שבוע'],
+ ['direct|directo|sans escale|sin escalas|прям[а-я]+|без пересадок|مباشر[ةا]?|直飞','ישירה'],['affaires|negocios|бизнес[- ]?класс[а-я]*|бизнес|درجة الأعمال|رجال الأعمال|商务舱','עסקים'],
+ ['aller simple|solo ida|в одну сторону|ذهاب فقط|单程','כיוון אחד'],['mois prochain|próximo mes|proximo mes|следующем месяце|в следующем месяце|الشهر القادم|下个月|下月','בחודש הבא'],
+ ['été|ete|verano|летом|лето|الصيف|夏天|夏季','בקיץ'],['hiver|invierno|зимой|зима|الشتاء|冬天|冬季','בחורף'],['printemps|primavera|весной|الربيع|春天','באביב'],['automne|otoño|осенью|الخريف|秋天','בסתיו'],
+ ['ski|esquí|esqui|лыж[а-я]*|горнолыжн[а-я]*|التزلج|تزلج|滑雪','סקי'],['plage|playa|пляж[а-я]*|на море|شاطئ|海滩|海边|tout compris|todo incluido|всё включено|все включено','חוף'],
+ ['lune de miel|luna de miel|медовый месяц|شهر العسل|蜜月|romantique|romántico|романтич[а-я]*|رومانسي','ירח דבש'],['safari|сафари|سفاري|野生动物','ספארי'],
+ ['nature|naturaleza|природ[а-я]+|طبيعة|徒步|trekking|randonnée','טבע'],['fête|fiesta|вечеринк[а-я]*|حفلات|派对','מסיבות'],['famille|familia|семь[еяи]|семьёй|عائلة|家庭','משפחה'],
+ ['n.importe où|cualquier lugar|куда угодно|أي مكان|任何地方|随便','לאן שזול'],
+ ['europe|europa|европ[а-я]*|أوروبا|اوروبا|欧洲','אירופה'],['asie|asia|ази[яию]|آسيا|اسيا|亚洲','אסיה'],['afrique|áfrica|africa|африк[а-я]+|أفريقيا|افريقيا|非洲','אפריקה'],['états-unis|etats-unis|estados unidos|сша|америк[а-я]+|أمريكا|امريكا|美国','ארהב'],
+ ['bagage|maleta|equipaje|багаж[а-я]*|حقيبة|أمتعة|行李','מזוודה'],['de |desde |из |من |从','מ'],
+];
+function xlate(t){
+ XL.forEach(function(p){t=t.replace(p[0],p[1]);});
+ XW.forEach(function(p){if(p[1]==='מ')return;t=t.replace(new RegExp('(^|[^a-zà-ÿа-яё])('+p[0]+')(?=$|[^a-zà-ÿа-яё])','gi'),function(m,a){return a+' '+p[1]+' ';});});
+ return t.replace(/\s+/g,' ');
+}
 // ---------- ניתוח טקסט חופשי
 function parse(input,now){
  var t0=today(now),raw=String(input||'');
- var t=numWords(norm(raw)).replace(/(^|[^א-ת])(ו)?פלוס(?![א-ת])/g,'$1 + ').replace(/\s+/g,' ');
+ var t=numWords(xlate(norm(raw))).replace(/(^|[^א-ת])(ו)?פלוס(?![א-ת])/g,'$1 + ').replace(/\s+/g,' ');
  var w=t.replace(/(^|\s)([ולבמה]) ?-? ?(?=[א-ת])/g,'$1$2').replace(/-/g,' ').replace(/\s+/g,' ');
  var r={from:'TLV',to:null,cands:[],region:null,types:[],dep:null,ret:null,month:null,flex:0,nights:null,oneway:false,adults:null,kids:[],kidsAgeUnknown:0,infants:0,cabin:'economy',direct:false,budget:null,cur:null,perPerson:false,maxH:null,holiday:null,anywhere:false,weekend:false,bags:false,ask:[],notes:[]};
  // יעדים
@@ -224,6 +262,7 @@ function parse(input,now){
    var pre=m[2],before=w.slice(Math.max(0,s-8),s);
    var isFrom=(/מ/.test(pre)&&!/ל/.test(pre))||/(from|יוצא|יוצאים|המראה)\s*$/.test(before);
    if(x.k==='o'&&!/ל/.test(pre)){origins.push({c:x.v,p:s});used.push([s,e]);continue;}
+   if(x.k==='o2'){if(ORIG[x.v]&&x.v!=='TLV'||!/ל/.test(pre)){origins.push({c:x.v,p:s});used.push([s,e]);}continue;}
    used.push([s,e]);
    if(x.k==='d'){(isFrom?origins:dests).push({c:x.v,p:s});}
    else if(x.k==='g'){if(!isFrom)groups.push({g:x.v,p:s});}
@@ -337,7 +376,7 @@ function parsePax(t,w,r){
  var m,a=null,k=null,ages=[];
  var tw=w;
  // גילאים: "בני 5 ו 8", "בגילאי 3,6 ו10", "ילד בן 4"
- var AR='(?:בני|בנות|בגילאי|בגילאים|גילאי|גילאים|בגיל|בן|בת|גיל|ages?|aged)\\s*((?:\\d{1,2}(?!\\d|[./]\\d)(?:\\s*(?:,|ו-?|and|&|\\+)\\s*)?)+)';
+ var AR='(?:^|[^א-ת])(?:בני|בנות|בגילאי|בגילאים|גילאי|גילאים|בגיל|בן|בת|גיל|ages?|aged)\\s*((?:\\d{1,2}(?!\\d|[./]\\d)(?:\\s*(?:,|ו-?|and|&|\\+)\\s*)?)+)';
  var kx=/(\d{1,2})\s*(ילדים|ילדות|ילד|ילדה|kids|children)(?![א-ת])/.exec(tw),kExp=kx?+kx[1]:0;
  var MR='ב?('+MALT+')';
  function scan(txt,collect){
@@ -381,7 +420,7 @@ function parsePax(t,w,r){
  if(a===null&&/(אני ו|עם )ה?הורים שלי|אני וההורים/.test(tw))a=3;
  if(a===null&&/(אשתי|אישתי|בעלי|בת הזוג|בן הזוג|בת זוגי|בן זוגי|החבר שלי|החברה שלי|my wife|my husband|my partner)/.test(tw))a=2;
  var pl=/(?:^|[^\d./])(\d)\s*\+\s*(\d)(?![\d./])/.exec(tw);if(pl){if(a===null)a=+pl[1];if(k===null)k=+pl[2];}
- var cp=/(זוג|מבוגרים|אני ואשתי|אני ואישתי|אני ובעלי|שנינו|הורים|ההורים)\s*(?:\+|ועוד|ו|עם)\s*(\d)(?![\d./-])(?!\s*(?:מבוגר|חבר|אנשים|זוג|לילות|לילה|ימים|יום|שבוע|שעות|חודש|[./]|-\s*\d|עד\s*\d))/.exec(tw);
+ var cp=/(זוג|מבוגרים|אני ואשתי|אני ואישתי|אני ובעלי|שנינו|הורים|ההורים)\s*(?:\+|ועוד|ו|עם)\s*(\d)(?![\d./-])(?!\s*(?:מבוגר|חבר|אנשים|זוג|לילות|לילה|ימים|יום|שבוע|שעות|חודש|[./]|-\s*\d|עד\s*\d{1,2}(?!\d)))/.exec(tw);
  if(cp&&k===null){k=+cp[2];if(a===null)a=2;}
  var kidAges=ages.filter(function(x){return x>=2;}),infAges=ages.filter(function(x){return x<2;});
  if(infAges.length>inf)inf=infAges.length;
@@ -471,34 +510,114 @@ var HOTELS={
  RIO:{ss:'Copacabana',h:[['Belmond Copacabana Palace','קופקבנה האיקוני'],['Hotel Fasano Rio de Janeiro','איפנמה, בריכת גג']]},
  CPT:{ss:'Cape Town',h:[['One&Only Cape Town','ווטרפרונט'],['The Twelve Apostles Hotel','קמפס ביי, נוף לאוקיינוס'],['The Table Bay Hotel','נמל ונוף להר']]}
 };
+// אתרי סקי בקרבת כל שער (זמן נסיעה משוער מהשדה)
+var SKI={
+ GVA:{season:[12,1,2,3,4],peak:[1,2,3],r:[['שאמוני','1:15','מונבלאן, סקי אתגרי ונופים','Chamonix-Mont-Blanc ski'],['פורט דו סולי (מורזין, לה ז׳ה)','1:15','אזור ענק, מתאים למשפחות','Les Portes du Soleil Morzine'],['ורבייה','2:00','4 העמקים, חיי לילה','Verbier ski resort'],['פליין – גרנד מסיף','1:00','קרוב ונוח, שלג אמין','Flaine ski resort'],['לה קלוזה','1:00','כפר אלפיני קלאסי','La Clusaz ski resort']]},
+ GNB:{season:[12,1,2,3,4],peak:[1,2,3],r:[['אלפ ד׳ואז','1:30','מסלולים שטופי שמש, לכל הרמות','Alpe d’Huez ski resort'],['לה דז׳ אלפ','1:30','קרחון וסקי גבוה','Les 2 Alpes ski resort'],['ואל טורנס – 3 העמקים','2:30','האתר הגבוה באירופה, אהוב על ישראלים','Val Thorens ski resort'],['טין / ואל דיזר','2:45','שלג אמין עד אפריל','Tignes ski resort'],['לה פלאן','2:15','פאראדיסקי, משפחתי','La Plagne ski resort']]},
+ INN:{season:[12,1,2,3,4],peak:[1,2,3],r:[['קרחון שטובאי','0:45','סקי מאוקטובר עד יוני','Stubai Glacier'],['מאיירהופן – צילרטל','1:00','מסלולים מגוונים ואפרה־סקי','Mayrhofen ski'],['איצגל','1:15','שלג אמין וחיי לילה','Ischgl Silvretta Arena'],['סנט אנטון','1:15','סקי מתקדם, מהטובים באלפים','St. Anton am Arlberg ski'],['זולדן','1:15','קרחונים ושלג עד מאי','Sölden ski area']]},
+ SZG:{season:[12,1,2,3,4],peak:[1,2,3],r:[['זלבאך – הינטרגלם','1:15','אזור גדול ומקושר','Skicircus Saalbach Hinterglemm'],['צל אם זה – קפרון','1:15','קרחון ונוף אגם','Kitzsteinhorn Kaprun'],['בד גשטיין','1:30','סקי ומעיינות חמים','Bad Gastein ski Stubnerkogel'],['אוברטאורן','1:00','שלג מוקדם ואמין','Obertauern ski'],['פלכאו – סקי אמאדה','1:00','משפחתי וגדול','Flachau ski amadé']]},
+ VRN:{season:[12,1,2,3],peak:[1,2,3],r:[['מדונה די קמפיליו','2:30','דולומיטים יוקרתי','Madonna di Campiglio ski'],['ואל די סולה (פולגרידה־מרילווה)','2:30','משתלם ואהוב על ישראלים','Folgarida Marilleva ski'],['ואל די פאסה – קנאצ׳י','2:30','סלה רונדה בדולומיטים','Canazei Belvedere ski'],['ואל גרדנה','2:30','דולומיטי סופרסקי','Val Gardena ski']]},
+ TRN:{season:[12,1,2,3],peak:[1,2,3],r:[['סאוזה ד׳אולקס','1:15','ויה לאטאה, חיי לילה','Sauze d’Oulx ski'],['ססטרייר','1:30','אתר אולימפי','Sestriere ski'],['ברדונקיה','1:15','קרוב ונוח','Bardonecchia ski'],['צ׳רביניה','1:45','מתחת למטרהורן, שלג גבוה','Breuil-Cervinia ski']]},
+ MIL:{season:[12,1,2,3,4],peak:[1,2,3],r:[['צ׳רביניה','2:00','סקי גבוה עד שווייץ','Breuil-Cervinia ski'],['ליביניו','3:30','דיוטי פרי ושלג אמין','Livigno ski'],['בורמיו','3:00','מעיינות חמים','Bormio ski'],['קורמאיור','2:00','מונבלאן מהצד האיטלקי','Courmayeur Mont Blanc ski']]},
+ MUC:{season:[12,1,2,3],peak:[1,2],r:[['גרמיש־פרטנקירכן','1:15','הר הצוגשפיצה','Garmisch Classic ski'],['קיצביהל','1:45','מסלול השטרייף המפורסם','KitzSki Kitzbühel'],['סקי וולט – וילדר קייזר','1:30','מהגדולים באוסטריה','SkiWelt Wilder Kaiser Brixental'],['צילרטל','1:45','מגוון ואפרה־סקי','Zillertal Arena']]},
+ ZRH:{season:[12,1,2,3,4],peak:[1,2,3],r:[['לאקס','1:45','פארקי סנובורד','LAAX ski'],['אנגלברג','1:30','מתחת להר טיטליס','Engelberg Titlis'],['דאבוס־קלוסטרס','2:00','אזור עצום','Davos Klosters Parsenn'],['סנט מוריץ','3:00','יוקרה וזוהר','Corviglia St. Moritz']]},
+ SOF:{season:[12,1,2,3],peak:[1,2],r:[['בנסקו','2:30','הכי פופולרי בבולגריה, משתלם','Bansko ski'],['בורובץ','1:15','קרוב לסופיה, למתחילים ומשפחות','Borovets ski'],['פמפורובו','3:30','שמשי ונוח למתחילים','Pamporovo ski']]},
+ TBS:{season:[12,1,2,3,4],peak:[1,2,3],r:[['גודאורי','2:00','מחירים נמוכים, שלג טוב ופריירייד','Gudauri ski resort'],['בקוריאני','3:00','משפחתי ושקט','Bakuriani ski resort']]},
+ DEN:{season:[11,12,1,2,3,4],peak:[1,2,3],r:[['ברקנרידג׳','1:45','עיירת כורים מקסימה','Breckenridge Ski Resort'],['קיסטון','1:30','סקי לילה','Keystone Resort ski'],['ווייל','2:00','מהגדולים בצפון אמריקה','Vail Mountain'],['אספן','3:45','יוקרה, אפשר גם לטוס ישירות','Aspen Snowmass']]}
+};
+// מלונות פופולריים ליעדי בטן גב: [שם, סגנון, אזור לחיפוש בבוקינג]
+var HOTELS={
+ ETM:{ss:'Eilat',h:[['Dan Eilat','יוקרה על הטיילת'],['Isrotel Royal Beach','יוקרה, קרוב לחוף'],['Herods Palace Eilat','מתחם מלונות ובריכות'],['Isrotel King Solomon','משפחתי, הרבה פעילויות לילדים']]},
+ LCA:{ss:'Larnaca',h:[['Radisson Blu Hotel Larnaca','על החוף, קרוב לשדה'],['Golden Bay Beach Hotel','חוף פרטי, משפחתי'],['Lordos Beach Hotel','הכל כלול, ידידותי לישראלים']]},
+ PFO:{ss:'Paphos',h:[['Annabelle Hotel Paphos','יוקרה ליד הנמל'],['Elysium Hotel Paphos','יוקרה וזוגות'],['Coral Beach Hotel & Resort','מפרץ פרטי, משפחות'],['Olympic Lagoon Resort Paphos','הכל כלול']]},
+ RHO:{ss:'Rhodes',h:[['Lindos Blu','למבוגרים בלבד, נוף ללינדוס'],['Atrium Platinum Resort Rhodes','יוקרה וספא'],['Mitsis Grand Hotel Beach Hotel','בעיר רודוס, על החוף']]},
+ HER:{ss:'Crete',h:[['Stella Island Luxury Resort','למבוגרים, וילות על המים'],['Aldemar Knossos Royal','משפחתי, הכל כלול'],['Creta Maris Resort','מתחם ענק ופארק מים'],['Abaton Island Resort','יוקרה וספא']]},
+ JMK:{ss:'Mykonos',h:[['Cavo Tagoo Mykonos','איקוני, בריכת אינסוף'],['Santa Marina Resort Mykonos','יוקרה וחוף פרטי'],['Bill & Coo Suites','זוגות, נוף לשקיעה']]},
+ JTR:{ss:'Santorini',h:[['Grace Hotel Santorini','קלדרה, זוגות'],['Canaves Oia','סוויטות על הצוק'],['Andronis Luxury Suites','ירח דבש באויה']]},
+ CFU:{ss:'Corfu',h:[['Ikos Dassia','הכל כלול יוקרתי'],['MarBella Corfu','משפחות וזוגות'],['Grecotel Corfu Imperial','חצי אי פרטי']]},
+ AYT:{ss:'Antalya',h:[['Maxx Royal Belek','הכל כלול יוקרתי'],['Rixos Premium Belek','משפחות, פארק ילדים'],['Delphin Imperial Lara','הכל כלול, לארה']]},
+ BJV:{ss:'Bodrum',h:[['Mandarin Oriental Bodrum','יוקרה ושקט'],['Lujo Hotel Bodrum','הכל כלול יוקרתי'],['Rixos Premium Bodrum','חוף ומסיבות']]},
+ TIV:{ss:'Budva',h:[['Regent Porto Montenegro','מרינה יוקרתית בטיבאט'],['Avala Resort & Villas','ליד העיר העתיקה בבודווה'],['Splendid Conference & Spa Resort','על חוף בצ׳יצ׳י']]},
+ DBV:{ss:'Dubrovnik',h:[['Hotel Excelsior Dubrovnik','נוף לעיר העתיקה'],['Hotel Bellevue Dubrovnik','חוף פרטי במפרץ'],['Valamar Dubrovnik President','משפחות, חצי אי באבאק']]},
+ SPU:{ss:'Split',h:[['Le Méridien Grand Hotel Lav','חוף פרטי וספא'],['Radisson Blu Resort & Spa Split','על החוף, קרוב לעיר']]},
+ BOJ:{ss:'Sunny Beach',h:[['Barceló Royal Beach','הכל כלול, חוף השמש'],['Meliá Sunny Beach','משפחות, על החוף']]},
+ VAR:{ss:'Golden Sands',h:[['International Hotel Casino & Tower Suites','יוקרה, גולדן סנדס'],['Admiral Hotel','הכל כלול על החוף']]},
+ BUS:{ss:'Batumi',h:[['Sheraton Batumi Hotel','נוף לים השחור'],['Hilton Batumi','על הבולווארד'],['Radisson Blu Hotel Batumi','מרכזי']]},
+ NAP:{ss:'Amalfi Coast',h:[['Hotel Santa Caterina','אמאלפי, מעלית לחוף'],['Le Sirenuse','פוזיטנו האיקונית'],['Grand Hotel Excelsior Vittoria','סורנטו, נוף לווזוב']]},
+ BCN:{ss:'Barcelona',h:[['W Barcelona','על החוף'],['Hotel Arts Barcelona','יוקרה ליד המרינה']]},
+ PMI:{ss:'Mallorca',h:[['Iberostar Selection Playa de Palma','על החוף בפלמה'],['Zafiro Palace Alcudia','משפחות, הכל כלול'],['Belmond La Residencia','בוטיק בדייה']]},
+ TFS:{ss:'Tenerife',h:[['Bahía del Duque','יוקרה, קוסטה אדחה'],['The Ritz-Carlton Abama','מתחם עצום ונוף'],['Hard Rock Hotel Tenerife','משפחות ובריכות']]},
+ MLA:{ss:'Malta',h:[['Hilton Malta','סנט ג׳וליאנס, מרינה'],['InterContinental Malta','בריכות וחוף פרטי'],['Radisson Blu Resort St. Julian’s','על הים']]},
+ NCE:{ss:'Nice',h:[['Hotel Le Negresco','איקוני על הטיילת'],['Hyatt Regency Nice Palais de la Méditerranée','על הפרומנד'],['Hôtel du Cap-Eden-Roc','אנטיב, יוקרה']]},
+ LIS:{ss:'Cascais',h:[['Hotel Albatroz','קשקאיש, על הים'],['Pestana Palace','ארמון בליסבון'],['Penha Longa Resort','סינטרה, גולף וספא']]},
+ ATH:{ss:'Athens Riviera',h:[['Four Seasons Astir Palace','הריביירה האתונאית'],['Grand Resort Lagonissi','וילות וחופים פרטיים'],['Hotel Grande Bretagne','קלאסי בסינטגמה']]},
+ SKG:{ss:'Halkidiki',h:[['Sani Resort','חלקידיקי, משפחות'],['Ikos Oceania','הכל כלול יוקרתי'],['Danai Beach Resort','יוקרה וזוגות']]},
+ DXB:{ss:'Dubai',h:[['Atlantis The Palm','פארק מים, משפחות'],['Jumeirah Beach Hotel','חוף ופארק מים'],['Burj Al Arab','האיקון של דובאי'],['One&Only Royal Mirage','גני ענק וחוף']]},
+ AUH:{ss:'Abu Dhabi',h:[['Emirates Palace Mandarin Oriental','ארמון וחוף פרטי'],['The St. Regis Saadiyat Island','חוף סעדיית'],['W Abu Dhabi – Yas Island','ליד פארקי יאס']]},
+ HKT:{ss:'Phuket',h:[['Trisara','וילות עם בריכה'],['Kata Rocks','מבט לים, זוגות'],['Amanpuri','יוקרה שקטה']]},
+ USM:{ss:'Koh Samui',h:[['Four Seasons Resort Koh Samui','וילות על הצוק'],['W Koh Samui','זוגות, חוף מאה־נם'],['Banyan Tree Samui','וילות ספא']]},
+ DPS:{ss:'Bali',h:[['The Mulia','נוסה דואה, חוף'],['AYANA Resort Bali','ג׳ימבראן, בר הצוק'],['Four Seasons Resort Bali at Jimbaran Bay','וילות זוגיות']]},
+ MLE:{ss:'Maldives',h:[['Kurumba Maldives','10 דקות מהשדה, משפחות'],['Sun Siyam Iru Fushi','משפחות וזוגות'],['Soneva Fushi','יוקרה יחפה'],['Conrad Maldives Rangali Island','מסעדה תת־ימית']]},
+ SEZ:{ss:'Mahé',h:[['Four Seasons Resort Seychelles','וילות על הגבעה'],['Constance Ephelia','שני חופים, משפחות'],['Hilton Seychelles Labriz','האי סילואט']]},
+ MRU:{ss:'Mauritius',h:[['LUX* Belle Mare','חוף לבן, משפחות'],['One&Only Le Saint Géran','יוקרה, חצי אי'],['Shangri-La Le Touessrok','איים פרטיים']]},
+ ZNZ:{ss:'Zanzibar',h:[['The Residence Zanzibar','וילות עם בריכה'],['Zuri Zanzibar','קנדואה, חוף מושלם'],['Meliá Zanzibar','חוף פרטי']]},
+ CUN:{ss:'Cancun',h:[['Le Blanc Spa Resort','למבוגרים, הכל כלול'],['Hyatt Ziva Cancun','משפחות, הכל כלול'],['NIZUC Resort & Spa','יוקרה וחופים']]},
+ PUJ:{ss:'Punta Cana',h:[['Paradisus Palma Real','הכל כלול, משפחות'],['Hard Rock Hotel Punta Cana','פארק מים ומסיבות'],['Excellence Punta Cana','למבוגרים בלבד']]},
+ MIA:{ss:'Miami Beach',h:[['Fontainebleau Miami Beach','איקוני ומסיבות'],['Faena Hotel Miami Beach','יוקרה ואמנות'],['The Setai Miami Beach','זוגות ושקט']]},
+ LAX:{ss:'Santa Monica',h:[['Shutters on the Beach','סנטה מוניקה, על החוף'],['Hotel Casa del Mar','נוף לפסיפיק']]},
+ GOI:{ss:'Goa',h:[['Taj Exotica Resort & Spa Goa','דרום גואה, שקט'],['The Leela Goa','לגונה וחוף'],['W Goa','צפון, חיי לילה']]},
+ CMB:{ss:'Bentota',h:[['Cinnamon Bentota Beach','חוף מערבי'],['Anantara Peace Haven Tangalle','יוקרה בדרום'],['Jetwing Lighthouse','גאלה, בעיצוב באווה']]},
+ MNL:{ss:'El Nido',h:[['El Nido Resorts Lagen Island','פלאוואן, לגונות'],['Shangri-La Boracay','בורקאי, חוף פרטי']]},
+ RIO:{ss:'Copacabana',h:[['Belmond Copacabana Palace','קופקבנה האיקוני'],['Hotel Fasano Rio de Janeiro','איפנמה, בריכת גג']]},
+ CPT:{ss:'Cape Town',h:[['One&Only Cape Town','ווטרפרונט'],['The Twelve Apostles Hotel','קמפס ביי, נוף לאוקיינוס'],['The Table Bay Hotel','נמל ונוף להר']]}
+};
 var GOODWHY={ski:'שיא עונת הסקי, שלג אמין',beach:'ים חם ושמש',city:'מזג אוויר נוח לטיול רגלי',safari:'עונה יבשה, הכי קל לראות חיות',nature:'תנאים טובים לטבע וטרקים',romantic:'מזג אוויר מושלם לחופשה זוגית',party:'העונה התוססת',family:'מזג אוויר נוח למשפחות',shopping:'עונה טובה לקניות'};
-function badWhy(d,mo,type){
- if(type==='ski')return 'מחוץ לעונת הסקי, רוב האתרים סגורים';
- if((d.r==='me'||d.r==='il')&&mo>=6&&mo<=9)return 'חם מאוד בקיץ, לעתים מעל 40 מעלות';
- if(d.r==='fe'||d.r==='af'||d.r==='sa'||d.r==='oc')return 'עונת גשמים או חום כבד ביעד';
- if((d.r==='eu'||d.r==='med')&&(mo>=11||mo<=3))return type==='beach'||d.t[0]==='beach'?'קר מדי לים ולחוף':'קר וגשום יחסית, ימים קצרים';
- if((d.r==='eu'||d.r==='med')&&mo>=6&&mo<=8)return 'חם ועמוס תיירים';
- return 'מזג האוויר פחות נוח בחודש הזה';
-}
+var ISL=['MLE','SEZ','MRU','ZNZ','JMK','JTR','CUN','PUJ'];
+function qMonth(q){return q.month?+q.month.slice(5):q.dep?+q.dep.slice(5,7):0;}
+function climate(code,mo){var d=DEST[code];if(!d||!mo)return null;var c=_DT.CLIM[d.cl];if(!c)return null;return {lo:c[0][mo-1],hi:c[1][mo-1],rain:(c[2]||[]).indexOf(mo)>=0};}
+// האם כדאי לטוס: לפי טמפרטורות ממוצעות אמיתיות, עונת גשמים ועונת סקי
 function verdict(code,q){
- var d=DEST[code];if(!d)return null;
- var mo=q.month?+q.month.slice(5):q.dep?+q.dep.slice(5,7):0;if(!mo)return null;
- var ski=(q.types||[]).indexOf('ski')>=0&&SKI[code];
- var type=ski?'ski':((q.types||[]).filter(function(t){return d.t.indexOf(t)>=0;})[0]||d.t[0]);
- var best=ski?SKI[code].season:d.m,peak=ski?SKI[code].peak:d.m;
- var near=best.some(function(m){return Math.abs(m-mo)===1||Math.abs(m-mo)===11;});
- var lvl=best.indexOf(mo)>=0?(ski&&peak.indexOf(mo)<0?'ok':'good'):(near&&!ski?'ok':'bad');
- var mn=MNAMES[mo-1],txt;
- if(lvl==='good')txt=mn+' מתאים מאוד ל'+d.he+': '+(GOODWHY[type]||'עונה מומלצת')+'.';
- else if(lvl==='ok')txt=ski?mn+' בתוך עונת הסקי ב'+d.he+', אבל השלג הכי טוב בדרך כלל ב'+peak.map(function(m){return MNAMES[m-1];}).join(', ')+'.':mn+' על גבול העונה ב'+d.he+'. אפשר לטוס, אבל מזג האוויר פחות יציב.';
- else txt=mn+' פחות מומלץ ל'+d.he+': '+badWhy(d,mo,type)+'.';
- var notes=[];
- if(q.holiday||mo===7||mo===8)notes.push('תקופת חופשות בישראל, המחירים גבוהים יותר. הזמינו מוקדם.');
- if(ski&&mo===2)notes.push('פברואר הוא גם עונת חופשות הסקי באירופה, ולכן עמוס יותר.');
- if(d.c==='DXB'||d.c==='AUH'){if(mo===12||mo===1)notes.push('השיא של העונה, אז המחירים גבוהים.');}
- return {lvl:lvl,txt:txt,notes:notes,best:best.slice().sort(function(a,b){return a-b;}).map(function(m){return MNAMES[m-1];})};
+ var d=DEST[code];var mo=qMonth(q);if(!d||!mo)return null;
+ var c=climate(code,mo);if(!c)return null;
+ var types=q.types||[],lvl,why,notes=[];
+ var ski=types.indexOf('ski')>=0&&SKI[code];
+ var beachy=types.indexOf('beach')>=0||(types.indexOf('romantic')>=0&&d.t.indexOf('beach')>=0)||(!types.length&&d.t[0]==='beach');
+ if(ski){var k=SKI[code];if(k.season.indexOf(mo)<0){lvl='bad';why='ski_closed';}else if(k.peak.indexOf(mo)>=0){lvl='good';why='ski_peak';}else{lvl='ok';why='ski_edge';}}
+ else if(types.indexOf('safari')>=0||d.t[0]==='safari'){if(d.m.indexOf(mo)>=0){lvl='good';why='safari_dry';}else{lvl=c.rain?'bad':'ok';why='safari_wet';}}
+ else if(beachy){if(c.rain){lvl=c.hi>=26?'ok':'bad';why='rain';}else if(c.hi>=26&&c.hi<=36){lvl='good';why='beach_hot';}else if(c.hi>36){lvl='ok';why='very_hot';}else if(c.hi>=23){lvl='ok';why='beach_warm';}else{lvl='bad';why='beach_cold';}}
+ else{if(c.rain){lvl='ok';why='rain';}else if(c.hi>=36){lvl='bad';why='very_hot';}else if(c.hi>=32){lvl='ok';why='hot';}else if(c.hi>=16){lvl='good';why='pleasant';}else if(c.hi>=9){lvl='ok';why='cool';}
+  else{var xmas=mo===12&&(d.r==='eu'||d.r==='usa')&&d.t.indexOf('city')>=0;lvl=xmas?'ok':'bad';why=xmas?'cold_xmas':'cold';}}
+ if(q.holiday||mo===7||mo===8||mo===12)notes.push('peak_prices');
+ if(ski&&mo===2)notes.push('eu_ski_holidays');
+ var best=[];for(var m=1;m<=12;m++){var tq={types:types,month:'2027-'+pad(m)};var vv=m===mo?null:quick(code,tq,m);if(m===mo?lvl==='good':vv==='good')best.push(m);}
+ return {lvl:lvl,why:why,lo:c.lo,hi:c.hi,mo:mo,notes:notes,best:best};
 }
-
+function quick(code,q,m){var d=DEST[code],c=climate(code,m),types=q.types||[];
+ if(types.indexOf('ski')>=0&&SKI[code])return SKI[code].peak.indexOf(m)>=0?'good':'x';
+ if(types.indexOf('safari')>=0||d.t[0]==='safari')return d.m.indexOf(m)>=0?'good':'x';
+ var beachy=types.indexOf('beach')>=0||(types.indexOf('romantic')>=0&&d.t.indexOf('beach')>=0)||(!types.length&&d.t[0]==='beach');
+ if(beachy)return !c.rain&&c.hi>=26&&c.hi<=36?'good':'x';
+ return !c.rain&&c.hi>=16&&c.hi<32?'good':'x';}
+// הערכת טווח מחיר בדולרים לכל הנוסעים (לא מחיר חי)
+function price(q,code){
+ code=code||q.to;if(!code)return null;var from=q.from||'TLV';
+ var dk=distKm(from,code),lo,hi;
+ var p1=place(from),p2=place(code);
+ if(p1&&p2&&p1.iso===p2.iso&&p1.iso==='IL'){lo=50;hi=150;}else{lo=60+0.085*dk;hi=140+0.15*dk;}
+ if(ISL.indexOf(code)>=0){lo*=1.2;hi*=1.2;}
+ var mo=qMonth(q),dd=q.dep||'';
+ if(q.holiday||mo===7||mo===8||/-12-(2[0-9]|3[01])$|-01-0[1-3]$/.test(dd)){lo*=1.25;hi*=1.35;}
+ else if(mo&&DEST[code]&&DEST[code].m.indexOf(mo)<0){lo*=0.85;hi*=0.9;}
+ var cab={economy:1,premiumeconomy:1.8,business:dk<4000?2.5:3.4,first:5}[q.cabin||'economy'];lo*=cab;hi*=cab;
+ if(q.oneway){lo*=0.6;hi*=0.6;}
+ var a=q.adults||1,k=(q.kids||[]).length,inf=q.infants||0,pax=a+k*0.8+inf*0.12;
+ lo*=pax;hi*=pax;
+ if(q.bags&&dk<4500){lo+=30*(a+k);hi+=70*(a+k);}
+ function r10(x){return Math.round(x/10)*10;}
+ return {lo:r10(lo),hi:r10(hi),cur:'USD'};
+}
+Object.keys(SKI).forEach(function(c){(_DT.SKITAG[c]||[]).forEach(function(t,i){if(SKI[c].r[i])SKI[c].r[i].tags=t;});});
+Object.keys(HOTELS).forEach(function(c){(_DT.HOTTAG[c]||[]).forEach(function(t,i){if(HOTELS[c].h[i])HOTELS[c].h[i].tags=t;});});
 // היעדים הרלוונטיים לסוג טיול: סקי = רק שערים עם המלצות אתרים; בטן גב = רק יעדים עם המלצות מלונות
 function typePool(types,region){
  var core=(types||[]).filter(function(t){return t!=='family';});
@@ -511,7 +630,7 @@ function typePool(types,region){
 }
 function mapsURL(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);}
 function bookingURL(c,q){var H=HOTELS[c];var d=dates(q);var kids=(q.kids||[]).concat(Array(q.infants||0).fill(0));
- var u='https://www.booking.com/searchresults.he.html?ss='+encodeURIComponent(H?H.ss:DEST[c].en)+'&checkin='+d.dep+'&checkout='+(d.ret||iso(add(pd(d.dep),q.nights||7)))+'&group_adults='+(q.adults||2)+'&group_children='+kids.length+'&no_rooms=1&selected_currency=ILS';
+ var u='https://www.booking.com/searchresults.'+BKL[q.lang||'he']+'.html?ss='+encodeURIComponent(H?H.ss:DEST[c].en)+'&checkin='+d.dep+'&checkout='+(d.ret||iso(add(pd(d.dep),q.nights||7)))+'&group_adults='+(q.adults||2)+'&group_children='+kids.length+'&no_rooms=1&selected_currency='+((q.lang||'he')==='he'?'ILS':'USD');
  kids.forEach(function(a){u+='&age='+a;});return u;}
 // ---------- המלצות יעדים
 function suggest(q,n){
@@ -521,21 +640,21 @@ function suggest(q,n){
  if(!(q.cands&&q.cands.length)){
   var allowed=typePool(q.types,q.region);
   if(allowed.length)pool=allowed.map(function(c){return DEST[c];});
-  if(q.maxH){var f4=pool.filter(function(d){return d.h<=q.maxH;});if(f4.length)pool=f4;}
+  if(q.maxH){var f4=pool.filter(function(d){return hours(q.from||'TLV',d.c)<=q.maxH;});if(f4.length)pool=f4;}
  }
  var res=pool.filter(Boolean).map(function(d){
   var s=0,why=[];
   (q.types||[]).forEach(function(t){if(d.t.indexOf(t)>=0)s+=4;else if(!(q.cands&&q.cands.length))s-=6;});
   if(q.region){if(d.r===q.region||(q.region==='eu'&&d.r==='med'))s+=3;else s-=20;}
-  if(mo){if(d.m.indexOf(mo)>=0){s+=3;why.push('עונה מצוינת');}else s-=3;}
-  if(q.maxH){if(d.h<=q.maxH)s+=2;else s-=10;}
-  if(d.dir){s+=1;}
-  if(fam&&d.h<=5)s+=1;
+  if(mo){var vv=verdict(d.c,q);if(vv){if(vv.lvl==='good')s+=3;else if(vv.lvl==='bad')s-=4;}else if(d.m.indexOf(mo)>=0)s+=3;}
+  var hh=hours(q.from||'TLV',d.c);if(q.maxH){if(hh<=q.maxH)s+=2;else s-=10;}
+  if(d.dir&&(q.from||'TLV')==='TLV'){s+=1;}
+  if(fam&&hh<=5)s+=1;
   if(fam&&d.t.indexOf('family')>=0)s+=1.5;
-  if(q.direct&&!d.dir)s-=4;
+  if(q.direct&&!d.dir&&(q.from||'TLV')==='TLV')s-=4;
   if(d.c==='ETM'&&(q.types||[]).indexOf('beach')<0)s-=5;
-  return {d:d,s:s,season:mo?d.m.indexOf(mo)>=0:null};
- }).sort(function(a,b){return b.s-a.s||a.d.h-b.d.h;});
+  var v2=mo?verdict(d.c,q):null;return {d:d,s:s,season:v2?v2.lvl==='good':null};
+ }).filter(function(x){return x.d.c!==q.from;}).sort(function(a,b){return b.s-a.s||hours(q.from||'TLV',a.d.c)-hours(q.from||'TLV',b.d.c);});
  return res.slice(0,n||8);
 }
 
@@ -553,22 +672,24 @@ function dates(q){
  var d=add(today(),30);return {dep:iso(d),ret:q.oneway?null:iso(add(d,q.nights||7)),exact:false,none:true};
 }
 function paxAll(q){return (q.adults||1)+(q.kids||[]).length+(q.infants||0);}
+var LOC={he:'he-IL',en:'en-GB',fr:'fr-FR',es:'es-ES',ru:'ru-RU',ar:'ar-AE',zh:'zh-CN'},GHL={he:'iw',en:'en',fr:'fr',es:'es',ru:'ru',ar:'ar',zh:'zh-CN'},BKL={he:'he',en:'en-gb',fr:'fr',es:'es',ru:'ru',ar:'ar',zh:'zh-cn'};
 var CAB={economy:['economy','',"y",'economy'],premiumeconomy:['premiumeconomy','premium','s','premium_economy'],business:['business','business','c','business'],first:['first','first','f','first']};
 var PROV=[
  {id:'sky',name:'Skyscanner',any:true,best:'מחפש ב־1,000+ חברות וסוכנויות. הכי חזק בחודש גמיש וב״לכל מקום״',tags:['month','anywhere','family'],
   url:function(q){
    var c=q.cabin||'economy',kids=(q.kids||[]).concat(Array(q.infants||0).fill(1));
-   var qs='?adultsv2='+(q.adults||1)+(kids.length?'&childrenv2='+kids.join('%7C'):'')+'&cabinclass='+CAB[c][0]+'&rtn='+(q.oneway?0:1)+(q.direct?'&preferdirects=true':'')+'&currency=ILS&locale=he-IL&market=IL';
+   var L=q.lang||'he',SD=L==='he'?'https://www.skyscanner.co.il':'https://www.skyscanner.net',mk=(place(q.from)||{}).iso||'IL';
+   var qs='?adultsv2='+(q.adults||1)+(kids.length?'&childrenv2='+kids.join('%7C'):'')+'&cabinclass='+CAB[c][0]+'&rtn='+(q.oneway?0:1)+(q.direct?'&preferdirects=true':'')+'&currency='+(L==='he'?'ILS':'USD')+'&locale='+LOC[L]+'&market='+mk;
    var o=q.from.toLowerCase();
-   if(!q.to){var x=dates(q);if(q.month)return 'https://www.skyscanner.co.il/transport/flights-from/'+o+'/'+q.month.slice(2,4)+q.month.slice(5)+'/'+(q.oneway?'':q.month.slice(2,4)+q.month.slice(5)+'/')+qs;return 'https://www.skyscanner.co.il/transport/flights-from/'+o+'/'+yymmdd(x.dep)+'/'+(x.ret?yymmdd(x.ret)+'/':'')+qs;}
+   if(!q.to){var x=dates(q);if(q.month)return SD+'/transport/flights-from/'+o+'/'+q.month.slice(2,4)+q.month.slice(5)+'/'+(q.oneway?'':q.month.slice(2,4)+q.month.slice(5)+'/')+qs;return SD+'/transport/flights-from/'+o+'/'+yymmdd(x.dep)+'/'+(x.ret?yymmdd(x.ret)+'/':'')+qs;}
    var dst=q.to.toLowerCase();
-   if(q.month&&!q.dep){var ym=q.month.slice(2,4)+q.month.slice(5);return 'https://www.skyscanner.co.il/transport/flights/'+o+'/'+dst+'/'+ym+'/'+(q.oneway?'':ym+'/')+qs;}
-   var d=dates(q);return 'https://www.skyscanner.co.il/transport/flights/'+o+'/'+dst+'/'+yymmdd(d.dep)+'/'+(d.ret?yymmdd(d.ret)+'/':'')+qs;
+   if(q.month&&!q.dep){var ym=q.month.slice(2,4)+q.month.slice(5);return SD+'/transport/flights/'+o+'/'+dst+'/'+ym+'/'+(q.oneway?'':ym+'/')+qs;}
+   var d=dates(q);return SD+'/transport/flights/'+o+'/'+dst+'/'+yymmdd(d.dep)+'/'+(d.ret?yymmdd(d.ret)+'/':'')+qs;
   }},
  {id:'gf',name:'Google Flights',any:true,best:'מחירי כל חברות התעופה מהר, לוח מחירים לפי תאריך והתראות מחיר',tags:['direct','calendar'],
   url:function(q){
-   if(!q.to)return 'https://www.google.com/travel/explore?hl=iw&curr=ILS&gl=IL';
-   return 'https://www.google.com/travel/flights/search?tfs='+gTfs(q)+'&hl=iw&curr=ILS&gl=IL';
+   if(!q.to)return 'https://www.google.com/travel/explore?hl='+GHL[q.lang||'he']+'&curr='+((q.lang||'he')==='he'?'ILS':'USD');
+   return 'https://www.google.com/travel/flights/search?tfs='+gTfs(q)+'&hl='+GHL[q.lang||'he']+'&curr='+((q.lang||'he')==='he'?'ILS':'USD');
   }},
  {id:'kayak',name:'Kayak',best:'משווה מאות אתרים, מסננים מתקדמים וחיפוש ±3 ימים',tags:['flex','direct'],
   url:function(q){return kmURL('https://www.kayak.com/flights/',q);}},
@@ -587,7 +708,7 @@ var PROV=[
 ];
 
 // Google Flights: פרמטר tfs (Protobuf ב-Base64), באותו מבנה שגוגל עצמה משתמשת בו
-var GAIR={LON:'LHR',PAR:'CDG',ROM:'FCO',MIL:'MXP',NYC:'JFK',STO:'ARN',BUH:'OTP',TYO:'HND',SEL:'ICN',CHI:'ORD',WAS:'IAD',YTO:'YYZ',BUE:'EZE',RIO:'GIG',ORL:'MCO',BUS:'BUS'};
+var GAIR={MOW:'SVO',BJS:'PEK',SHA:'PVG',LON:'LHR',PAR:'CDG',ROM:'FCO',MIL:'MXP',NYC:'JFK',STO:'ARN',BUH:'OTP',TYO:'HND',SEL:'ICN',CHI:'ORD',WAS:'IAD',YTO:'YYZ',BUE:'EZE',RIO:'GIG',ORL:'MCO',BUS:'BUS'};
 function vint(n){var b=[];while(n>127){b.push((n&127)|128);n=Math.floor(n/128);}b.push(n);return b;}
 function fld(f,t){return vint(f*8+t);}
 function pv(f,v){return fld(f,0).concat(vint(v));}
@@ -633,6 +754,7 @@ function validate(q){
  if(q.dep&&q.dep<iso(today()))e.push('תאריך היציאה כבר עבר.');
  return e;
 }
-return {HOTELS:HOTELS,typePool:typePool,mapsURL:mapsURL,bookingURL:bookingURL,SKI:SKI,verdict:verdict,gTfs:gTfs,DEST:DEST,REG:REG,TYPES:TYPES,HOL:HOL,MN:MNAMES,parse:parse,suggest:suggest,PROV:PROV,rank:rank,dates:dates,validate:validate,iso:iso,pd:pd,add:add,diff:diff,today:today,norm:norm};
+function plusMonths(n,now){var t=today(now),d=mk(t.getFullYear(),t.getMonth()+1+n,1);return d.getFullYear()+'-'+pad(d.getMonth()+1);}
+return {plusMonths:plusMonths,ORIG:ORIG,place:place,cname:cname,hours:hours,distKm:distKm,price:price,climate:climate,LANGS:LANGS,xlate:xlate,HOTELS:HOTELS,typePool:typePool,mapsURL:mapsURL,bookingURL:bookingURL,SKI:SKI,verdict:verdict,gTfs:gTfs,DEST:DEST,REG:REG,TYPES:TYPES,HOL:HOL,MN:MNAMES,parse:parse,suggest:suggest,PROV:PROV,rank:rank,dates:dates,validate:validate,iso:iso,pd:pd,add:add,diff:diff,today:today,norm:norm};
 })();
 if(typeof module!=='undefined')module.exports=Maof;

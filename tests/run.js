@@ -36,9 +36,13 @@ for(const t of tests){
    for(const h of M.HOTELS[x.d.c].h)all&=rec('hotelRatingLink',/^https:\/\/www\.google\.com\/maps\/search\/\?api=1&query=.+/.test(M.mapsURL(h[0]+' '+M.HOTELS[x.d.c].ss)),t,h[0]);}
   if(e.type==='ski')for(const x of sg)for(const rs of M.SKI[x.d.c].r)all&=rec('skiRatingLink',!!rs[3]&&!/undefined/.test(M.mapsURL(rs[3])),t,rs);}
  // המלצה על תאריכים: עקבית עם עונת היעד
- if(r.to&&(r.dep||r.month)){const v=M.verdict(r.to,r);const mo=+(r.month||r.dep).slice(5,7);const d=M.DEST[r.to];
-  const skiMode=r.types.includes('ski')&&M.SKI[r.to];const best=skiMode?M.SKI[r.to].season:d.m;
-  all&=rec('verdict',!!v&&((v.lvl==='bad')===!best.includes(mo)||(v.lvl==='ok'&&!best.includes(mo)&&!skiMode)),t,v&&v.lvl);}
+ if(r.to&&(r.dep||r.month)){const v=M.verdict(r.to,r);const mo=+(r.month||r.dep).slice(5,7);const c=M.climate(r.to,mo);
+  const ok=!!v&&['good','ok','bad'].includes(v.lvl)&&v.lo<=v.hi&&c.hi===v.hi&&
+   (v.why!=='beach_hot'||(v.hi>=26&&v.hi<=36&&!c.rain))&&(v.why!=='pleasant'||(v.hi>=16&&v.hi<32&&!c.rain))&&
+   (v.why!=='cold'||v.hi<9)&&(v.why!=='beach_cold'||v.hi<23)&&(v.why!=='ski_peak'||M.SKI[r.to].peak.includes(mo))&&
+   (v.why!=='ski_closed'||!M.SKI[r.to].season.includes(mo))&&(v.why!=='rain'||c.rain)&&(v.lvl!=='good'||v.best.includes(mo));
+  all&=rec('verdict',ok,t,v);
+  const pr=M.price(r);all&=rec('priceRange',!!pr&&pr.lo>0&&pr.hi>pr.lo&&pr.cur==='USD'&&pr.hi<60000,t,pr);}
  // Google Flights: פענוח הקישור ובדיקה שהוא תואם לחיפוש
  if(q.to){const u=M.PROV.find(p=>p.id==='gf').url(q);const tfs=new URL(u).searchParams.get('tfs');
   const hex=Buffer.from(tfs.replace(/-/g,'+').replace(/_/g,'/'),'base64').toString('latin1');
