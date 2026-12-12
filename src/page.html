@@ -122,14 +122,29 @@ button,input,select{font:inherit;color:inherit}a{color:inherit}
 .price{background:var(--plum);color:#fff8f2}
 .price .big{font-size:clamp(30px,5vw,40px);font-weight:900;direction:ltr;unicode-bidi:isolate;display:inline-block}
 .price .n{color:#d8cbd8}
-.main{display:block;text-decoration:none;background:var(--terra);color:#fff;border-radius:18px;padding:15px 18px;margin-top:12px}
-.main:hover{background:var(--terrah)}
-.main b{font-size:22px;font-weight:800;display:block}.main span{font-size:14.5px;opacity:.92}
-.main i{font-style:normal;font-size:12px;font-weight:800;background:var(--saff);color:var(--plum);border-radius:6px;padding:2px 7px;display:inline-block;margin-bottom:5px}
-.alt{margin-top:10px;font-weight:700;font-size:15px}
-.alts{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
-.alts a{text-decoration:none;border:2px solid var(--ink);border-radius:12px;padding:10px 15px;font-weight:800;min-height:46px;display:flex;align-items:center;direction:ltr}
-.alts a:hover{background:var(--ink);color:var(--bg)}
+.ph2{font-size:clamp(23px,3.4vw,30px);margin:16px 0 4px}
+.vh{font-size:clamp(21px,3vw,26px);margin:22px 0 0}
+.ready{color:var(--mute);font-size:15px;font-weight:500;margin-bottom:10px}
+.ready b{color:var(--ink)}
+.vb{display:inline-block;white-space:nowrap;margin-top:2px}
+.pmain{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 14px;text-decoration:none;background:var(--terra);color:#fff;border-radius:22px;padding:18px 18px 16px;box-shadow:0 10px 26px rgba(217,96,63,.32);transition:transform .12s,box-shadow .12s}
+.pmain:hover{background:var(--terrah);transform:translateY(-2px);box-shadow:0 14px 30px rgba(217,96,63,.4)}
+.pmain i{grid-column:1/-1;justify-self:start;font-style:normal;font-size:12.5px;font-weight:800;background:var(--saff);color:var(--plum);border-radius:7px;padding:3px 8px}
+.pmain b{font-size:clamp(22px,4.6vw,28px);font-weight:900;line-height:1.1}
+.pmain small{grid-column:1;font-size:14.5px;opacity:.95;font-weight:500}
+.go-ar{grid-row:2/span 2;grid-column:2;width:54px;height:54px;border-radius:50%;background:#fff;color:var(--terra);display:grid;place-items:center;font-size:28px;font-weight:900}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+@media(min-width:760px){.pgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.pt{display:flex;flex-direction:column;gap:6px;text-decoration:none;background:var(--card);border:2px solid var(--line);border-top:6px solid var(--pc);border-radius:18px;padding:13px 13px 12px;min-height:140px;transition:transform .12s,border-color .12s,box-shadow .12s}
+.pt:hover{transform:translateY(-2px);border-color:var(--pc);box-shadow:0 8px 20px rgba(0,0,0,.1)}
+.pt b{font-size:19px;font-weight:900;direction:ltr;text-align:start;unicode-bidi:plaintext}
+.pt small{font-size:13.5px;color:var(--mute);line-height:1.35;flex:1}
+.pt span{display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:15px;color:var(--pc)}
+.pt span em{font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--pc);color:#fff;display:grid;place-items:center;font-size:18px}
+.free{font-size:13.5px;color:var(--mute);margin-top:8px;font-weight:500}
+.stick{position:fixed;inset-inline:0;bottom:0;z-index:30;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:2px solid var(--line);display:none}
+.stick.on{display:block}
+.stick a{display:flex;justify-content:center;align-items:center;gap:10px;text-decoration:none;background:var(--terra);color:#fff;border-radius:16px;min-height:54px;font-weight:900;font-size:18px;max-width:640px;margin:0 auto}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .hint{background:var(--soft);border-radius:12px;padding:9px 12px;font-size:14.5px;margin-top:10px;font-weight:500}
 </style>
@@ -157,6 +172,7 @@ button,input,select{font:inherit;color:inherit}a{color:inherit}
 .stars{color:#E8A317;letter-spacing:1px;font-size:16px;direction:ltr;display:inline-block}
 .bk{display:flex;justify-content:center;text-decoration:none;background:var(--teal);color:#fff;border-radius:14px;padding:13px;font-weight:800;margin-top:12px}
 </style>
+<div class="stick" id="stick"><a id="stickA" target="_blank" rel="noopener"></a></div>
 <div class="modal hid" id="sheet" role="dialog" aria-modal="true"><div class="mbox" id="sheetBox"></div></div>
 <div class="modal hid" id="info" role="dialog" aria-modal="true"><div class="mbox" id="infoBox"></div></div>
 
@@ -170,11 +186,10 @@ button,input,select{font:inherit;color:inherit}a{color:inherit}
 .faqs{padding:0 0 26px}
 details{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 16px;margin-bottom:8px}
 summary{font-weight:800;font-size:18px;cursor:pointer}details p{margin:8px 0 0}
-footer{background:var(--plum);color:#e9dfe9;padding:18px 0;font-size:14.5px}
+footer{background:var(--plum);color:#e9dfe9;padding:18px 0 90px;font-size:14.5px}
 footer .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 footer b{font:800 22px Outfit,Rubik,sans-serif;color:#fff;direction:ltr}
 </style>
-<section class="good wrap" id="goodNow"></section>
 <div class="trust"><div class="wrap" id="trust"></div></div>
 <section class="how wrap"><h2 id="howT"></h2><div class="hw" id="hw"></div></section>
 <section class="faqs wrap"><h2 id="faqT"></h2><div id="faqs"></div></section>
@@ -214,6 +229,7 @@ const ICON={
 };
 const TILES=[['beach','#3F8F86'],['ski','#5b7fb5'],['bike','#5f8a45'],['city','#d9603f'],['safari','#b07d3c'],['usa','#4f5f86'],['fe','#9d5e86'],['romantic','#c25f6e'],['any','#2E2238']];
 let S=null;
+const PCOL={sky:'#2f6fd6',gf:'#2f8f5b',kayak:'#e06a2c',momo:'#7a4fc0',exp:'#1f4f8a'};
 
 // ---------- שפה
 function applyLang(){
@@ -227,7 +243,7 @@ function applyLang(){
  $('#hw').innerHTML=[1,2,3].map(i=>`<div><b>${esc(t('how'+i))}</b><p>${esc(t('how'+i+'t'))}</p></div>`).join('');
  $('#faqT').textContent=t('faq');$('#faqs').innerHTML=[1,2,3].map(i=>`<details><summary>${esc(t('q'+i))}</summary><p>${esc(t('a'+i))}</p></details>`).join('');
  $('#foot').textContent=t('footer');$('#editBtn').textContent=t('edit');dnames=null;
- renderGood();if(S){S.lang=L;renderPlan();}
+ if(S){S.lang=L;renderPlan();}
 }
 $('#lang').addEventListener('change',e=>{L=e.target.value;try{localStorage.setItem('aerivo-lang',L);}catch(x){}applyLang();});
 
@@ -268,7 +284,7 @@ function renderPlan(){S.lang=L;renderSum();const o=[];
   o.push(`<h2 class="sh">${esc(title)}</h2><div class="dests">${sug.slice(0,n).map(destCard).join('')}</div>`);
   if(sug.length>n)o.push(`<div class="tools"><button type="button" class="sec" data-more="1">${esc(t('more'))}</button></div>`);
  } else results(o);
- $('#planIn').innerHTML=o.join('');
+ $('#planIn').innerHTML=o.join('');stickSet();
 }
 function quickWhen(){const o=[['m',M.plusMonths(1),t('nextMonth')],['m',M.plusMonths(2),t('in2')],['m',M.plusMonths(3),t('in3')]];
  const today=M.iso(M.today());
@@ -287,9 +303,21 @@ function destCard(x){const d=x.d,h=M.hours(S.from,d.c);
  return `<div class="dc"><h3>${esc(cn(d.c))}</h3><div class="meta">${esc(country(d.iso))} · ${esc(t('hrs',{h:String(h)}))}</div>
  <div class="bdg">${vBadge(d.c)}${S.from==='TLV'&&d.dir?`<span class="b">${esc(t('directB'))}</span>`:''}</div>
  <div class="pp">${esc(t('fromPP',{p:ppFrom(d.c)}))} <small>(${esc(t('estimate'))})</small></div>${extra}
- <button type="button" class="pick" data-pick="${d.c}">${esc(t('compareTo',{c:cn(d.c)}))}</button></div>`;}
+ <button type="button" class="pick" data-pick="${d.c}">${esc(t('pickD',{c:cn(d.c)}))} ${arrow()}</button></div>`;}
 function results(o){
+ if(S.dep||S.month){
+ const list=M.rank(S),top=list[0];
+ const sum=[S.to?cn(S.from)+' '+arrow()+' '+cn(S.to):t('anywhere'),whenTxt(),whoTxt()].filter(Boolean).join(' · ');
+ const pr=S.to?M.price(S):null;
+ const vq=S.to?M.verdict(S.to,S):null;
+ o.push(`<h2 class="ph2">${esc(t('ptitle'))}</h2><div class="ready">${esc(t('ready2'))}${vq?` <span class="b ${vq.lvl} vb">${esc(t('b_'+vq.lvl))} · \u2066${vq.lo}°–${vq.hi}°C\u2069</span>`:''}</div>`);
+ o.push(`<a class="pmain" href="${esc(top.url(S))}" target="_blank" rel="noopener" data-main="1"><i>★ ${esc(t('recommended'))}</i><b>${esc(t('seePrices',{p:top.name}))}</b><small>${esc(t('p_'+top.id))}${pr?' · '+esc(t('est2',{p:usd(pr.lo)+'–'+usd(pr.hi)})):''}</small><span class="go-ar" aria-hidden="true">${arrow()}</span></a>`);
+ if(list.length>1)o.push(`<div class="pgrid">${list.slice(1).map(p=>`<a class="pt" style="--pc:${PCOL[p.id]}" href="${esc(p.url(S))}" target="_blank" rel="noopener"><b>${esc(p.name)}</b><small>${esc(t('p_'+p.id))}</small><span>${esc(t('showP'))}<em aria-hidden="true">${arrow()}</em></span></a>`).join('')}</div>`);
+ o.push(`<div class="free">✓ ${esc(t('freeNote'))}</div>`);
+ if(S.bags)o.push(`<div class="hint">🧳 ${esc(t('bagHint'))}</div>`);
+ }
  if(S.to){const v=M.verdict(S.to,S),p=M.price(S);
+  o.push(`<h2 class="vh">${esc(t('before'))}</h2>`);
   let vh='';
   if(v){vh=`<div class="v v-${v.lvl}"><h3><span class="ico">${v.lvl==='good'?'✓':v.lvl==='ok'?'~':'!'}</span>${esc(t('v_'+v.lvl))}</h3><p>${esc(tempTxt({m:mon(v.mo),c:cn(S.to),lo:v.lo,hi:v.hi}))} ${esc(t('w_'+v.why))}</p>${v.lvl!=='good'&&v.best.length?`<p class="n">${esc(t('bestM',{m:v.best.map(mon).join(', ')}))}</p>`:''}${v.notes.map(n=>`<p class="n">${esc(t('n_'+n))}</p>`).join('')}</div>`;}
   const pc=p?`<div class="v price"><h3>${esc(t('priceT'))}</h3><span class="big">${usd(p.lo)}–${usd(p.hi)}</span><p>${esc(S.oneway?t('oneway'):t('priceRT'))}${S.bags?' · '+esc(t('priceBag')):''}</p><p class="n">${esc(t('priceN'))}</p></div>`:'';
@@ -299,14 +327,16 @@ function results(o){
   if(M.HOTELS[S.to])k.push(`<button type="button" class="sec" data-hot="${S.to}">${esc(t('hotBtn'))}</button>`);
   if(k.length)o.push(`<div class="tools">${k.join('')}</div>`);
  }
- if(!S.dep&&!S.month)return;
- const list=M.rank(S),top=list[0];
- o.push(`<a class="main" href="${esc(top.url(S))}" target="_blank" rel="noopener"><i>${esc(t('recommended'))}</i><b>${esc(t('mainBtn',{p:top.name}))} ${arrow()}</b><span>${esc(t('p_'+top.id))}</span></a>`);
- if(list.length>1)o.push(`<div class="alt">${esc(t('alsoOn'))}</div><div class="alts">${list.slice(1).map(p=>`<a href="${esc(p.url(S))}" target="_blank" rel="noopener" title="${esc(t('p_'+p.id))}">${esc(p.name)}</a>`).join('')}</div>`);
- if(S.bags)o.push(`<div class="hint">🧳 ${esc(t('bagHint'))}</div>`);
  o.push(`<div class="tools">${S.to?`<button type="button" class="sec" data-change="1">${esc(t('changeDest'))}</button>`:''}<button type="button" class="sec" data-copy="1">${esc(t('copyAll'))}</button></div>`);
 }
 
+
+// כפתור צף בתחתית המסך: מופיע כשכרטיס האתר המומלץ לא נראה
+let stIO=null;
+function stickSet(){const m=$('#planIn [data-main]'),st=$('#stick');if(stIO)stIO.disconnect();
+ if(!m){st.classList.remove('on');return;}
+ $('#stickA').href=m.href;$('#stickA').innerHTML=esc(m.querySelector('b').textContent)+' '+arrow();
+ stIO=new IntersectionObserver(es=>{const e=es[0];const below=e.boundingClientRect.top>window.innerHeight;st.classList.toggle('on',!e.isIntersecting&&!below&&!$('#plan').classList.contains('hid'));});stIO.observe(m);}
 // ---------- אירועים בגוף התכנון
 $('#planIn').addEventListener('click',e=>{
  const g=e.target.closest('[data-qw]');if(g){const [k,v]=g.dataset.qw.split(/:(.*)/s);
@@ -387,13 +417,6 @@ function loadStars(){if(!GKEY)return;
  gReady.then(async()=>{const {Place}=await google.maps.importLibrary('places');
   for(const a of $$('#infoBox a[data-q]')){try{const {places}=await Place.searchByText({textQuery:a.dataset.q,fields:['rating'],maxResultCount:1});const r=places&&places[0]&&places[0].rating;if(r)a.insertAdjacentHTML('beforebegin',`<div>${stars(r)}</div>`);}catch(x){}}
  }).catch(()=>{});}
-
-// ---------- „טוב לטוס החודש״
-function renderGood(){const ym=M.plusMonths(1),q=Object.assign(M.parse(''),{month:ym,from:defOrigin(),adults:1});
- const pick=['LCA','ATH','DXB','BKK','RHO','ROM','PAR','LON','NYC','TFS','HKT','MLE','BCN','LIS','CUN','PRG','VIE','TYO'].filter(c=>c!==q.from).map(c=>({c,v:M.verdict(c,q)})).filter(x=>x.v&&x.v.lvl==='good').slice(0,4);
- if(!pick.length){$('#goodNow').innerHTML='';return;}
- $('#goodNow').innerHTML=`<h2 class="sh">${esc(t('goodNow'))} · ${esc(ymName(ym))}</h2><div class="dests">${pick.map(x=>`<div class="dc"><h3>${esc(cn(x.c))}</h3><div class="meta">${esc(tempTxt({m:mon(x.v.mo),c:cn(x.c),lo:x.v.lo,hi:x.v.hi}))}</div><div class="pp">${esc(t('fromPP',{p:usd(M.price(q,x.c).lo)}))} <small>(${esc(t('estimate'))})</small></div><button type="button" class="pick" data-good="${x.c}">${esc(t('compareTo',{c:cn(x.c)}))}</button></div>`).join('')}</div>`;}
-$('#goodNow').addEventListener('click',e=>{const b=e.target.closest('[data-good]');if(!b)return;const r=M.parse('');r.to=b.dataset.good;r.month=M.plusMonths(1);r.nights=7;r.ask=[];start(r);});
 
 applyLang();
 }
