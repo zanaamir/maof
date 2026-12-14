@@ -27,8 +27,8 @@ jobs:
           echo "IMG=marketing/out/$D.jpg" >> $GITHUB_ENV
       - name: Commit image (Instagram needs a public URL)
         run: |
-          git config user.name "aerivo-bot"
-          git config user.email "aerivo-bot@users.noreply.github.com"
+          git config user.name "flyvo-bot"
+          git config user.email "flyvo-bot@users.noreply.github.com"
           git add "$IMG" && git commit -m "Instagram post $(date -u +%F)" && git push
       - name: Wait until the image is public
         run: |

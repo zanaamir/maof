@@ -1,4 +1,4 @@
-# יוצר תמונת פוסט 1080x1350 בעיצוב Aerivo מתוך content.json
+# יוצר תמונת פוסט 1080x1350 בעיצוב Flyvo מתוך content.json
 import json,sys,os
 from PIL import Image,ImageDraw,ImageFont
 c=json.load(open(sys.argv[1]));out=sys.argv[2]
@@ -29,16 +29,19 @@ while d.textlength(city,font=font(sz))>860 and sz>60:sz-=6
 d.text((110,850),city,font=font(sz),fill=CREAM)
 d.text((110,1010),f"{c['lo']}°–{c['hi']}°C",font=font(64),fill=CREAM)
 d.text((110,1090),f"from ${c['price']} round trip*",font=font(46,600),fill=SAFF)
-d.text((110,1170),"Tell us the trip. We'll find the flight.",font=font(36,500),fill=(216,203,216))
+d.text((110,1170),"One search. Every flight site.",font=font(36,500),fill=(216,203,216))
 d.text((110,1230),"*estimate per person",font=font(24,400),fill=(170,150,170))
 # לוגו
 d.rounded_rectangle((60,60,180,180),radius=30,fill=PLUM)
 s=120/48
 def P(x,y):return (60+x*s,60+y*s)
-d.line([P(13.5,36),P(22.6,12.5)],fill=CREAM,width=int(5*s));d.line([P(25.4,12.5),P(34.5,36)],fill=CREAM,width=int(5*s))
-for (x,y) in [(18.4,27.6),(24,26.2),(29.6,27.6)]:
-  a,b=P(x,y);r=1.8*s;d.ellipse((a-r,b-r,a+r,b+r),fill=SAFF)
-d.polygon([P(24,3),P(28.4,12.2),P(24,10.2),P(19.6,12.2)],fill=TERRA)
-d.text((200,82),"aerivo",font=font(78),fill=PLUM)
+w=int(5.5*s)
+d.line([P(16,37),P(16,13),P(31,13)],fill=CREAM,width=w,joint="curve");d.line([P(16,25),P(27,25)],fill=CREAM,width=w)
+for (x,y) in [(16,37),(31,13),(27,25),(16,13)]:
+  a,b=P(x,y);r=w/2;d.ellipse((a-r,b-r,a+r,b+r),fill=CREAM)
+for (x,y) in [(33,25),(38.5,25)]:
+  a,b=P(x,y);r=2*s;d.ellipse((a-r,b-r,a+r,b+r),fill=SAFF)
+d.polygon([P(44.0,13.0),P(34.8,17.4),P(36.8,13.0),P(34.8,8.6)],fill=TERRA)
+d.text((200,82),"flyvo",font=font(78),fill=PLUM)
 im.save(out,quality=92)
 print(out)

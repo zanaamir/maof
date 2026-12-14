@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aerivo — smart flight search</title>
-<meta name="claude:search" content="Aerivo, a multilingual flight search and comparison site in 7 languages. Describe a trip in your own words or tap a vacation style such as beach, ski, Europe or safari; it shows real seasonal temperatures, a good-time verdict and an estimated USD price range, then opens ready-filled searches on Skyscanner, Google Flights, Kayak, Momondo and Expedia. Warm plum, terracotta and sand design with a paper-plane A logo.">
-<meta name="description" content="Aerivo: tell us the trip, we find the flight. Smart flight search in 7 languages.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%232E2238'/%3E%3Cpath d='M13.5 36 22.6 12.5M25.4 12.5 34.5 36' stroke='%23FFF8F2' stroke-width='6' stroke-linecap='round' fill='none'/%3E%3Cpath d='M17.5 28Q24 25 30.5 28' stroke='%23F2A541' stroke-width='3.5' stroke-linecap='round' fill='none'/%3E%3Cpath d='M24 3 28.4 12.2 24 10.2 19.6 12.2Z' fill='%23E06C4F' transform='rotate(35 24 9)'/%3E%3C/svg%3E">
+<title>Flyvo — compare the flight comparison sites</title>
+<meta name="claude:search" content="Flyvo, a multilingual flight search and comparison site in 7 languages. Describe a trip in your own words or tap a vacation style such as beach, ski, Europe or safari; it shows real seasonal temperatures, a good-time verdict and an estimated USD price range, then opens ready-filled searches on Skyscanner, Google Flights, Kayak, Momondo and Expedia. Warm plum, terracotta and sand design with a paper-plane A logo.">
+<meta name="description" content="Flyvo: describe your trip once and get ready-made searches on Skyscanner, Google Flights, Kayak, Momondo and Expedia. 7 languages.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%232E2238'/%3E%3Cpath d='M16 37V13H31M16 25H27' stroke='%23FFF8F2' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cg fill='%23F2A541'%3E%3Ccircle cx='33' cy='25' r='2'/%3E%3Ccircle cx='38.5' cy='25' r='2'/%3E%3C/g%3E%3Cpath d='M24 3 28.4 12.2 24 10.2 19.6 12.2Z' fill='%23E06C4F' transform='translate%2814 4%29 rotate%2890 24 9%29'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@800&family=Rubik:wght@400;500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
@@ -34,12 +34,14 @@ button,input,select{font:inherit;color:inherit}a{color:inherit}
 .lang{margin-inline-start:auto;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:8px 10px;min-height:42px;font-weight:700;font-size:15px}
 </style>
 <header class="top"><div class="wrap bar">
- <a class="logo" href="#top" onclick="if(document.body.classList.contains('inplan')){event.preventDefault();goHome();}" aria-label="Aerivo"><svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#2E2238"/><path d="M13.5 36 22.6 12.5M25.4 12.5 34.5 36" stroke="#FFF8F2" stroke-width="5.5" stroke-linecap="round" fill="none"/><g fill="#F2A541"><circle cx="18.4" cy="27.6" r="1.9"/><circle cx="24" cy="26.2" r="1.9"/><circle cx="29.6" cy="27.6" r="1.9"/></g><path d="M24 3 28.4 12.2 24 10.2 19.6 12.2Z" fill="#E06C4F" transform="rotate(35 24 9)"/></svg><b>aerivo</b></a>
+ <a class="logo" href="#top" onclick="if(document.body.classList.contains('inplan')){event.preventDefault();goHome();}" aria-label="Flyvo"><svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#2E2238"/><path d="M16 37V13H31M16 25H27" stroke="#FFF8F2" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g fill="#F2A541"><circle cx="33" cy="25" r="2"/><circle cx="38.5" cy="25" r="2"/></g><path d="M24 3 28.4 12.2 24 10.2 19.6 12.2Z" fill="#E06C4F" transform="translate(14 4) rotate(90 24 9)"/></svg><b>flyvo</b></a>
  <select class="lang" id="lang" aria-label="Language"></select>
 </div></header>
 
 <style>
 .hero{background:var(--sand);padding:6px 0 22px;position:relative}
+.eye{display:inline-block;background:light-dark(#2E2238,#4a3760);color:#fff;border-radius:999px;padding:5px 13px;font-weight:800;font-size:14.5px;margin:4px 0 8px}
+.eng{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 2px;font-size:13.5px;font-weight:700;color:var(--mute)}.eng span{background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:3px 8px;color:var(--ink);direction:ltr}
 .hero h1{font-size:clamp(40px,8vw,72px);font-weight:900;letter-spacing:-1px}
 .hero .sub{font-size:clamp(17px,2.1vw,21px);margin:8px 0 14px;max-width:46ch;color:var(--ink);opacity:.85}
 .sbox{display:flex;gap:8px;background:var(--card);border-radius:20px;padding:7px;box-shadow:0 12px 30px rgba(80,40,40,.13)}
@@ -62,9 +64,11 @@ button,input,select{font:inherit;color:inherit}a{color:inherit}
 .tile span{font-size:13.5px;opacity:.92;line-height:1.3}
 </style>
 <section class="hero" id="top"><div class="wrap">
+ <div class="eye" id="eye"></div>
  <h1 id="h1"></h1>
  <p class="sub" id="sub"></p>
  <form class="sbox" id="sform"><input id="q" autocomplete="off" aria-label="search"><button class="go" id="goBtn" type="submit"></button></form>
+ <div class="eng" id="eng"></div>
  <div class="ex" id="ex"></div>
  <div class="or"><b id="orpick"></b><button type="button" class="lnk" id="advBtn"></button></div>
  <div class="tiles" id="tiles"></div>
@@ -149,20 +153,17 @@ body.inplan .hero,body.inplan .trust,body.inplan .how,body.inplan .faqs{display:
 .ready{color:var(--mute);font-size:15px;font-weight:500;margin-bottom:10px}
 .ready b{color:var(--ink)}
 .vb{display:inline-block;white-space:nowrap;margin-top:2px}
-.pmain{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 14px;text-decoration:none;background:var(--terra);color:#fff;border-radius:22px;padding:18px 18px 16px;box-shadow:0 10px 26px rgba(217,96,63,.32);transition:transform .12s,box-shadow .12s}
-.pmain:hover{background:var(--terrah);transform:translateY(-2px);box-shadow:0 14px 30px rgba(217,96,63,.4)}
-.pmain i{grid-column:1/-1;justify-self:start;font-style:normal;font-size:12.5px;font-weight:800;background:var(--saff);color:var(--plum);border-radius:7px;padding:3px 8px}
-.pmain b{font-size:clamp(22px,4.6vw,28px);font-weight:900;line-height:1.1}
-.pmain small{grid-column:1;font-size:14.5px;opacity:.95;font-weight:500}
-.go-ar{grid-row:2/span 2;grid-column:2;width:54px;height:54px;border-radius:50%;background:#fff;color:var(--terra);display:grid;place-items:center;font-size:28px;font-weight:900}
 .pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
-@media(min-width:760px){.pgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:760px){.pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.pgrid .pt:last-child:nth-child(odd){grid-column:auto}}
 .pt{display:flex;flex-direction:column;gap:6px;text-decoration:none;background:var(--card);border:2px solid var(--line);border-top:6px solid var(--pc);border-radius:18px;padding:13px 13px 12px;min-height:140px;transition:transform .12s,border-color .12s,box-shadow .12s}
 .pt:hover{transform:translateY(-2px);border-color:var(--pc);box-shadow:0 8px 20px rgba(0,0,0,.1)}
 .pt b{font-size:19px;font-weight:900;direction:ltr;text-align:start;unicode-bidi:plaintext}
 .pt small{font-size:13.5px;color:var(--mute);line-height:1.35;flex:1}
-.pt span{display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:15px;color:var(--pc)}
-.pt span em{font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--pc);color:#fff;display:grid;place-items:center;font-size:18px}
+.pt .rec{font-style:normal;align-self:flex-start;font-size:12px;font-weight:800;background:var(--saff);color:#2E2238;border-radius:6px;padding:2px 7px}
+.pt .pp{display:flex;flex-direction:column;background:var(--soft);border-radius:10px;padding:6px 9px}.pt .pp span{font-size:12px;font-weight:700;color:var(--mute)}.pt .pp strong{font-size:17px;white-space:nowrap;font-weight:900;direction:ltr;text-align:start;unicode-bidi:isolate}
+.pgrid .pt:last-child:nth-child(odd){grid-column:1/-1}
+.pt .cta{display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:15px;color:var(--pc)}
+.pt .cta em{font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--pc);color:#fff;display:grid;place-items:center;font-size:18px}
 .free{font-size:13.5px;color:var(--mute);margin-top:8px;font-weight:500}
 .stick{position:fixed;inset-inline:0;bottom:0;z-index:30;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:2px solid var(--line);display:none}
 .stick.on{display:block}
@@ -201,9 +202,22 @@ body.inplan .hero,body.inplan .trust,body.inplan .how,body.inplan .faqs{display:
 <style>
 .trust{background:var(--plum);color:#fff8f2;padding:16px 0;font-weight:500;font-size:16px}
 .how{padding:26px 0}.how h2,.faqs h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px}
-.hw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hw{display:block}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
+@media(max-width:560px){.vs{grid-template-columns:1fr}}
+.vs>div{border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.vs1{background:var(--card);border:2px dashed var(--line)}.vs2{background:light-dark(#2E2238,#43325a);color:#fff}
+.vs h3{font-size:22px;margin-bottom:4px}
+.vs .row{display:flex;justify-content:space-between;gap:8px;align-items:center;border-radius:10px;padding:7px 10px;font-size:14px;background:var(--soft)}
+.vs .row b{direction:ltr;font-size:15px}.vs .row span{color:var(--mute);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vs2 .row{background:rgba(255,255,255,.1)}.vs2 .row span{color:#9fe6c9}
+.vs em{font-style:normal;font-weight:800;margin-top:4px}.vs1 em{color:var(--terra)}.vs2 em{color:var(--saff)}
+.once{background:#fff;color:#2E2238;border-radius:12px;padding:9px 12px;font-weight:800;font-size:17px}.once small{display:block;font-size:12.5px;color:#7a6c7d;font-weight:700}
+.dn{text-align:center;font-size:22px;font-weight:900;color:var(--saff);line-height:1}
+.hw3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:560px){.hw3{grid-template-columns:1fr}}
 @media(max-width:760px){.hw{grid-template-columns:minmax(0,1fr)}}
-.hw div{border-top:5px solid var(--terra);padding-top:8px}.hw b{font-size:21px;display:block}.hw p{margin:4px 0 0;color:var(--mute)}
+.hw3 div{border-top:5px solid var(--terra);padding-top:8px}.hw3 i{font-style:normal;font-weight:900;color:var(--terra);font-size:15px}.hw b{font-size:21px;display:block}.hw p{margin:4px 0 0;color:var(--mute)}
 .faqs{padding:0 0 26px}
 details{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 16px;margin-bottom:8px}
 summary{font-weight:800;font-size:18px;cursor:pointer}details p{margin:8px 0 0}
@@ -214,7 +228,7 @@ footer b{font:800 22px Outfit,Rubik,sans-serif;color:#fff;direction:ltr}
 <div class="trust"><div class="wrap" id="trust"></div></div>
 <section class="how wrap"><h2 id="howT"></h2><div class="hw" id="hw"></div></section>
 <section class="faqs wrap"><h2 id="faqT"></h2><div id="faqs"></div></section>
-<footer><div class="wrap"><b>aerivo</b><span id="foot"></span></div></footer>
+<footer><div class="wrap"><b>flyvo</b><span id="foot"></span></div></footer>
 
 <script>
 /* נתונים: שמות ב־7 שפות, קואורדינטות, מדינה, אקלים */
@@ -1247,10 +1261,10 @@ if(typeof module!=='undefined')module.exports=Maof;
 /* מחרוזות ממשק: [he, en, fr, es, ru, ar, zh] */
 var I18N={
 lname:['עברית','English','Français','Español','Русский','العربية','中文'],
-title:['Aerivo — חיפוש טיסות חכם','Aerivo — smart flight search','Aerivo — recherche de vols intelligente','Aerivo — búsqueda de vuelos inteligente','Aerivo — умный поиск авиабилетов','Aerivo — بحث ذكي عن الرحلات','Aerivo — 智能机票搜索'],
+title:['Flyvo — חיפוש טיסות חכם','Flyvo — smart flight search','Flyvo — recherche de vols intelligente','Flyvo — búsqueda de vuelos inteligente','Flyvo — умный поиск авиабилетов','Flyvo — بحث ذكي عن الرحلات','Flyvo — 智能机票搜索'],
 tagline:['ספרו לנו על הטיול. אנחנו נמצא את הטיסה.','Tell us the trip. We’ll find the flight.','Racontez-nous le voyage. On trouve le vol.','Cuéntanos el viaje. Nosotros encontramos el vuelo.','Расскажите о поездке — мы найдём рейс.','أخبرنا عن رحلتك، ونحن نجد الطيران.','说出你的旅程，我们帮你找航班。'],
-h1:['לאן טסים?','Where to next?','On part où ?','¿A dónde vamos?','Куда летим?','إلى أين؟','去哪儿？'],
-sub:['כתבו במילים שלכם או בחרו סגנון, ונפתח לכם חיפוש מוכן באתרי ההשוואה המובילים.','Type it in your own words or pick a style. We open ready-made searches on the top comparison sites.','Écrivez avec vos mots ou choisissez un style : nous ouvrons des recherches prêtes sur les meilleurs comparateurs.','Escríbelo con tus palabras o elige un estilo: abrimos búsquedas listas en los mejores comparadores.','Напишите своими словами или выберите стиль — мы откроем готовый поиск на лучших сайтах сравнения.','اكتب بكلماتك أو اختر نوع العطلة، ونفتح لك بحثاً جاهزاً في أفضل مواقع المقارنة.','用你自己的话描述，或选择旅行类型，我们会在主流比价网站为你打开现成的搜索。'],
+h1:['חיפוש אחד. כל אתרי הטיסות.','One search. Every flight site.','Une recherche. Tous les sites de vols.','Una búsqueda. Todos los sitios de vuelos.','Один поиск. Все сайты авиабилетов.','بحث واحد. كل مواقع الطيران.','一次搜索，覆盖所有机票网站'],
+sub:['מתארים פעם אחת לאן, מתי ומי טס, ו־Flyvo ממלאת את החיפוש בשבילכם ב־5 מנועי הטיסות המובילים. בלי להקליד שוב ושוב.','Describe your trip once: where, when and who. Flyvo fills in the search for you on the 5 leading flight engines. No retyping.','Décrivez votre voyage une seule fois : où, quand, qui. Flyvo remplit la recherche pour vous sur les 5 meilleurs moteurs de vols. Sans tout retaper.','Describe tu viaje una sola vez: dónde, cuándo y quién. Flyvo completa la búsqueda por ti en los 5 principales buscadores de vuelos. Sin volver a escribir.','Опишите поездку один раз: куда, когда и кто. Flyvo заполнит поиск за вас на 5 ведущих сайтах авиабилетов. Без повторного ввода.','صِف رحلتك مرة واحدة: إلى أين ومتى ومن. يملأ Flyvo البحث نيابةً عنك في أفضل 5 محركات رحلات، بلا إعادة كتابة.','只需描述一次：去哪、何时、几人。Flyvo 替你在 5 大机票搜索引擎上填好搜索，无需反复输入。'],
 ph:['כתבו לאן, מתי ומי טס','Where, when and who…','Où, quand et qui…','Dónde, cuándo y quién…','Куда, когда и кто…','إلى أين، متى ومن…','去哪、何时、几人…'],
 go:['חפשו','Search','Rechercher','Buscar','Найти','ابحث','搜索'],
 ex1:['סקי בפברואר, 4 חברים','Ski in February, 4 friends','Ski en février, 4 adultes','Esquí en febrero, 4 adultos','Лыжи в феврале, 4 взрослых','تزلج في فبراير، 4 بالغين','二月滑雪，4个成人'],
@@ -1274,7 +1288,7 @@ bikeS:['לכל אזור העונה שלו · זמן נסיעה משוער מהש
 openM:['פתוח: {m}','Open: {m}','Ouvert : {m}','Abierto: {m}','Сезон: {m}','مفتوح: {m}','开放：{m}'],
 w_bike_good:['עונת הרכיבה פתוחה באזורים הסמוכים.','Riding season is open in nearby areas.','La saison vélo est ouverte à proximité.','La temporada de bici está abierta cerca.','Сезон катания открыт поблизости.','موسم ركوب الدراجات مفتوح في المناطق القريبة.','附近骑行季已开放。'],
 w_bike_closed:['מחוץ לעונת הרכיבה כאן: הפארקים סגורים או שמזג האוויר לא מתאים.','Outside the riding season here: parks are closed or the weather doesn’t suit.','Hors saison vélo ici : parcs fermés ou météo peu adaptée.','Fuera de temporada aquí: parques cerrados o clima poco adecuado.','Здесь не сезон: парки закрыты или погода не подходит.','خارج موسم الدراجات هنا: الحدائق مغلقة أو الطقس غير مناسب.','此时非骑行季：公园关闭或天气不宜。'],
-ptitle:['המחירים מחכים לכם','Your prices are ready','Vos prix vous attendent','Tus precios te esperan','Цены уже ждут вас','أسعارك جاهزة','价格已为你准备好'],
+ptitle:['החיפוש שלכם מוכן ב־{n} אתרים','Your search is ready on {n} sites','Votre recherche est prête sur {n} sites','Tu búsqueda está lista en {n} sitios','Ваш поиск готов на {n} сайтах','بحثك جاهز على {n} مواقع','你的搜索已在 {n} 个网站准备好'],
 ready:['החיפוש כבר מוכן עם כל הפרטים:','Search is ready with all your details:','Recherche prête avec vos critères :','Búsqueda lista con tus datos:','Поиск готов со всеми параметрами:','البحث جاهز بكل التفاصيل:','搜索已按你的条件准备好：'],
 seePrices:['הצגת מחירים ב־{p}','See prices on {p}','Voir les prix sur {p}','Ver precios en {p}','Смотреть цены на {p}','عرض الأسعار على {p}','在{p}查看价格'],
 showP:['הצגת מחירים','See prices','Voir les prix','Ver precios','Цены','عرض الأسعار','查看价格'],
@@ -1282,7 +1296,7 @@ est2:['הערכה: {p}','estimate: {p}','estimation : {p}','estimación: {p}','�
 freeNote:['חינם · בלי הרשמה · נפתח בלשונית חדשה ישר בתוצאות','Free · no sign-up · opens straight to results in a new tab','Gratuit · sans inscription · ouvre directement les résultats','Gratis · sin registro · abre directamente los resultados','Бесплатно · без регистрации · сразу к результатам','مجاني · بدون تسجيل · يفتح النتائج مباشرة','免费·无需注册·新标签页直达结果'],
 pickD:['בחירת {c}','Choose {c}','Choisir {c}','Elegir {c}','Выбрать {c}','اختر {c}','选择{c}'],
 before:['לפני שטסים: מזג אוויר ומחיר','Before you fly: weather and price','Avant de partir : météo et prix','Antes de volar: clima y precio','Перед поездкой: погода и цена','قبل السفر: الطقس والسعر','出发前：天气与价格'],
-ready2:['נפתח ישר בתוצאות, עם כל הפרטים שבחרתם.','Opens straight to results with everything you chose.','Ouvre directement les résultats avec vos critères.','Abre directamente los resultados con tus datos.','Откроется сразу с результатами по вашим параметрам.','يفتح النتائج مباشرة بكل ما اخترته.','直接打开结果页，已填好你的所有条件。'],
+ready2:['מילאנו בשבילכם יעד, תאריכים ונוסעים בכל אתר. בוחרים קובייה ונכנסים ישר לתוצאות.','We filled in destination, dates and travelers on every site. Pick a tile and land right on the results.','Destination, dates et voyageurs sont remplis sur chaque site. Choisissez une case et arrivez aux résultats.','Completamos destino, fechas y viajeros en cada sitio. Elige un recuadro y llega directo a los resultados.','Мы заполнили направление, даты и пассажиров на каждом сайте. Выберите плитку — и сразу к результатам.','ملأنا الوجهة والتواريخ والمسافرين في كل موقع. اختر مربعًا وانتقل مباشرة إلى النتائج.','我们已在每个网站填好目的地、日期和乘客。选一个方块，直达结果页。'],
 back:['חזרה','Back','Retour','Atrás','Назад','رجوع','返回'],
 stWhen:['מתי','When','Quand','Cuándo','Когда','متى','时间'],
 stWho:['מי','Who','Qui','Quién','Кто','من','人数'],
@@ -1298,6 +1312,19 @@ cont:['המשך','Continue','Continuer','Continuar','Далее','متابعة',
 pickS:['הקישו על יעד כדי לראות מחירים.','Tap a destination to see prices.','Touchez une destination pour voir les prix.','Toca un destino para ver precios.','Нажмите на направление, чтобы увидеть цены.','اضغط على وجهة لرؤية الأسعار.','点击目的地查看价格。'],
 agesS:['הגיל משפיע על מחיר הכרטיס.','Age affects the ticket price.','L’âge influe sur le prix du billet.','La edad influye en el precio.','Возраст влияет на цену билета.','العمر يؤثر على سعر التذكرة.','年龄会影响票价。'],
 kidN:['ילד {n}','Child {n}','Enfant {n}','Niño {n}','Ребёнок {n}','الطفل {n}','孩子{n}'],
+eye:['משווה בין משווי הטיסות','The comparison site for comparison sites','Le comparateur des comparateurs de vols','El comparador de comparadores de vuelos','Сравниваем сайты сравнения авиабилетов','نقارن بين مواقع مقارنة الرحلات','机票比价网站的比价工具'],
+inOne:['בחיפוש אחד:','In one search:','En une recherche :','En una búsqueda:','В одном поиске:','في بحث واحد:','一次搜索：'],
+without:['בלי Flyvo','Without Flyvo','Sans Flyvo','Sin Flyvo','Без Flyvo','بدون Flyvo','没有 Flyvo'],
+withF:['עם Flyvo','With Flyvo','Avec Flyvo','Con Flyvo','С Flyvo','مع Flyvo','有了 Flyvo'],
+fields:['יעד · תאריכים · נוסעים','destination · dates · travelers','destination · dates · voyageurs','destino · fechas · viajeros','куда · даты · пассажиры','الوجهة · التواريخ · المسافرون','目的地·日期·乘客'],
+withoutT:['מקלידים את אותו חיפוש 5 פעמים','Typing the same search 5 times','Taper la même recherche 5 fois','Escribir la misma búsqueda 5 veces','Вводить один и тот же поиск 5 раз','كتابة البحث نفسه 5 مرات','同样的搜索要输入 5 次'],
+onceT:['כותבים פעם אחת','Write it once','Écrivez-le une fois','Escríbelo una vez','Пишете один раз','اكتب مرة واحدة','只写一次'],
+exq:['זוג + 2 ילדים לרודוס ביולי','Couple + 2 kids to Rhodes in July','Couple + 2 enfants à Rhodes en juillet','Pareja + 2 niños a Rodas en julio','Пара + 2 детей на Родос в июле','زوجان + طفلان إلى رودس في يوليو','两大两小，七月去罗德岛'],
+readyS:['מוכן','ready','prêt','listo','готово','جاهز','已就绪'],
+withT:['5 חיפושים מוכנים, לחיצה אחת לכל אתר','5 ready searches, one tap per site','5 recherches prêtes, un clic par site','5 búsquedas listas, un toque por sitio','5 готовых поисков, одно нажатие на сайт','5 عمليات بحث جاهزة، نقرة لكل موقع','5 个现成搜索，每个网站一键直达'],
+estLbl:['הערכת מחיר','Price estimate','Prix estimé','Precio estimado','Оценка цены','تقدير السعر','估价'],
+estNote:['הערכת Flyvo לכל הנוסעים, הלוך־חזור. המחיר המדויק מופיע באתר עצמו.','Flyvo estimate for all travelers, round trip. The exact price is shown on the site.','Estimation Flyvo pour tous les voyageurs, aller-retour. Le prix exact s’affiche sur le site.','Estimación de Flyvo para todos los viajeros, ida y vuelta. El precio exacto aparece en el sitio.','Оценка Flyvo на всех пассажиров, туда-обратно. Точная цена — на сайте.','تقدير Flyvo لجميع المسافرين ذهابًا وإيابًا. السعر الدقيق يظهر في الموقع.','Flyvo 估价：全部乘客往返。准确价格以网站为准。'],
+estNoteOW:['הערכת Flyvo לכל הנוסעים, בכיוון אחד. המחיר המדויק מופיע באתר עצמו.','Flyvo estimate for all travelers, one way. The exact price is shown on the site.','Estimation Flyvo pour tous les voyageurs, aller simple. Le prix exact s’affiche sur le site.','Estimación de Flyvo para todos los viajeros, solo ida. El precio exacto aparece en el sitio.','Оценка Flyvo на всех пассажиров, в одну сторону. Точная цена — на сайте.','تقدير Flyvo لجميع المسافرين ذهابًا فقط. السعر الدقيق يظهر في الموقع.','Flyvo 估价：全部乘客单程。准确价格以网站为准。'],
 t_nature:['טבע','Nature','Nature','Naturaleza','Природа','طبيعة','自然'],
 t_party:['מסיבות','Party','Fête','Fiesta','Вечеринки','حفلات','派对'],
 t_family:['משפחות','Family','Famille','Familia','Семья','عائلة','家庭'],
@@ -1407,21 +1434,21 @@ e_tooMany:['אפשר עד 9 נוסעים בהזמנה אחת.','Most sites allow
 e_inf:['כל תינוק צריך מבוגר.','Each infant needs an adult.','Chaque bébé doit être accompagné d’un adulte.','Cada bebé necesita un adulto.','Каждому младенцу нужен взрослый.','كل رضيع يحتاج إلى بالغ.','每名婴儿需一名成人陪同。'],
 e_ret:['תאריך החזרה לפני היציאה.','Return is before departure.','Le retour est avant l’aller.','La vuelta es antes de la ida.','Обратный рейс раньше вылета.','العودة قبل الذهاب.','返程早于去程。'],
 e_past:['תאריך היציאה כבר עבר.','Departure date has passed.','La date de départ est passée.','La fecha de salida ya pasó.','Дата вылета уже прошла.','تاريخ الذهاب قد مضى.','出发日期已过。'],
-how1:['מספרים','Tell us','Racontez','Cuéntanos','Расскажите','أخبرنا','描述'],
-how1t:['במילים שלכם, בכל אחת מ־7 שפות, או בלחיצה על סגנון.','In your own words, in any of 7 languages, or tap a style.','Avec vos mots, en 7 langues, ou choisissez un style.','Con tus palabras, en 7 idiomas, o elige un estilo.','Своими словами на 7 языках или выберите стиль.','بكلماتك بأي من 7 لغات أو اختر نوع العطلة.','用7种语言之一描述，或点选类型。'],
-how2:['מקבלים תמונה','See the picture','Visualisez','Ve el panorama','Смотрите оценку','اعرف الصورة','了解全貌'],
-how2t:['טמפרטורות אמיתיות, האם זו עונה טובה וטווח מחיר משוער.','Real temperatures, whether it’s a good season, and an estimated price range.','Vraies températures, bonne saison ou non, et fourchette de prix.','Temperaturas reales, si es buena temporada y rango de precio.','Реальные температуры, сезон и ориентир по цене.','درجات حرارة حقيقية وهل الموسم مناسب ونطاق سعر تقديري.','真实气温、是否当季及价格区间。'],
-how3:['משווים','Compare','Comparez','Compara','Сравните','قارن','比价'],
-how3t:['חיפוש מוכן נפתח באתר ההשוואה, עם כל הפרטים.','A ready-made search opens on the comparison site with all details filled in.','Une recherche prête s’ouvre sur le comparateur.','Se abre una búsqueda lista en el comparador.','Готовый поиск открывается на сайте сравнения.','يُفتح بحث جاهز في موقع المقارنة بكل التفاصيل.','在比价网站打开已填好的搜索。'],
+how1:['מתארים פעם אחת','Describe once','Décrivez une fois','Describe una vez','Опишите один раз','صِف مرة واحدة','描述一次'],
+how1t:['במילים שלכם או בלחיצה על סגנון: לאן, מתי, מי טס ומה חשוב לכם.','In your own words or tap a style: where, when, who and what matters.','Avec vos mots ou un style : où, quand, qui et ce qui compte.','Con tus palabras o un estilo: dónde, cuándo, quién y qué te importa.','Своими словами или выбрав стиль: куда, когда, кто и что важно.','بكلماتك أو باختيار نمط: إلى أين ومتى ومن وما يهمك.','用你的话或点选风格：去哪、何时、几人、看重什么。'],
+how2:['Flyvo ממלאת הכול','Flyvo fills it all in','Flyvo remplit tout','Flyvo lo completa todo','Flyvo заполнит всё','Flyvo يملأ كل شيء','Flyvo 全部填好'],
+how2t:['יעד, תאריכים, מבוגרים, גילאי ילדים ומחלקה, בכל אחד מ־5 האתרים ובפורמט של כל אתר.','Destination, dates, adults, kids’ ages and cabin, on each of the 5 sites in its own format.','Destination, dates, adultes, âge des enfants et classe, sur chacun des 5 sites, dans son format.','Destino, fechas, adultos, edades de niños y clase, en cada uno de los 5 sitios con su formato.','Направление, даты, взрослые, возраст детей и класс — на каждом из 5 сайтов в его формате.','الوجهة والتواريخ والبالغون وأعمار الأطفال والدرجة، في كل موقع من المواقع الخمسة وبصيغته.','目的地、日期、成人、儿童年龄和舱位，按每个网站的格式填入 5 个网站。'],
+how3:['לוחצים ומשווים','Tap and compare','Cliquez et comparez','Toca y compara','Нажмите и сравните','انقر وقارن','点击比价'],
+how3t:['כל קישור נפתח ישר בתוצאות. משווים מחירים בין האתרים ובוחרים את הטוב ביותר.','Each link opens straight to results. Compare prices across sites and pick the best.','Chaque lien ouvre directement les résultats. Comparez les prix et choisissez.','Cada enlace abre directamente los resultados. Compara precios y elige el mejor.','Каждая ссылка сразу открывает результаты. Сравните цены и выберите лучшее.','كل رابط يفتح النتائج مباشرة. قارن الأسعار واختر الأفضل.','每个链接直达结果页。比较各网站价格，选最好的。'],
 faq:['שאלות נפוצות','FAQ','Questions fréquentes','Preguntas frecuentes','Частые вопросы','أسئلة شائعة','常见问题'],
-q1:['האם Aerivo מוכרת כרטיסים?','Does Aerivo sell tickets?','Aerivo vend-il des billets ?','¿Aerivo vende billetes?','Aerivo продаёт билеты?','هل تبيع Aerivo التذاكر؟','Aerivo 卖机票吗？'],
+q1:['האם Flyvo מוכרת כרטיסים?','Does Flyvo sell tickets?','Flyvo vend-il des billets ?','¿Flyvo vende billetes?','Flyvo продаёт билеты?','هل تبيع Flyvo التذاكر؟','Flyvo 卖机票吗？'],
 a1:['לא. אנחנו מבינים מה אתם מחפשים ופותחים חיפוש מוכן באתרי ההשוואה. ההזמנה והתשלום נעשים שם.','No. We understand what you want and open a ready search on comparison sites; you book and pay there.','Non. Nous ouvrons une recherche prête sur les comparateurs ; vous réservez là-bas.','No. Abrimos una búsqueda lista en los comparadores; reservas allí.','Нет. Мы открываем готовый поиск на сайтах сравнения, бронирование — там.','لا. نفتح بحثاً جاهزاً في مواقع المقارنة والحجز يتم هناك.','不卖。我们在比价网站打开现成搜索，你在那里预订付款。'],
 q2:['איך מחושב המחיר המשוער?','How is the price estimated?','Comment le prix est-il estimé ?','¿Cómo se estima el precio?','Как считается оценка цены?','كيف يُقدّر السعر؟','预估价格怎么算？'],
 a2:['לפי מרחק הטיסה, העונה, המחלקה והרכב הנוסעים, בדולרים. זה טווח ריאלי ולא מחיר חי; המחיר המדויק מופיע באתר ההשוואה.','From flight distance, season, cabin and travelers, in USD. It’s a realistic range, not a live fare; exact prices are on the comparison site.','Selon la distance, la saison, la classe et les voyageurs, en USD. Fourchette réaliste, pas un tarif en direct.','Según distancia, temporada, clase y viajeros, en USD. Rango realista, no tarifa en vivo.','По расстоянию, сезону, классу и составу, в USD. Это ориентир, а не живая цена.','حسب المسافة والموسم والدرجة والمسافرين، بالدولار. نطاق واقعي وليس سعراً مباشراً.','按距离、季节、舱位和乘客估算（美元），为参考区间，非实时价格。'],
 q3:['למה צריך את גילאי הילדים?','Why do you need children’s ages?','Pourquoi l’âge des enfants ?','¿Por qué la edad de los niños?','Зачем возраст детей?','لماذا أعمار الأطفال؟','为什么需要孩子年龄？'],
 a3:['מחיר כרטיס לילד ולתינוק תלוי בגיל ביום הטיסה, ולכן אנחנו מעבירים לאתרים את הגילאים המדויקים.','Child and infant fares depend on age on the day of travel, so we pass exact ages to each site.','Le tarif enfant dépend de l’âge le jour du vol ; nous transmettons l’âge exact.','La tarifa infantil depende de la edad el día del vuelo; enviamos la edad exacta.','Детский тариф зависит от возраста в день полёта, мы передаём точный возраст.','سعر تذكرة الطفل يعتمد على عمره يوم السفر، لذا نرسل الأعمار الدقيقة.','儿童票价取决于出行当天年龄，我们会传递准确年龄。'],
-footer:['Aerivo אינה סוכנות נסיעות. המחירים, הזמינות וההזמנה הם של אתרי ההשוואה וחברות התעופה. טמפרטורות ומחירים מוצגים בקירוב.','Aerivo is not a travel agency. Prices, availability and bookings belong to the comparison sites and airlines. Temperatures and prices are approximate.','Aerivo n’est pas une agence de voyages. Prix et réservations relèvent des comparateurs et compagnies. Températures et prix approximatifs.','Aerivo no es una agencia de viajes. Precios y reservas son de los comparadores y aerolíneas. Temperaturas y precios aproximados.','Aerivo — не турагентство. Цены и бронирование — на сайтах сравнения и авиакомпаний. Температуры и цены приблизительны.','Aerivo ليست وكالة سفر. الأسعار والحجز لدى مواقع المقارنة وشركات الطيران. الحرارة والأسعار تقريبية.','Aerivo 不是旅行社。价格与预订由比价网站和航空公司提供。气温与价格均为近似值。'],
-howT:['איך זה עובד','How it works','Comment ça marche','Cómo funciona','Как это работает','كيف يعمل','使用方法']
+footer:['Flyvo אינה סוכנות נסיעות. המחירים, הזמינות וההזמנה הם של אתרי ההשוואה וחברות התעופה. טמפרטורות ומחירים מוצגים בקירוב.','Flyvo is not a travel agency. Prices, availability and bookings belong to the comparison sites and airlines. Temperatures and prices are approximate.','Flyvo n’est pas une agence de voyages. Prix et réservations relèvent des comparateurs et compagnies. Températures et prix approximatifs.','Flyvo no es una agencia de viajes. Precios y reservas son de los comparadores y aerolíneas. Temperaturas y precios aproximados.','Flyvo — не турагентство. Цены и бронирование — на сайтах сравнения и авиакомпаний. Температуры и цены приблизительны.','Flyvo ليست وكالة سفر. الأسعار والحجز لدى مواقع المقارنة وشركات الطيران. الحرارة والأسعار تقريبية.','Flyvo 不是旅行社。价格与预订由比价网站和航空公司提供。气温与价格均为近似值。'],
+howT:['למה Flyvo?','Why Flyvo?','Pourquoi Flyvo ?','¿Por qué Flyvo?','Зачем Flyvo?','لماذا Flyvo؟','为什么选 Flyvo？']
 };
 var TAGS={
 bikepark:['פארק אופניים עם רכבל','Lift-served bike park','Bike park avec remontées','Bike park con remontes','Байк-парк с подъёмниками','حديقة دراجات بالمصاعد','缆车山地公园'],huge:['אזור עצום','Huge area','Domaine immense','Zona enorme','Огромная зона','منطقة ضخمة','超大区域'],
@@ -1455,7 +1482,7 @@ const GKEY='';
 const M=Maof,$=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS=M.LANGS,RTL={he:1,ar:1},LOCALE={he:'he-IL',en:'en-GB',fr:'fr-FR',es:'es-ES',ru:'ru-RU',ar:'ar-EG-u-nu-latn',zh:'zh-CN'};
-let L=(()=>{try{const s=localStorage.getItem('aerivo-lang');if(LS.includes(s))return s;}catch(e){}const n=(navigator.language||'en').slice(0,2).toLowerCase();return LS.includes(n)?n:(n==='iw'?'he':'en');})();
+let L=(()=>{try{const s=localStorage.getItem('flyvo-lang');if(LS.includes(s))return s;}catch(e){}const n=(navigator.language||'en').slice(0,2).toLowerCase();return LS.includes(n)?n:(n==='iw'?'he':'en');})();
 const t=(k,p)=>{const a=I18N[k];let s=a?(a[LS.indexOf(L)]||a[1]):k;if(p)for(const x in p)s=s.split('{'+x+'}').join(p[x]);return s;};
 const tag=k=>TAGS[k]?TAGS[k][LS.indexOf(L)]:k;
 const mon=m=>new Intl.DateTimeFormat(LOCALE[L],{month:'long'}).format(new Date(2027,m-1,15));
@@ -1485,17 +1512,17 @@ const PCOL={sky:'#2f6fd6',gf:'#2f8f5b',kayak:'#e06a2c',momo:'#7a4fc0',exp:'#1f4f
 function applyLang(){
  document.documentElement.lang=L;document.documentElement.dir=RTL[L]?'rtl':'ltr';document.title=t('title');
  $('#lang').innerHTML=LS.map(l=>`<option value="${l}"${l===L?' selected':''}>${esc(I18N.lname[LS.indexOf(l)])}</option>`).join('');
- $('#h1').textContent=t('h1');$('#sub').textContent=t('sub');$('#q').placeholder=t('ph');$('#goBtn').textContent=t('go');
+ $('#eye').textContent=t('eye');$('#h1').textContent=t('h1');$('#sub').textContent=t('sub');$('#q').placeholder=t('ph');$('#goBtn').textContent=t('go');
  $('#ex').innerHTML=['ex1','ex2','ex3'].map(k=>`<button type="button">${esc(t(k))}</button>`).join('');
  $('#orpick').textContent=t('orpick');$('#advBtn').textContent=t('advanced');
  $('#tiles').innerHTML=TILES.map(x=>`<button type="button" class="tile" data-type="${x[0]}" style="background:${x[1]};--tc:${x[1]}"><svg viewBox="0 0 48 48" aria-hidden="true">${ICON[x[0]]}</svg><span><b>${esc(t('t_'+x[0]))}</b>${esc(t('s_'+x[0]))}</span></button>`).join('');
- $('#trust').textContent=t('trust');$('#howT').textContent=t('howT');
- $('#hw').innerHTML=[1,2,3].map(i=>`<div><b>${esc(t('how'+i))}</b><p>${esc(t('how'+i+'t'))}</p></div>`).join('');
+ $('#trust').textContent=t('trust');$('#eng').innerHTML=`${esc(t('inOne'))} `+M.PROV.map(x=>`<span>${esc(x.name)}</span>`).join('');$('#howT').textContent=t('howT');
+ $('#hw').innerHTML=`<div class="vs"><div class="vs1"><h3>${esc(t('without'))}</h3>${M.PROV.map(x=>`<div class="row"><b>${esc(x.name)}</b><span>✎ ${esc(t('fields'))}</span></div>`).join('')}<em>✗ ${esc(t('withoutT'))}</em></div><div class="vs2"><h3>${esc(t('withF'))}</h3><div class="once"><small>${esc(t('onceT'))}</small>${L==='he'?'„':'“'}${esc(t('exq'))}${L==='he'?'״':'”'}</div><div class="dn">↓</div>${M.PROV.map(x=>`<div class="row ok"><b>${esc(x.name)}</b><span>✓ ${esc(t('readyS'))}</span></div>`).join('')}<em>✓ ${esc(t('withT'))}</em></div></div><div class="hw3">${[1,2,3].map(i=>`<div><i>${i}</i><b>${esc(t('how'+i))}</b><p>${esc(t('how'+i+'t'))}</p></div>`).join('')}</div>`;
  $('#faqT').textContent=t('faq');$('#faqs').innerHTML=[1,2,3].map(i=>`<details><summary>${esc(t('q'+i))}</summary><p>${esc(t('a'+i))}</p></details>`).join('');
  $('#foot').textContent=t('footer');$('#editBtn').textContent=t('edit');dnames=null;
  if(S){S.lang=L;renderPlan();}
 }
-$('#lang').addEventListener('change',e=>{L=e.target.value;try{localStorage.setItem('aerivo-lang',L);}catch(x){}applyLang();});
+$('#lang').addEventListener('change',e=>{L=e.target.value;try{localStorage.setItem('flyvo-lang',L);}catch(x){}applyLang();});
 
 // ---------- התחלה
 function defOrigin(){if(L==='he')return 'TLV';const tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'');
@@ -1567,9 +1594,9 @@ function results(o){
  const sum=[S.to?cn(S.from)+' '+arrow()+' '+cn(S.to):t('anywhere'),whenTxt(),whoTxt()].filter(Boolean).join(' · ');
  const pr=S.to?M.price(S):null;
  const vq=S.to?M.verdict(S.to,S):null;
- o.push(`<h2 class="ph2">${esc(t('ptitle'))}</h2><div class="ready">${esc(t('ready2'))}${vq?` <span class="b ${vq.lvl} vb">${esc(t('b_'+vq.lvl))} · \u2066${vq.lo}°–${vq.hi}°C\u2069</span>`:''}</div>`);
- o.push(`<a class="pmain" href="${esc(top.url(S))}" target="_blank" rel="noopener" data-main="1"><i>★ ${esc(t('recommended'))}</i><b>${esc(t('seePrices',{p:top.name}))}</b><small>${esc(t('p_'+top.id))}${pr?' · '+esc(t('est2',{p:usd(pr.lo)+'–'+usd(pr.hi)})):''}</small><span class="go-ar" aria-hidden="true">${arrow()}</span></a>`);
- if(list.length>1)o.push(`<div class="pgrid">${list.slice(1).map(p=>`<a class="pt" style="--pc:${PCOL[p.id]}" href="${esc(p.url(S))}" target="_blank" rel="noopener"><b>${esc(p.name)}</b><small>${esc(t('p_'+p.id))}</small><span>${esc(t('showP'))}<em aria-hidden="true">${arrow()}</em></span></a>`).join('')}</div>`);
+ o.push(`<h2 class="ph2">${esc(t('ptitle',{n:String(list.length)}))}</h2><div class="ready">${esc(t('ready2'))}${vq?` <span class="b ${vq.lvl} vb">${esc(t('b_'+vq.lvl))} · ⁦${vq.lo}°–${vq.hi}°C⁩</span>`:''}</div>`);
+ o.push(`<div class="pgrid">${list.map((p,i)=>`<a class="pt" style="--pc:${PCOL[p.id]}" href="${esc(p.url(S))}" target="_blank" rel="noopener"${i===0?` data-main="1" data-name="${esc(p.name)}"`:''}>${i===0?`<i class="rec">★ ${esc(t('recommended'))}</i>`:''}<b>${esc(p.name)}</b><small>${esc(t('p_'+p.id))}</small>${pr?`<div class="pp"><span>${esc(t('estLbl'))}</span><strong>${usd(pr.lo)}–${usd(pr.hi)}</strong></div>`:''}<span class="cta">${esc(t('showP'))}<em aria-hidden="true">${arrow()}</em></span></a>`).join('')}</div>`);
+ if(pr)o.push(`<div class="free">ⓘ ${esc(t(S.oneway?'estNoteOW':'estNote'))}</div>`);
  o.push(`<div class="free">✓ ${esc(t('freeNote'))}</div>`);
  if(S.bags)o.push(`<div class="hint">🧳 ${esc(t('bagHint'))}</div>`);
  }
@@ -1596,7 +1623,7 @@ function teaser(){const c=S.to;let ttl,names,btn,at;
 let stIO=null;
 function stickSet(){const m=$('#planIn [data-main]'),st=$('#stick');if(stIO)stIO.disconnect();
  if(!m){st.classList.remove('on');return;}
- $('#stickA').href=m.href;$('#stickA').innerHTML=esc(m.querySelector('b').textContent)+' '+arrow();
+ $('#stickA').href=m.href;$('#stickA').innerHTML=esc(t('seePrices',{p:m.dataset.name}))+' '+arrow();
  stIO=new IntersectionObserver(es=>{const e=es[0];const below=e.boundingClientRect.top>window.innerHeight;st.classList.toggle('on',!e.isIntersecting&&!below&&!$('#plan').classList.contains('hid'));});stIO.observe(m);}
 // ---------- אירועים בגוף התכנון
 $('#prog').addEventListener('click',e=>{if(e.target.closest('#backBtn'))goBack();});

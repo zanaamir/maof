@@ -21,8 +21,8 @@ const mn=new Intl.DateTimeFormat('en-GB',{month:'long'}).format(new Date(2027,mo
 const hook={season:`${pick.en} is calling in ${mn}`,beach:`Beach weather in ${pick.en}`,ski:`Fresh snow near ${pick.en}`,city:`${mn} city break: ${pick.en}`,honeymoon:`Honeymoon idea: ${pick.en}`,family:`Family trip: ${pick.en}`,anywhere:`Where to in ${mn}? ${pick.en}`,bike:`Ride season near ${pick.en}`}[kind];
 const why=ctx.I18N['w_'+v.why][1],whyHe=ctx.I18N['w_'+v.why][0];
 const caption=[`✈️ ${hook}`,``,`🌡️ ${v.lo}°–${v.hi}°C in ${mn}. ${why}`,`💸 Round trip from about $${p.lo} per person (estimate).`,``,
- `Tell Aerivo your trip in your own words and compare Skyscanner, Google Flights, Kayak & more in one tap.`,`🔗 ${SITE}`,``,
+ `Tell Flyvo your trip in your own words and compare Skyscanner, Google Flights, Kayak & more in one tap.`,`🔗 ${SITE}`,``,
  `🇮🇱 ${pick.he} ב${new Intl.DateTimeFormat('he-IL',{month:'long'}).format(new Date(2027,mo-1,15))}: ${v.lo}°–${v.hi}°C. ${whyHe}`,``,
- `#aerivo #travel #flights #cheapflights #${pick.en.replace(/[^A-Za-z]/g,'')} #traveltips #טיסות #חופשה`].join('\n');
+ `#flyvo #travel #flights #cheapflights #${pick.en.replace(/[^A-Za-z]/g,'')} #traveltips #טיסות #חופשה`].join('\n');
 const out={date:now.toISOString().slice(0,10),kind,code:pick.c,city:pick.en,country:pick.iso,month:mn,lo:v.lo,hi:v.hi,why,price:p.lo,hook,caption,site:SITE};
 console.log(JSON.stringify(out,null,1));
