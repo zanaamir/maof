@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Flyvo — compare the flight comparison sites</title>
 <meta name="claude:search" content="Flyvo, a multilingual flight search and comparison site in 7 languages. Describe a trip in your own words or tap a vacation style such as beach, ski, Europe or safari; it shows real seasonal temperatures, a good-time verdict and an estimated USD price range, then opens ready-filled searches on Skyscanner, Google Flights, Kayak, Momondo and Expedia. Warm plum, terracotta and sand design with a paper-plane A logo.">
-<meta name="description" content="Flyvo: describe your trip once and get ready-made searches on Skyscanner, Google Flights, Kayak, Momondo and Expedia. 7 languages.">
+<meta name="description" content="Flyvo: describe your trip once and get ready-made searches on Skyscanner, Google Flights, Kayak, Momondo, Expedia and Aviasales. 7 languages.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%232E2238'/%3E%3Cpath d='M16 37V13H31M16 25H27' stroke='%23FFF8F2' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cg fill='%23F2A541'%3E%3Ccircle cx='33' cy='25' r='2'/%3E%3Ccircle cx='38.5' cy='25' r='2'/%3E%3C/g%3E%3Cpath d='M24 3 28.4 12.2 24 10.2 19.6 12.2Z' fill='%23E06C4F' transform='translate%2814 4%29 rotate%2890 24 9%29'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@800&family=Rubik:wght@400;500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
@@ -1203,8 +1203,18 @@ var PROV=[
    s+='&passengers=adults:'+(q.adults||1)+',children:'+kids.length+(kids.length?'['+kids.join(';')+']':'')+',infantinlap:'+(q.infants?'Y':'N');
    s+='&options=cabinclass:'+({economy:'economy',premiumeconomy:'premium',business:'business',first:'first'}[q.cabin||'economy'])+(q.direct?',maxhops:0':'')+'&mode=search';
    return s;
+  }},
+ // Aviasales (Travelpayouts): פורמט רשמי /search/ORIGddmmDESTddmm[c]AKI. ילדים 2–11, תינוקות מתחת ל־2, גיל 12+ נספר כמבוגר
+ {id:'avia',name:'Aviasales',best:'מחירים זולים מסוכנויות קטנות ומחברות לואו־קוסט',tags:['cheap'],
+  url:function(q){
+   var d=dates(q);function dm(s){return s.slice(8,10)+s.slice(5,7);}
+   var k=(q.kids||[]),ch=k.filter(function(a){return a<12;}).length,ad=(q.adults||1)+k.length-ch;
+   var s=q.from+dm(d.dep)+q.to+(d.ret?dm(d.ret):'')+((q.cabin==='business')?'c':'')+Math.min(ad,9)+(ch||q.infants?Math.min(ch,9)+''+(q.infants?Math.min(q.infants,9):''):'');
+   return 'https://www.aviasales.com/search/'+s+(TP_MARKER?'?marker='+TP_MARKER:'');
   }}
 ];
+// מזהה שותף של Travelpayouts (marker). ריק = קישור רגיל בלי עמלה
+var TP_MARKER='';
 
 // Google Flights: פרמטר tfs (Protobuf ב-Base64), באותו מבנה שגוגל עצמה משתמשת בו
 var GAIR={MOW:'SVO',BJS:'PEK',SHA:'PVG',LON:'LHR',PAR:'CDG',ROM:'FCO',MIL:'MXP',NYC:'JFK',STO:'ARN',BUH:'OTP',TYO:'HND',SEL:'ICN',CHI:'ORD',WAS:'IAD',YTO:'YYZ',BUE:'EZE',RIO:'GIG',ORL:'MCO',BUS:'BUS'};
@@ -1238,12 +1248,12 @@ function kmURL(base,q){
 }
 // סדר מומלץ של אתרים לפי סוג החיפוש
 function rank(q){
- var sc={sky:10,gf:9,kayak:8,momo:7,exp:6};
+ var sc={sky:10,gf:9,kayak:8,momo:7,exp:6,avia:5};
  if(q.month&&!q.dep){sc.sky+=6;sc.gf+=1;}
  if(q.flex){sc.kayak+=4;sc.momo+=3;}
  if(q.direct){sc.gf+=4;sc.kayak+=2;}
  if((q.kids||[]).length||q.infants){sc.sky+=2;sc.kayak+=2;}
- return PROV.filter(function(p){return q.to||p.any;}).sort(function(a,b){return sc[b.id]-sc[a.id];});
+ return PROV.filter(function(p){return (q.to||p.any)&&!(p.id==='avia'&&q.cabin&&q.cabin!=='economy'&&q.cabin!=='business');}).sort(function(a,b){return sc[b.id]-sc[a.id];});
 }
 function validate(q){
  var e=[];var tot=paxAll(q);
@@ -1264,7 +1274,7 @@ lname:['עברית','English','Français','Español','Русский','العر�
 title:['Flyvo — חיפוש טיסות חכם','Flyvo — smart flight search','Flyvo — recherche de vols intelligente','Flyvo — búsqueda de vuelos inteligente','Flyvo — умный поиск авиабилетов','Flyvo — بحث ذكي عن الرحلات','Flyvo — 智能机票搜索'],
 tagline:['ספרו לנו על הטיול. אנחנו נמצא את הטיסה.','Tell us the trip. We’ll find the flight.','Racontez-nous le voyage. On trouve le vol.','Cuéntanos el viaje. Nosotros encontramos el vuelo.','Расскажите о поездке — мы найдём рейс.','أخبرنا عن رحلتك، ونحن نجد الطيران.','说出你的旅程，我们帮你找航班。'],
 h1:['חיפוש אחד. כל אתרי הטיסות.','One search. Every flight site.','Une recherche. Tous les sites de vols.','Una búsqueda. Todos los sitios de vuelos.','Один поиск. Все сайты авиабилетов.','بحث واحد. كل مواقع الطيران.','一次搜索，覆盖所有机票网站'],
-sub:['מתארים פעם אחת לאן, מתי ומי טס, ו־Flyvo ממלאת את החיפוש בשבילכם ב־5 מנועי הטיסות המובילים. בלי להקליד שוב ושוב.','Describe your trip once: where, when and who. Flyvo fills in the search for you on the 5 leading flight engines. No retyping.','Décrivez votre voyage une seule fois : où, quand, qui. Flyvo remplit la recherche pour vous sur les 5 meilleurs moteurs de vols. Sans tout retaper.','Describe tu viaje una sola vez: dónde, cuándo y quién. Flyvo completa la búsqueda por ti en los 5 principales buscadores de vuelos. Sin volver a escribir.','Опишите поездку один раз: куда, когда и кто. Flyvo заполнит поиск за вас на 5 ведущих сайтах авиабилетов. Без повторного ввода.','صِف رحلتك مرة واحدة: إلى أين ومتى ومن. يملأ Flyvo البحث نيابةً عنك في أفضل 5 محركات رحلات، بلا إعادة كتابة.','只需描述一次：去哪、何时、几人。Flyvo 替你在 5 大机票搜索引擎上填好搜索，无需反复输入。'],
+sub:['מתארים פעם אחת לאן, מתי ומי טס, ו־Flyvo ממלאת את החיפוש בשבילכם ב־6 מנועי הטיסות המובילים. בלי להקליד שוב ושוב.','Describe your trip once: where, when and who. Flyvo fills in the search for you on the 6 leading flight engines. No retyping.','Décrivez votre voyage une seule fois : où, quand, qui. Flyvo remplit la recherche pour vous sur les 6 meilleurs moteurs de vols. Sans tout retaper.','Describe tu viaje una sola vez: dónde, cuándo y quién. Flyvo completa la búsqueda por ti en los 6 principales buscadores de vuelos. Sin volver a escribir.','Опишите поездку один раз: куда, когда и кто. Flyvo заполнит поиск за вас на 6 ведущих сайтах авиабилетов. Без повторного ввода.','صِف رحلتك مرة واحدة: إلى أين ومتى ومن. يملأ Flyvo البحث نيابةً عنك في أفضل 6 محركات رحلات، بلا إعادة كتابة.','只需描述一次：去哪、何时、几人。Flyvo 替你在 6 大机票搜索引擎上填好搜索，无需反复输入。'],
 ph:['כתבו לאן, מתי ומי טס','Where, when and who…','Où, quand et qui…','Dónde, cuándo y quién…','Куда, когда и кто…','إلى أين، متى ومن…','去哪、何时、几人…'],
 go:['חפשו','Search','Rechercher','Buscar','Найти','ابحث','搜索'],
 ex1:['סקי בפברואר, 4 חברים','Ski in February, 4 friends','Ski en février, 4 adultes','Esquí en febrero, 4 adultos','Лыжи в феврале, 4 взрослых','تزلج في فبراير، 4 بالغين','二月滑雪，4个成人'],
@@ -1317,14 +1327,15 @@ inOne:['בחיפוש אחד:','In one search:','En une recherche :','En una bús
 without:['בלי Flyvo','Without Flyvo','Sans Flyvo','Sin Flyvo','Без Flyvo','بدون Flyvo','没有 Flyvo'],
 withF:['עם Flyvo','With Flyvo','Avec Flyvo','Con Flyvo','С Flyvo','مع Flyvo','有了 Flyvo'],
 fields:['יעד · תאריכים · נוסעים','destination · dates · travelers','destination · dates · voyageurs','destino · fechas · viajeros','куда · даты · пассажиры','الوجهة · التواريخ · المسافرون','目的地·日期·乘客'],
-withoutT:['מקלידים את אותו חיפוש 5 פעמים','Typing the same search 5 times','Taper la même recherche 5 fois','Escribir la misma búsqueda 5 veces','Вводить один и тот же поиск 5 раз','كتابة البحث نفسه 5 مرات','同样的搜索要输入 5 次'],
+withoutT:['מקלידים את אותו חיפוש 6 פעמים','Typing the same search 6 times','Taper la même recherche 6 fois','Escribir la misma búsqueda 6 veces','Вводить один и тот же поиск 6 раз','كتابة البحث نفسه 6 مرات','同样的搜索要输入 6 次'],
 onceT:['כותבים פעם אחת','Write it once','Écrivez-le une fois','Escríbelo una vez','Пишете один раз','اكتب مرة واحدة','只写一次'],
 exq:['זוג + 2 ילדים לרודוס ביולי','Couple + 2 kids to Rhodes in July','Couple + 2 enfants à Rhodes en juillet','Pareja + 2 niños a Rodas en julio','Пара + 2 детей на Родос в июле','زوجان + طفلان إلى رودس في يوليو','两大两小，七月去罗德岛'],
 readyS:['מוכן','ready','prêt','listo','готово','جاهز','已就绪'],
-withT:['5 חיפושים מוכנים, לחיצה אחת לכל אתר','5 ready searches, one tap per site','5 recherches prêtes, un clic par site','5 búsquedas listas, un toque por sitio','5 готовых поисков, одно нажатие на сайт','5 عمليات بحث جاهزة، نقرة لكل موقع','5 个现成搜索，每个网站一键直达'],
+withT:['6 חיפושים מוכנים, לחיצה אחת לכל אתר','6 ready searches, one tap per site','6 recherches prêtes, un clic par site','6 búsquedas listas, un toque por sitio','6 готовых поисков, одно нажатие на сайт','6 عمليات بحث جاهزة، نقرة لكل موقع','6 个现成搜索，每个网站一键直达'],
 estLbl:['הערכת מחיר','Price estimate','Prix estimé','Precio estimado','Оценка цены','تقدير السعر','估价'],
 estNote:['הערכת Flyvo לכל הנוסעים, הלוך־חזור. המחיר המדויק מופיע באתר עצמו.','Flyvo estimate for all travelers, round trip. The exact price is shown on the site.','Estimation Flyvo pour tous les voyageurs, aller-retour. Le prix exact s’affiche sur le site.','Estimación de Flyvo para todos los viajeros, ida y vuelta. El precio exacto aparece en el sitio.','Оценка Flyvo на всех пассажиров, туда-обратно. Точная цена — на сайте.','تقدير Flyvo لجميع المسافرين ذهابًا وإيابًا. السعر الدقيق يظهر في الموقع.','Flyvo 估价：全部乘客往返。准确价格以网站为准。'],
 estNoteOW:['הערכת Flyvo לכל הנוסעים, בכיוון אחד. המחיר המדויק מופיע באתר עצמו.','Flyvo estimate for all travelers, one way. The exact price is shown on the site.','Estimation Flyvo pour tous les voyageurs, aller simple. Le prix exact s’affiche sur le site.','Estimación de Flyvo para todos los viajeros, solo ida. El precio exacto aparece en el sitio.','Оценка Flyvo на всех пассажиров, в одну сторону. Точная цена — на сайте.','تقدير Flyvo لجميع المسافرين ذهابًا فقط. السعر الدقيق يظهر في الموقع.','Flyvo 估价：全部乘客单程。准确价格以网站为准。'],
+p_avia:['מחירים זולים מסוכנויות קטנות ומחברות לואו־קוסט','Cheap fares from smaller agencies and low-cost airlines','Tarifs bas d’agences moins connues et de low-cost','Tarifas bajas de agencias pequeñas y aerolíneas low cost','Дешёвые билеты небольших агентств и лоукостеров','أسعار رخيصة من وكالات صغيرة وشركات طيران منخفضة التكلفة','小型代理和廉航的低价机票'],
 t_nature:['טבע','Nature','Nature','Naturaleza','Природа','طبيعة','自然'],
 t_party:['מסיבות','Party','Fête','Fiesta','Вечеринки','حفلات','派对'],
 t_family:['משפחות','Family','Famille','Familia','Семья','عائلة','家庭'],
@@ -1336,7 +1347,7 @@ s_usa:['ניו יורק, פלורידה, קליפורניה','New York, Florida,
 s_fe:['תאילנד, יפן, וייטנאם','Thailand, Japan, Vietnam','Thaïlande, Japon, Vietnam','Tailandia, Japón, Vietnam','Таиланд, Япония, Вьетнам','تايلاند، اليابان، فيتنام','泰国、日本、越南'],
 s_romantic:['איים ושקיעות','Islands and sunsets','Îles et couchers de soleil','Islas y atardeceres','Острова и закаты','جزر وغروب','海岛与日落'],
 s_any:['לאן שהכי משתלם','Wherever is best value','Là où c’est le moins cher','Donde salga más barato','Туда, где выгоднее','حيث السعر الأفضل','哪里最划算去哪里'],
-trust:['משווים ב־Skyscanner, Google Flights, Kayak, Momondo ו־Expedia. אנחנו לא מוכרים כרטיסים ולא גובים עמלה ממכם.','We compare Skyscanner, Google Flights, Kayak, Momondo and Expedia. We don’t sell tickets or charge you anything.','Nous comparons Skyscanner, Google Flights, Kayak, Momondo et Expedia. Nous ne vendons pas de billets et c’est gratuit.','Comparamos Skyscanner, Google Flights, Kayak, Momondo y Expedia. No vendemos billetes y es gratis.','Сравниваем Skyscanner, Google Flights, Kayak, Momondo и Expedia. Мы не продаём билеты и не берём плату.','نقارن Skyscanner وGoogle Flights وKayak وMomondo وExpedia. لا نبيع تذاكر ولا نأخذ منك أي رسوم.','我们比较 Skyscanner、Google Flights、Kayak、Momondo 和 Expedia。我们不卖机票，也不向你收费。'],
+trust:['משווים ב־Skyscanner, Google Flights, Kayak, Momondo, Expedia ו־Aviasales. אנחנו לא מוכרים כרטיסים ולא גובים עמלה ממכם.','We compare Skyscanner, Google Flights, Kayak, Momondo, Expedia and Aviasales. We don’t sell tickets or charge you anything.','Nous comparons Skyscanner, Google Flights, Kayak, Momondo, Expedia et Aviasales. Nous ne vendons pas de billets et c’est gratuit.','Comparamos Skyscanner, Google Flights, Kayak, Momondo, Expedia y Aviasales. No vendemos billetes y es gratis.','Сравниваем Skyscanner, Google Flights, Kayak, Momondo, Expedia и Aviasales. Мы не продаём билеты и не берём плату.','نقارن Skyscanner وGoogle Flights وKayak وMomondo وExpedia وAviasales. لا نبيع تذاكر ولا نأخذ منك أي رسوم.','我们比较 Skyscanner、Google Flights、Kayak、Momondo、Expedia 和 Aviasales。我们不卖机票，也不向你收费。'],
 goodNow:['טוב לטוס החודש','Great to fly this month','Idéal ce mois-ci','Ideal este mes','Хорошо лететь в этом месяце','مثالي للسفر هذا الشهر','本月适合出行'],
 from:['מאיפה','From','Départ','Desde','Откуда','من','出发地'],
 where:['לאן','To','Destination','Destino','Куда','إلى','目的地'],
@@ -1437,7 +1448,7 @@ e_past:['תאריך היציאה כבר עבר.','Departure date has passed.','L
 how1:['מתארים פעם אחת','Describe once','Décrivez une fois','Describe una vez','Опишите один раз','صِف مرة واحدة','描述一次'],
 how1t:['במילים שלכם או בלחיצה על סגנון: לאן, מתי, מי טס ומה חשוב לכם.','In your own words or tap a style: where, when, who and what matters.','Avec vos mots ou un style : où, quand, qui et ce qui compte.','Con tus palabras o un estilo: dónde, cuándo, quién y qué te importa.','Своими словами или выбрав стиль: куда, когда, кто и что важно.','بكلماتك أو باختيار نمط: إلى أين ومتى ومن وما يهمك.','用你的话或点选风格：去哪、何时、几人、看重什么。'],
 how2:['Flyvo ממלאת הכול','Flyvo fills it all in','Flyvo remplit tout','Flyvo lo completa todo','Flyvo заполнит всё','Flyvo يملأ كل شيء','Flyvo 全部填好'],
-how2t:['יעד, תאריכים, מבוגרים, גילאי ילדים ומחלקה, בכל אחד מ־5 האתרים ובפורמט של כל אתר.','Destination, dates, adults, kids’ ages and cabin, on each of the 5 sites in its own format.','Destination, dates, adultes, âge des enfants et classe, sur chacun des 5 sites, dans son format.','Destino, fechas, adultos, edades de niños y clase, en cada uno de los 5 sitios con su formato.','Направление, даты, взрослые, возраст детей и класс — на каждом из 5 сайтов в его формате.','الوجهة والتواريخ والبالغون وأعمار الأطفال والدرجة، في كل موقع من المواقع الخمسة وبصيغته.','目的地、日期、成人、儿童年龄和舱位，按每个网站的格式填入 5 个网站。'],
+how2t:['יעד, תאריכים, מבוגרים, גילאי ילדים ומחלקה, בכל אחד מ־6 האתרים ובפורמט של כל אתר.','Destination, dates, adults, kids’ ages and cabin, on each of the 6 sites in its own format.','Destination, dates, adultes, âge des enfants et classe, sur chacun des 6 sites, dans son format.','Destino, fechas, adultos, edades de niños y clase, en cada uno de los 6 sitios con su formato.','Направление, даты, взрослые, возраст детей и класс — на каждом из 6 сайтов в его формате.','الوجهة والتواريخ والبالغون وأعمار الأطفال والدرجة، في كل موقع من المواقع الستة وبصيغته.','目的地、日期、成人、儿童年龄和舱位，按每个网站的格式填入 6 个网站。'],
 how3:['לוחצים ומשווים','Tap and compare','Cliquez et comparez','Toca y compara','Нажмите и сравните','انقر وقارن','点击比价'],
 how3t:['כל קישור נפתח ישר בתוצאות. משווים מחירים בין האתרים ובוחרים את הטוב ביותר.','Each link opens straight to results. Compare prices across sites and pick the best.','Chaque lien ouvre directement les résultats. Comparez les prix et choisissez.','Cada enlace abre directamente los resultados. Compara precios y elige el mejor.','Каждая ссылка сразу открывает результаты. Сравните цены и выберите лучшее.','كل رابط يفتح النتائج مباشرة. قارن الأسعار واختر الأفضل.','每个链接直达结果页。比较各网站价格，选最好的。'],
 faq:['שאלות נפוצות','FAQ','Questions fréquentes','Preguntas frecuentes','Частые вопросы','أسئلة شائعة','常见问题'],
@@ -1506,7 +1517,7 @@ const ICON={
 };
 const TILES=[['beach','#3F8F86'],['ski','#5b7fb5'],['bike','#5f8a45'],['city','#d9603f'],['safari','#b07d3c'],['usa','#4f5f86'],['fe','#9d5e86'],['romantic','#c25f6e'],['any','#2E2238']];
 let S=null;
-const PCOL={sky:'#2f6fd6',gf:'#2f8f5b',kayak:'#e06a2c',momo:'#7a4fc0',exp:'#1f4f8a'};
+const PCOL={sky:'#2f6fd6',gf:'#2f8f5b',kayak:'#e06a2c',momo:'#7a4fc0',exp:'#1f4f8a',avia:'#c2387a'};
 
 // ---------- שפה
 function applyLang(){

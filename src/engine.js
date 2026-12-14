@@ -733,8 +733,18 @@ var PROV=[
    s+='&passengers=adults:'+(q.adults||1)+',children:'+kids.length+(kids.length?'['+kids.join(';')+']':'')+',infantinlap:'+(q.infants?'Y':'N');
    s+='&options=cabinclass:'+({economy:'economy',premiumeconomy:'premium',business:'business',first:'first'}[q.cabin||'economy'])+(q.direct?',maxhops:0':'')+'&mode=search';
    return s;
+  }},
+ // Aviasales (Travelpayouts): פורמט רשמי /search/ORIGddmmDESTddmm[c]AKI. ילדים 2–11, תינוקות מתחת ל־2, גיל 12+ נספר כמבוגר
+ {id:'avia',name:'Aviasales',best:'מחירים זולים מסוכנויות קטנות ומחברות לואו־קוסט',tags:['cheap'],
+  url:function(q){
+   var d=dates(q);function dm(s){return s.slice(8,10)+s.slice(5,7);}
+   var k=(q.kids||[]),ch=k.filter(function(a){return a<12;}).length,ad=(q.adults||1)+k.length-ch;
+   var s=q.from+dm(d.dep)+q.to+(d.ret?dm(d.ret):'')+((q.cabin==='business')?'c':'')+Math.min(ad,9)+(ch||q.infants?Math.min(ch,9)+''+(q.infants?Math.min(q.infants,9):''):'');
+   return 'https://www.aviasales.com/search/'+s+(TP_MARKER?'?marker='+TP_MARKER:'');
   }}
 ];
+// מזהה שותף של Travelpayouts (marker). ריק = קישור רגיל בלי עמלה
+var TP_MARKER='';
 
 // Google Flights: פרמטר tfs (Protobuf ב-Base64), באותו מבנה שגוגל עצמה משתמשת בו
 var GAIR={MOW:'SVO',BJS:'PEK',SHA:'PVG',LON:'LHR',PAR:'CDG',ROM:'FCO',MIL:'MXP',NYC:'JFK',STO:'ARN',BUH:'OTP',TYO:'HND',SEL:'ICN',CHI:'ORD',WAS:'IAD',YTO:'YYZ',BUE:'EZE',RIO:'GIG',ORL:'MCO',BUS:'BUS'};
@@ -768,12 +778,12 @@ function kmURL(base,q){
 }
 // סדר מומלץ של אתרים לפי סוג החיפוש
 function rank(q){
- var sc={sky:10,gf:9,kayak:8,momo:7,exp:6};
+ var sc={sky:10,gf:9,kayak:8,momo:7,exp:6,avia:5};
  if(q.month&&!q.dep){sc.sky+=6;sc.gf+=1;}
  if(q.flex){sc.kayak+=4;sc.momo+=3;}
  if(q.direct){sc.gf+=4;sc.kayak+=2;}
  if((q.kids||[]).length||q.infants){sc.sky+=2;sc.kayak+=2;}
- return PROV.filter(function(p){return q.to||p.any;}).sort(function(a,b){return sc[b.id]-sc[a.id];});
+ return PROV.filter(function(p){return (q.to||p.any)&&!(p.id==='avia'&&q.cabin&&q.cabin!=='economy'&&q.cabin!=='business');}).sort(function(a,b){return sc[b.id]-sc[a.id];});
 }
 function validate(q){
  var e=[];var tot=paxAll(q);
