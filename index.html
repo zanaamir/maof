@@ -54,22 +54,19 @@ button,input,select{font:inherit;color:inherit}a{color:inherit}
 .or{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 8px;gap:8px;flex-wrap:wrap}
 .or b{font-size:19px;font-weight:800}
 .lnk{background:none;border:0;padding:6px 0;font-weight:700;font-size:15px;color:var(--teal);cursor:pointer;text-decoration:underline;text-underline-offset:3px;min-height:36px}
-.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
-@media(max-width:760px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.tile{border:0;border-radius:18px;padding:13px;text-align:start;cursor:pointer;color:#fff;min-height:112px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;transition:transform .12s}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(min-width:760px){.tiles{grid-template-columns:repeat(9,minmax(0,1fr))}}
+.tile{border:0;border-radius:16px;padding:12px 6px 10px;text-align:center;cursor:pointer;color:#fff;min-height:86px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transition:transform .12s}
 .tile:hover{transform:translateY(-2px)}
-.tile svg{width:36px;height:36px}
-.tile:last-child{grid-column:1/-1;min-height:80px;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px}
-.tile b{font-size:20px;font-weight:800;display:block;line-height:1.1}
-.tile span{font-size:13.5px;opacity:.92;line-height:1.3}
+.tile svg{width:30px;height:30px}
+.tile b{font-size:16.5px;font-weight:800;display:block;line-height:1.15}
+.tile span{font-size:0}.tile span b{font-size:16.5px}
 </style>
 <section class="hero" id="top"><div class="wrap">
  <div class="eye" id="eye"></div>
  <h1 id="h1"></h1>
  <p class="sub" id="sub"></p>
  <form class="sbox" id="sform"><input id="q" autocomplete="off" aria-label="search"><button class="go" id="goBtn" type="submit"></button></form>
- <div class="eng" id="eng"></div>
- <div class="ex" id="ex"></div>
  <div class="or"><b id="orpick"></b><button type="button" class="lnk" id="advBtn"></button></div>
  <div class="tiles" id="tiles"></div>
 </div></section>
@@ -201,7 +198,7 @@ body.inplan .hero,body.inplan .trust,body.inplan .how,body.inplan .faqs{display:
 
 <style>
 .trust{background:var(--plum);color:#fff8f2;padding:16px 0;font-weight:500;font-size:16px}
-.how{padding:26px 0}.how h2,.faqs h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px}
+.how{padding:22px 16px 10px}.how h2,.faqs h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px}
 .hw{display:block}
 .vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
 @media(max-width:560px){.vs{grid-template-columns:1fr}}
@@ -217,15 +214,14 @@ body.inplan .hero,body.inplan .trust,body.inplan .how,body.inplan .faqs{display:
 .hw3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 @media(max-width:560px){.hw3{grid-template-columns:1fr}}
 @media(max-width:760px){.hw{grid-template-columns:minmax(0,1fr)}}
-.hw3 div{border-top:5px solid var(--terra);padding-top:8px}.hw3 i{font-style:normal;font-weight:900;color:var(--terra);font-size:15px}.hw b{font-size:21px;display:block}.hw p{margin:4px 0 0;color:var(--mute)}
-.faqs{padding:0 0 26px}
+.hw3 div{border-top:4px solid var(--terra);padding-top:8px}.hw3 p{font-size:14.5px;color:var(--mute);margin-top:2px}.hw3 i{font-style:normal;font-weight:900;color:var(--terra);font-size:15px}.hw b{font-size:21px;display:block}.hw p{margin:4px 0 0;color:var(--mute)}
+.faqs{padding:0 16px 26px}
 details{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 16px;margin-bottom:8px}
 summary{font-weight:800;font-size:18px;cursor:pointer}details p{margin:8px 0 0}
 footer{background:var(--plum);color:#e9dfe9;padding:18px 0 90px;font-size:14.5px}
 footer .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 footer b{font:800 22px Outfit,Rubik,sans-serif;color:#fff;direction:ltr}
 </style>
-<div class="trust"><div class="wrap" id="trust"></div></div>
 <section class="how wrap"><h2 id="howT"></h2><div class="hw" id="hw"></div></section>
 <section class="faqs wrap"><h2 id="faqT"></h2><div id="faqs"></div></section>
 <footer><div class="wrap"><b>flyvo</b><span id="foot"></span></div></footer>
@@ -1274,7 +1270,7 @@ lname:['עברית','English','Français','Español','Русский','العر�
 title:['Flyvo — חיפוש טיסות חכם','Flyvo — smart flight search','Flyvo — recherche de vols intelligente','Flyvo — búsqueda de vuelos inteligente','Flyvo — умный поиск авиабилетов','Flyvo — بحث ذكي عن الرحلات','Flyvo — 智能机票搜索'],
 tagline:['ספרו לנו על הטיול. אנחנו נמצא את הטיסה.','Tell us the trip. We’ll find the flight.','Racontez-nous le voyage. On trouve le vol.','Cuéntanos el viaje. Nosotros encontramos el vuelo.','Расскажите о поездке — мы найдём рейс.','أخبرنا عن رحلتك، ونحن نجد الطيران.','说出你的旅程，我们帮你找航班。'],
 h1:['חיפוש אחד. כל אתרי הטיסות.','One search. Every flight site.','Une recherche. Tous les sites de vols.','Una búsqueda. Todos los sitios de vuelos.','Один поиск. Все сайты авиабилетов.','بحث واحد. كل مواقع الطيران.','一次搜索，覆盖所有机票网站'],
-sub:['מתארים פעם אחת לאן, מתי ומי טס, ו־Flyvo ממלאת את החיפוש בשבילכם ב־6 מנועי הטיסות המובילים. בלי להקליד שוב ושוב.','Describe your trip once: where, when and who. Flyvo fills in the search for you on the 6 leading flight engines. No retyping.','Décrivez votre voyage une seule fois : où, quand, qui. Flyvo remplit la recherche pour vous sur les 6 meilleurs moteurs de vols. Sans tout retaper.','Describe tu viaje una sola vez: dónde, cuándo y quién. Flyvo completa la búsqueda por ti en los 6 principales buscadores de vuelos. Sin volver a escribir.','Опишите поездку один раз: куда, когда и кто. Flyvo заполнит поиск за вас на 6 ведущих сайтах авиабилетов. Без повторного ввода.','صِف رحلتك مرة واحدة: إلى أين ومتى ومن. يملأ Flyvo البحث نيابةً عنك في أفضل 6 محركات رحلات، بلا إعادة كتابة.','只需描述一次：去哪、何时、几人。Flyvo 替你在 6 大机票搜索引擎上填好搜索，无需反复输入。'],
+sub:['כותבים פעם אחת לאן, מתי ומי טס. Flyvo פותחת לכם את החיפוש מוכן ב־6 אתרי הטיסות המובילים.','Describe your trip once. Flyvo opens a ready-made search on the 6 leading flight sites.','Décrivez votre voyage une fois. Flyvo ouvre une recherche prête sur les 6 meilleurs sites de vols.','Describe tu viaje una vez. Flyvo abre la búsqueda lista en los 6 mejores sitios de vuelos.','Опишите поездку один раз. Flyvo откроет готовый поиск на 6 ведущих сайтах авиабилетов.','صِف رحلتك مرة واحدة. يفتح لك Flyvo بحثًا جاهزًا في أفضل 6 مواقع رحلات.','描述一次行程，Flyvo 即在 6 大机票网站为你打开现成的搜索。'],
 ph:['כתבו לאן, מתי ומי טס','Where, when and who…','Où, quand et qui…','Dónde, cuándo y quién…','Куда, когда и кто…','إلى أين، متى ومن…','去哪、何时、几人…'],
 go:['חפשו','Search','Rechercher','Buscar','Найти','ابحث','搜索'],
 ex1:['סקי בפברואר, 4 חברים','Ski in February, 4 friends','Ski en février, 4 adultes','Esquí en febrero, 4 adultos','Лыжи в феврале, 4 взрослых','تزلج في فبراير، 4 بالغين','二月滑雪，4个成人'],
@@ -1459,7 +1455,7 @@ a2:['לפי מרחק הטיסה, העונה, המחלקה והרכב הנוסע�
 q3:['למה צריך את גילאי הילדים?','Why do you need children’s ages?','Pourquoi l’âge des enfants ?','¿Por qué la edad de los niños?','Зачем возраст детей?','لماذا أعمار الأطفال؟','为什么需要孩子年龄？'],
 a3:['מחיר כרטיס לילד ולתינוק תלוי בגיל ביום הטיסה, ולכן אנחנו מעבירים לאתרים את הגילאים המדויקים.','Child and infant fares depend on age on the day of travel, so we pass exact ages to each site.','Le tarif enfant dépend de l’âge le jour du vol ; nous transmettons l’âge exact.','La tarifa infantil depende de la edad el día del vuelo; enviamos la edad exacta.','Детский тариф зависит от возраста в день полёта, мы передаём точный возраст.','سعر تذكرة الطفل يعتمد على عمره يوم السفر، لذا نرسل الأعمار الدقيقة.','儿童票价取决于出行当天年龄，我们会传递准确年龄。'],
 footer:['Flyvo אינה סוכנות נסיעות. המחירים, הזמינות וההזמנה הם של אתרי ההשוואה וחברות התעופה. טמפרטורות ומחירים מוצגים בקירוב.','Flyvo is not a travel agency. Prices, availability and bookings belong to the comparison sites and airlines. Temperatures and prices are approximate.','Flyvo n’est pas une agence de voyages. Prix et réservations relèvent des comparateurs et compagnies. Températures et prix approximatifs.','Flyvo no es una agencia de viajes. Precios y reservas son de los comparadores y aerolíneas. Temperaturas y precios aproximados.','Flyvo — не турагентство. Цены и бронирование — на сайтах сравнения и авиакомпаний. Температуры и цены приблизительны.','Flyvo ليست وكالة سفر. الأسعار والحجز لدى مواقع المقارنة وشركات الطيران. الحرارة والأسعار تقريبية.','Flyvo 不是旅行社。价格与预订由比价网站和航空公司提供。气温与价格均为近似值。'],
-howT:['למה Flyvo?','Why Flyvo?','Pourquoi Flyvo ?','¿Por qué Flyvo?','Зачем Flyvo?','لماذا Flyvo؟','为什么选 Flyvo？']
+howT:['איך זה עובד','How it works','Comment ça marche','Cómo funciona','Как это работает','كيف يعمل','如何使用']
 };
 var TAGS={
 bikepark:['פארק אופניים עם רכבל','Lift-served bike park','Bike park avec remontées','Bike park con remontes','Байк-парк с подъёмниками','حديقة دراجات بالمصاعد','缆车山地公园'],huge:['אזור עצום','Huge area','Domaine immense','Zona enorme','Огромная зона','منطقة ضخمة','超大区域'],
@@ -1493,7 +1489,7 @@ const GKEY='';
 const M=Maof,$=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS=M.LANGS,RTL={he:1,ar:1},LOCALE={he:'he-IL',en:'en-GB',fr:'fr-FR',es:'es-ES',ru:'ru-RU',ar:'ar-EG-u-nu-latn',zh:'zh-CN'};
-let L=(()=>{try{const s=localStorage.getItem('flyvo-lang');if(LS.includes(s))return s;}catch(e){}const n=(navigator.language||'en').slice(0,2).toLowerCase();return LS.includes(n)?n:(n==='iw'?'he':'en');})();
+let L=(()=>{try{const s=localStorage.getItem('flyvo-lang');if(LS.includes(s))return s;}catch(e){}return 'he';})();
 const t=(k,p)=>{const a=I18N[k];let s=a?(a[LS.indexOf(L)]||a[1]):k;if(p)for(const x in p)s=s.split('{'+x+'}').join(p[x]);return s;};
 const tag=k=>TAGS[k]?TAGS[k][LS.indexOf(L)]:k;
 const mon=m=>new Intl.DateTimeFormat(LOCALE[L],{month:'long'}).format(new Date(2027,m-1,15));
@@ -1524,11 +1520,11 @@ function applyLang(){
  document.documentElement.lang=L;document.documentElement.dir=RTL[L]?'rtl':'ltr';document.title=t('title');
  $('#lang').innerHTML=LS.map(l=>`<option value="${l}"${l===L?' selected':''}>${esc(I18N.lname[LS.indexOf(l)])}</option>`).join('');
  $('#eye').textContent=t('eye');$('#h1').textContent=t('h1');$('#sub').textContent=t('sub');$('#q').placeholder=t('ph');$('#goBtn').textContent=t('go');
- $('#ex').innerHTML=['ex1','ex2','ex3'].map(k=>`<button type="button">${esc(t(k))}</button>`).join('');
+ 
  $('#orpick').textContent=t('orpick');$('#advBtn').textContent=t('advanced');
- $('#tiles').innerHTML=TILES.map(x=>`<button type="button" class="tile" data-type="${x[0]}" style="background:${x[1]};--tc:${x[1]}"><svg viewBox="0 0 48 48" aria-hidden="true">${ICON[x[0]]}</svg><span><b>${esc(t('t_'+x[0]))}</b>${esc(t('s_'+x[0]))}</span></button>`).join('');
- $('#trust').textContent=t('trust');$('#eng').innerHTML=`${esc(t('inOne'))} `+M.PROV.map(x=>`<span>${esc(x.name)}</span>`).join('');$('#howT').textContent=t('howT');
- $('#hw').innerHTML=`<div class="vs"><div class="vs1"><h3>${esc(t('without'))}</h3>${M.PROV.map(x=>`<div class="row"><b>${esc(x.name)}</b><span>✎ ${esc(t('fields'))}</span></div>`).join('')}<em>✗ ${esc(t('withoutT'))}</em></div><div class="vs2"><h3>${esc(t('withF'))}</h3><div class="once"><small>${esc(t('onceT'))}</small>${L==='he'?'„':'“'}${esc(t('exq'))}${L==='he'?'״':'”'}</div><div class="dn">↓</div>${M.PROV.map(x=>`<div class="row ok"><b>${esc(x.name)}</b><span>✓ ${esc(t('readyS'))}</span></div>`).join('')}<em>✓ ${esc(t('withT'))}</em></div></div><div class="hw3">${[1,2,3].map(i=>`<div><i>${i}</i><b>${esc(t('how'+i))}</b><p>${esc(t('how'+i+'t'))}</p></div>`).join('')}</div>`;
+ $('#tiles').innerHTML=TILES.map(x=>`<button type="button" class="tile" data-type="${x[0]}" style="background:${x[1]};--tc:${x[1]}"><svg viewBox="0 0 48 48" aria-hidden="true">${ICON[x[0]]}</svg><span><b>${esc(t('t_'+x[0]))}</b></span></button>`).join('');
+ $('#howT').textContent=t('howT');
+ $('#hw').innerHTML=`<div class="hw3">${[1,2,3].map(i=>`<div><i>${i}</i><b>${esc(t('how'+i))}</b><p>${esc(t('how'+i+'t'))}</p></div>`).join('')}</div>`;
  $('#faqT').textContent=t('faq');$('#faqs').innerHTML=[1,2,3].map(i=>`<details><summary>${esc(t('q'+i))}</summary><p>${esc(t('a'+i))}</p></details>`).join('');
  $('#foot').textContent=t('footer');$('#editBtn').textContent=t('edit');dnames=null;
  if(S){S.lang=L;renderPlan();}
@@ -1550,7 +1546,6 @@ function push(){HIST.push(JSON.stringify(S));}
 function goBack(){if(HIST.length){S=JSON.parse(HIST.pop());renderPlan();window.scrollTo(0,0);}else goHome();}
 function goHome(){document.body.classList.remove('inplan');$('#plan').classList.add('hid');$('#stick').classList.remove('on');S=null;window.scrollTo(0,0);}
 $('#sform').addEventListener('submit',e=>{e.preventDefault();const v=$('#q').value.trim();if(!v){$('#q').focus();return;}const r=M.parse(v);r._raw=v;start(r);});
-$('#ex').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('#q').value=b.textContent;const r=M.parse(b.textContent);r._raw=b.textContent;start(r);}});
 $('#tiles').addEventListener('click',e=>{const b=e.target.closest('[data-type]');if(!b)return;const k=b.dataset.type;const r=M.parse('');
  if(k==='usa')r.region='usa';else if(k==='fe')r.region='fe';else if(k==='any')r.anywhere=true;else if(k==='safari'){r.types=['safari'];}else if(k==='city'){r.types=['city'];r.region='eu';}else r.types=[k];
  start(r,k);});

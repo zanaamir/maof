@@ -54,22 +54,19 @@ button,input,select{font:inherit;color:inherit}a{color:inherit}
 .or{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 8px;gap:8px;flex-wrap:wrap}
 .or b{font-size:19px;font-weight:800}
 .lnk{background:none;border:0;padding:6px 0;font-weight:700;font-size:15px;color:var(--teal);cursor:pointer;text-decoration:underline;text-underline-offset:3px;min-height:36px}
-.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
-@media(max-width:760px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.tile{border:0;border-radius:18px;padding:13px;text-align:start;cursor:pointer;color:#fff;min-height:112px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;transition:transform .12s}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(min-width:760px){.tiles{grid-template-columns:repeat(9,minmax(0,1fr))}}
+.tile{border:0;border-radius:16px;padding:12px 6px 10px;text-align:center;cursor:pointer;color:#fff;min-height:86px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transition:transform .12s}
 .tile:hover{transform:translateY(-2px)}
-.tile svg{width:36px;height:36px}
-.tile:last-child{grid-column:1/-1;min-height:80px;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px}
-.tile b{font-size:20px;font-weight:800;display:block;line-height:1.1}
-.tile span{font-size:13.5px;opacity:.92;line-height:1.3}
+.tile svg{width:30px;height:30px}
+.tile b{font-size:16.5px;font-weight:800;display:block;line-height:1.15}
+.tile span{font-size:0}.tile span b{font-size:16.5px}
 </style>
 <section class="hero" id="top"><div class="wrap">
  <div class="eye" id="eye"></div>
  <h1 id="h1"></h1>
  <p class="sub" id="sub"></p>
  <form class="sbox" id="sform"><input id="q" autocomplete="off" aria-label="search"><button class="go" id="goBtn" type="submit"></button></form>
- <div class="eng" id="eng"></div>
- <div class="ex" id="ex"></div>
  <div class="or"><b id="orpick"></b><button type="button" class="lnk" id="advBtn"></button></div>
  <div class="tiles" id="tiles"></div>
 </div></section>
@@ -201,7 +198,7 @@ body.inplan .hero,body.inplan .trust,body.inplan .how,body.inplan .faqs{display:
 
 <style>
 .trust{background:var(--plum);color:#fff8f2;padding:16px 0;font-weight:500;font-size:16px}
-.how{padding:26px 0}.how h2,.faqs h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px}
+.how{padding:22px 16px 10px}.how h2,.faqs h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px}
 .hw{display:block}
 .vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
 @media(max-width:560px){.vs{grid-template-columns:1fr}}
@@ -217,15 +214,14 @@ body.inplan .hero,body.inplan .trust,body.inplan .how,body.inplan .faqs{display:
 .hw3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 @media(max-width:560px){.hw3{grid-template-columns:1fr}}
 @media(max-width:760px){.hw{grid-template-columns:minmax(0,1fr)}}
-.hw3 div{border-top:5px solid var(--terra);padding-top:8px}.hw3 i{font-style:normal;font-weight:900;color:var(--terra);font-size:15px}.hw b{font-size:21px;display:block}.hw p{margin:4px 0 0;color:var(--mute)}
-.faqs{padding:0 0 26px}
+.hw3 div{border-top:4px solid var(--terra);padding-top:8px}.hw3 p{font-size:14.5px;color:var(--mute);margin-top:2px}.hw3 i{font-style:normal;font-weight:900;color:var(--terra);font-size:15px}.hw b{font-size:21px;display:block}.hw p{margin:4px 0 0;color:var(--mute)}
+.faqs{padding:0 16px 26px}
 details{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 16px;margin-bottom:8px}
 summary{font-weight:800;font-size:18px;cursor:pointer}details p{margin:8px 0 0}
 footer{background:var(--plum);color:#e9dfe9;padding:18px 0 90px;font-size:14.5px}
 footer .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 footer b{font:800 22px Outfit,Rubik,sans-serif;color:#fff;direction:ltr}
 </style>
-<div class="trust"><div class="wrap" id="trust"></div></div>
 <section class="how wrap"><h2 id="howT"></h2><div class="hw" id="hw"></div></section>
 <section class="faqs wrap"><h2 id="faqT"></h2><div id="faqs"></div></section>
 <footer><div class="wrap"><b>flyvo</b><span id="foot"></span></div></footer>
@@ -240,7 +236,7 @@ const GKEY='';
 const M=Maof,$=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS=M.LANGS,RTL={he:1,ar:1},LOCALE={he:'he-IL',en:'en-GB',fr:'fr-FR',es:'es-ES',ru:'ru-RU',ar:'ar-EG-u-nu-latn',zh:'zh-CN'};
-let L=(()=>{try{const s=localStorage.getItem('flyvo-lang');if(LS.includes(s))return s;}catch(e){}const n=(navigator.language||'en').slice(0,2).toLowerCase();return LS.includes(n)?n:(n==='iw'?'he':'en');})();
+let L=(()=>{try{const s=localStorage.getItem('flyvo-lang');if(LS.includes(s))return s;}catch(e){}return 'he';})();
 const t=(k,p)=>{const a=I18N[k];let s=a?(a[LS.indexOf(L)]||a[1]):k;if(p)for(const x in p)s=s.split('{'+x+'}').join(p[x]);return s;};
 const tag=k=>TAGS[k]?TAGS[k][LS.indexOf(L)]:k;
 const mon=m=>new Intl.DateTimeFormat(LOCALE[L],{month:'long'}).format(new Date(2027,m-1,15));
@@ -271,11 +267,11 @@ function applyLang(){
  document.documentElement.lang=L;document.documentElement.dir=RTL[L]?'rtl':'ltr';document.title=t('title');
  $('#lang').innerHTML=LS.map(l=>`<option value="${l}"${l===L?' selected':''}>${esc(I18N.lname[LS.indexOf(l)])}</option>`).join('');
  $('#eye').textContent=t('eye');$('#h1').textContent=t('h1');$('#sub').textContent=t('sub');$('#q').placeholder=t('ph');$('#goBtn').textContent=t('go');
- $('#ex').innerHTML=['ex1','ex2','ex3'].map(k=>`<button type="button">${esc(t(k))}</button>`).join('');
+ 
  $('#orpick').textContent=t('orpick');$('#advBtn').textContent=t('advanced');
- $('#tiles').innerHTML=TILES.map(x=>`<button type="button" class="tile" data-type="${x[0]}" style="background:${x[1]};--tc:${x[1]}"><svg viewBox="0 0 48 48" aria-hidden="true">${ICON[x[0]]}</svg><span><b>${esc(t('t_'+x[0]))}</b>${esc(t('s_'+x[0]))}</span></button>`).join('');
- $('#trust').textContent=t('trust');$('#eng').innerHTML=`${esc(t('inOne'))} `+M.PROV.map(x=>`<span>${esc(x.name)}</span>`).join('');$('#howT').textContent=t('howT');
- $('#hw').innerHTML=`<div class="vs"><div class="vs1"><h3>${esc(t('without'))}</h3>${M.PROV.map(x=>`<div class="row"><b>${esc(x.name)}</b><span>✎ ${esc(t('fields'))}</span></div>`).join('')}<em>✗ ${esc(t('withoutT'))}</em></div><div class="vs2"><h3>${esc(t('withF'))}</h3><div class="once"><small>${esc(t('onceT'))}</small>${L==='he'?'„':'“'}${esc(t('exq'))}${L==='he'?'״':'”'}</div><div class="dn">↓</div>${M.PROV.map(x=>`<div class="row ok"><b>${esc(x.name)}</b><span>✓ ${esc(t('readyS'))}</span></div>`).join('')}<em>✓ ${esc(t('withT'))}</em></div></div><div class="hw3">${[1,2,3].map(i=>`<div><i>${i}</i><b>${esc(t('how'+i))}</b><p>${esc(t('how'+i+'t'))}</p></div>`).join('')}</div>`;
+ $('#tiles').innerHTML=TILES.map(x=>`<button type="button" class="tile" data-type="${x[0]}" style="background:${x[1]};--tc:${x[1]}"><svg viewBox="0 0 48 48" aria-hidden="true">${ICON[x[0]]}</svg><span><b>${esc(t('t_'+x[0]))}</b></span></button>`).join('');
+ $('#howT').textContent=t('howT');
+ $('#hw').innerHTML=`<div class="hw3">${[1,2,3].map(i=>`<div><i>${i}</i><b>${esc(t('how'+i))}</b><p>${esc(t('how'+i+'t'))}</p></div>`).join('')}</div>`;
  $('#faqT').textContent=t('faq');$('#faqs').innerHTML=[1,2,3].map(i=>`<details><summary>${esc(t('q'+i))}</summary><p>${esc(t('a'+i))}</p></details>`).join('');
  $('#foot').textContent=t('footer');$('#editBtn').textContent=t('edit');dnames=null;
  if(S){S.lang=L;renderPlan();}
@@ -297,7 +293,6 @@ function push(){HIST.push(JSON.stringify(S));}
 function goBack(){if(HIST.length){S=JSON.parse(HIST.pop());renderPlan();window.scrollTo(0,0);}else goHome();}
 function goHome(){document.body.classList.remove('inplan');$('#plan').classList.add('hid');$('#stick').classList.remove('on');S=null;window.scrollTo(0,0);}
 $('#sform').addEventListener('submit',e=>{e.preventDefault();const v=$('#q').value.trim();if(!v){$('#q').focus();return;}const r=M.parse(v);r._raw=v;start(r);});
-$('#ex').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('#q').value=b.textContent;const r=M.parse(b.textContent);r._raw=b.textContent;start(r);}});
 $('#tiles').addEventListener('click',e=>{const b=e.target.closest('[data-type]');if(!b)return;const k=b.dataset.type;const r=M.parse('');
  if(k==='usa')r.region='usa';else if(k==='fe')r.region='fe';else if(k==='any')r.anywhere=true;else if(k==='safari'){r.types=['safari'];}else if(k==='city'){r.types=['city'];r.region='eu';}else r.types=[k];
  start(r,k);});
