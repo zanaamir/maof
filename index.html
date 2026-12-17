@@ -9,6 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%232E2238'/%3E%3Cpath d='M16 37V13H31M16 25H27' stroke='%23FFF8F2' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cg fill='%23F2A541'%3E%3Ccircle cx='33' cy='25' r='2'/%3E%3Ccircle cx='38.5' cy='25' r='2'/%3E%3C/g%3E%3Cpath d='M24 3 28.4 12.2 24 10.2 19.6 12.2Z' fill='%23E06C4F' transform='translate%2814 4%29 rotate%2890 24 9%29'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@800&family=Rubik:wght@400;500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<script>/* מצב צבעים אקראי בכל כניסה: בהיר או כהה */document.documentElement.dataset.theme=Math.random()<.5?'light':'dark';</script>
 <style>
 :root{color-scheme:light dark;--plum:#2E2238;--terra:light-dark(#d9603f,#ec8366);--terrah:light-dark(#c25033,#f29a80);--saff:#F2A541;--teal:light-dark(#2f7d74,#6fc2b6);--bg:light-dark(#FFF8F2,#1b1720);--card:light-dark(#fff,#262030);--sand:light-dark(#FBE3D4,#2b2232);--soft:light-dark(#f8ece3,#30283a);--line:light-dark(#efdccf,#3e3449);--ink:light-dark(#2E2238,#f6eee7);--mute:light-dark(#6f6274,#b9abbb);--f:Rubik,'IBM Plex Sans Arabic','Noto Sans SC',system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -131,7 +132,7 @@ body.inplan .hero,body.inplan .trust,body.inplan .how,body.inplan .faqs{display:
 .b.good{background:light-dark(#dcf1ec,#1d3833);color:light-dark(#1d6a60,#8fe0d2)}.b.ok{background:light-dark(#fdefd2,#3d3220);color:light-dark(#7a5200,#ffd98a)}.b.bad{background:light-dark(#fbe2dc,#432624);color:light-dark(#9a3420,#ffb7a6)}
 .pp{font-size:16px;font-weight:800}.pp small{font-weight:500;color:var(--mute);font-size:13px}
 .pick{margin-top:auto;border:0;background:var(--plum);color:#fff;border-radius:12px;padding:11px;font-weight:800;cursor:pointer;min-height:46px}
-:root[data-theme=dark] .pick{background:var(--terra)}@media(prefers-color-scheme:dark){.pick{background:var(--terra)}}
+:root[data-theme=dark] .pick{background:var(--terra)}
 .pick:hover{background:var(--terra)}
 .sec{border:2px solid var(--teal);background:none;color:var(--teal);border-radius:12px;padding:8px 12px;font-weight:700;font-size:14.5px;cursor:pointer;min-height:42px}
 .vcard{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px;margin-top:16px}
