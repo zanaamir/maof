@@ -6,10 +6,10 @@
 <title>Flyvo — compare the flight comparison sites</title>
 <meta name="claude:search" content="Flyvo, a multilingual flight search and comparison site in 7 languages. Describe a trip in your own words or tap a vacation style such as beach, ski, Europe or safari; it shows real seasonal temperatures, a good-time verdict and an estimated USD price range, then opens ready-filled searches on Skyscanner, Google Flights, Kayak, Momondo and Expedia. Warm plum, terracotta and sand design with a paper-plane A logo.">
 <meta name="description" content="Flyvo: describe your trip once and get ready-made searches on Skyscanner, Google Flights, Kayak, Momondo, Expedia and Aviasales. 7 languages.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%232E2238'/%3E%3Cpath d='M16 37V13H31M16 25H27' stroke='%23FFF8F2' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cg fill='%23F2A541'%3E%3Ccircle cx='33' cy='25' r='2'/%3E%3Ccircle cx='38.5' cy='25' r='2'/%3E%3C/g%3E%3Cpath d='M24 3 28.4 12.2 24 10.2 19.6 12.2Z' fill='%23E06C4F' transform='translate%2814 4%29 rotate%2890 24 9%29'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%230b6bde'/%3E%3Cpath d='M16 37V13H31M16 25H27' stroke='%23FFF8F2' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cg fill='%23F2A541'%3E%3Ccircle cx='33' cy='25' r='2'/%3E%3Ccircle cx='38.5' cy='25' r='2'/%3E%3C/g%3E%3Cpath d='M24 3 28.4 12.2 24 10.2 19.6 12.2Z' fill='%23E06C4F' transform='translate%2814 4%29 rotate%2890 24 9%29'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@800&family=Rubik:wght@400;500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
-<script>/* מצב צבעים אקראי בכל כניסה: בהיר או כהה */document.documentElement.dataset.theme=Math.random()<.5?'light':'dark';</script>
+<script>/* עיצוב בהיר קבוע */document.documentElement.dataset.theme='light';</script>
 <style>
 :root{color-scheme:light dark;--plum:#2E2238;--terra:light-dark(#d9603f,#ec8366);--terrah:light-dark(#c25033,#f29a80);--saff:#F2A541;--teal:light-dark(#2f7d74,#6fc2b6);--bg:light-dark(#FFF8F2,#1b1720);--card:light-dark(#fff,#262030);--sand:light-dark(#FBE3D4,#2b2232);--soft:light-dark(#f8ece3,#30283a);--line:light-dark(#efdccf,#3e3449);--ink:light-dark(#2E2238,#f6eee7);--mute:light-dark(#6f6274,#b9abbb);--f:Rubik,'IBM Plex Sans Arabic','Noto Sans SC',system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -465,5 +465,79 @@ function loadStars(){if(!GKEY)return;
 applyLang();
 }
 </script>
+<style id="skin">
+/* Flyvo – עיצוב "נקי ובהיר": לבן, כחול שמיים, כפתורים מעוגלים */
+:root,:root[data-theme]{color-scheme:light;--plum:#0d2b4e;--terra:#0b6bde;--terrah:#0957b6;--saff:#ffc233;--teal:#0b6bde;--bg:#fff;--card:#fff;--sand:#eef5ff;--soft:#f4f8fd;--line:#e1e7ef;--ink:#0d1b2e;--mute:#5a6779;--f:Rubik,system-ui,-apple-system,"Segoe UI",sans-serif}
+body{font-size:16px}
+h1,h2,h3{font-weight:600;letter-spacing:-.3px}
+:focus-visible{outline:3px solid #9cc3ff}
+.top{background:#fff;border-bottom:1px solid var(--line)}
+.bar{height:60px}
+.logo b{color:#0d2b4e;font-weight:700}
+.logo svg rect{fill:#0b6bde}
+.lang{background:#fff;border:1px solid var(--line);border-radius:999px;font-weight:500;padding:6px 14px}
+.hero{background:linear-gradient(180deg,#eef5ff,#fff);padding:22px 0 22px;text-align:center}
+.hero .wrap{display:flex;flex-direction:column;align-items:center}
+.eye{background:#fff;color:#0b6bde;border:1px solid #cfe0fb;border-radius:999px;font-weight:500;font-size:13.5px}
+.hero h1{font-size:clamp(30px,5.6vw,52px);font-weight:600;color:#0d1b2e;letter-spacing:-1px}
+.hero .sub{color:var(--mute);opacity:1;margin-inline:auto;font-size:clamp(15.5px,1.8vw,18px)}
+.sbox{width:100%;max-width:760px;border-radius:999px;padding:6px;border:1px solid var(--line);box-shadow:0 6px 24px rgba(13,43,78,.1)}
+.sbox:focus-within{outline:0;border-color:#0b6bde;box-shadow:0 6px 24px rgba(11,107,222,.18)}
+.sbox input{font-size:17px;font-weight:400;padding-inline:18px}
+.go{border-radius:999px;font-weight:600;font-size:17px;padding:0 26px}
+.or{width:100%;max-width:760px;justify-content:center;gap:14px;margin:18px 0 10px}
+.or b{font-size:15px;font-weight:500;color:var(--mute)}
+.lnk{color:#0b6bde;font-weight:500}
+.tiles{display:flex!important;flex-wrap:wrap;justify-content:center;gap:8px;max-width:820px}
+.tile{flex:none;flex-direction:row!important;gap:7px;min-height:44px;padding:0 15px;border-radius:999px;background:#fff!important;color:var(--ink);border:1px solid var(--line);transition:border-color .12s,background .12s}
+.tile:hover{transform:none;border-color:#0b6bde;background:#f2f7ff!important}
+.tile svg{color:var(--tc);width:20px;height:20px}
+.tile span b{font-size:15px;font-weight:500;color:var(--ink)}
+.how h2,.faqs h2{font-size:clamp(22px,3vw,30px);text-align:center}
+.how{background:var(--soft);margin-top:10px;padding-block:28px}
+.hw3 div{background:#fff;border:0;border-radius:16px;padding:16px;box-shadow:0 2px 10px rgba(13,43,78,.06)}
+.hw3 i{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#e6f0ff;color:#0b6bde;font-size:14px;margin-bottom:6px}
+.faqs{padding-top:24px}
+footer{background:#0d2b4e}
+footer b{font-family:Rubik,sans-serif}
+.sum{background:#fff;border-bottom:1px solid var(--line)}
+.edit{border-radius:999px!important;border-width:1px!important}
+.back{background:#fff;border:1px solid var(--line);border-radius:999px;font-weight:500}
+.dots i{border-top-width:3px;font-weight:500;border-radius:3px}
+.dots i.done{border-color:#0b6bde;color:#0b6bde}.dots i.cur{border-color:#0d2b4e;color:#0d2b4e}
+.qh{font-size:clamp(24px,4vw,32px);font-weight:600}
+.bigc button{border:1px solid var(--line);border-radius:14px;font-weight:500;font-size:16px}
+.bigc button:hover,.bigc button.on{background:#eef5ff;border-color:#0b6bde;color:var(--ink)}
+.bigc button:hover small,.bigc button.on small{color:var(--mute)}
+.bigc button.wide{background:#fff}
+.cont{border-radius:999px;font-weight:600;font-size:18px}
+.agesB select{border:1px solid var(--line);border-radius:12px}
+.dests{gap:12px}
+.dc{border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 10px rgba(13,43,78,.05)}
+.dc:hover{transform:none;border-color:#0b6bde}
+.dc h3{font-size:21px}
+.pick{border-radius:999px!important}
+.sec{border:1px solid #0b6bde;border-radius:999px;font-weight:500}
+.tz,.v{border-radius:16px}.tz{border:1px solid var(--line)}
+.ph2{font-size:clamp(21px,3.2vw,28px);font-weight:600}
+.pgrid{grid-template-columns:1fr!important;gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 2px 12px rgba(13,43,78,.06)}
+.pgrid .pt:last-child:nth-child(odd){grid-column:auto}
+.pt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"dot rec rec" "dot name pp" "dot desc pp" "cta cta cta";gap:2px 12px;min-height:0;background:#fff;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:14px 16px}
+.pgrid .pt:last-child{border-bottom:0}
+.pt::before{content:"";grid-area:dot;width:12px;height:12px;border-radius:50%;background:var(--pc);align-self:start;margin-top:7px}
+.pt:hover{transform:none;background:#f7faff;box-shadow:none;border-color:var(--line)}
+.pt .rec{grid-area:rec;background:#e8f7ef;color:#16794a;border-radius:999px;font-weight:600;padding:2px 9px;margin-bottom:3px}
+.pt b{grid-area:name;font-size:17.5px;font-weight:600}
+.pt small{grid-area:desc;font-size:13.5px}
+.pt .pp{grid-area:pp;align-self:center;background:none;padding:0;text-align:end}
+.pt .pp strong{font-size:19px;font-weight:600;text-align:end;color:#0d1b2e}
+.pt .cta{grid-area:cta;margin-top:10px;justify-content:center;background:#0b6bde;color:#fff;border-radius:999px;min-height:44px;font-size:15.5px;font-weight:600}
+.pt:hover .cta{background:#0957b6}
+.pt .cta em{background:none;width:auto;height:auto;font-size:17px}
+@media(min-width:760px){.pt{grid-template-columns:auto minmax(0,1fr) auto 170px;grid-template-areas:"dot rec rec rec" "dot name pp cta" "dot desc pp cta"}.pt .cta{margin-top:0;align-self:center}}
+.free{font-size:13px}
+.stick a{border-radius:999px;font-weight:600;background:#0b6bde}
+.b{border-radius:999px}
+</style>
 </body>
 </html>
