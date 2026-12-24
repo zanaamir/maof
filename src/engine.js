@@ -822,7 +822,7 @@ var PROV=[
 // wrap = קישור מעקב של הרשת, עם {url} במקום כתובת היעד, למשל 'https://example.com/click?id=123&u={url}'
 // העמלות לא משפיעות על סדר האתרים: rank() לא קורא את הטבלה הזו.
 var AFF={
- avia:{add:'',wrap:''},   // Travelpayouts
+ avia:{add:'marker=826133',wrap:''},   // Travelpayouts (מזהה שותף 826133, פרויקט 624096)
  exp:{add:'',wrap:''},    // Travelpayouts (Expedia) או תוכנית ישירה
  booking:{add:'',wrap:''},// Travelpayouts (Booking.com) או Stay22 – קישורי מלונות
  kayak:{add:'',wrap:''},  // KAYAK Affiliate Network

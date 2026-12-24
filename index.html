@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-g9WrntuWWmVNKSY1T+PnGZ9oXGmWjnv4uv6L0ZDBuik=' 'sha256-Bv24Y3tQTautqOaCrJB+ySdIiXUMyOv6mUWBpwE3WZQ=' 'sha256-fa6p6XLWCOrq6PqJtjUWiHczH9GXWOJ+EDh+pPpyiCQ='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-g9WrntuWWmVNKSY1T+PnGZ9oXGmWjnv4uv6L0ZDBuik=' 'sha256-27OHxnMG8Ot7yVk+Wwe+Jno6i6xXoOxpg8xx05A4UTw=' 'sha256-wLEcIykDBZkASL0CBSq8oBzM1w1A6S6xdGmeFKuKoGw='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://flyvo-count.flyvo-app.workers.dev; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Flyvo: השוואת טיסות ב־6 אתרים בחיפוש אחד</title>
@@ -1488,7 +1488,7 @@ var PROV=[
 // wrap = קישור מעקב של הרשת, עם {url} במקום כתובת היעד, למשל 'https://example.com/click?id=123&u={url}'
 // העמלות לא משפיעות על סדר האתרים: rank() לא קורא את הטבלה הזו.
 var AFF={
- avia:{add:'',wrap:''},   // Travelpayouts
+ avia:{add:'marker=826133',wrap:''},   // Travelpayouts (מזהה שותף 826133, פרויקט 624096)
  exp:{add:'',wrap:''},    // Travelpayouts (Expedia) או תוכנית ישירה
  booking:{add:'',wrap:''},// Travelpayouts (Booking.com) או Stay22 – קישורי מלונות
  kayak:{add:'',wrap:''},  // KAYAK Affiliate Network
@@ -1874,7 +1874,7 @@ const ICON={
 const TILES=[['beach','#3F8F86'],['ski','#5b7fb5'],['bike','#5f8a45'],['city','#d9603f'],['safari','#b07d3c'],['usa','#4f5f86'],['fe','#9d5e86'],['romantic','#c25f6e'],['sport','#c2572b'],['music','#7a4fc0'],['fest','#c2387a'],['any','#2E2238']];
 let S=null;
 // ---------- מונה אנונימי: רק מספרים מצטברים. בלי עוגיות, בלי מזהה, בלי טקסט החיפוש. ריק = כבוי
-const STATS='';
+const STATS='https://flyvo-count.flyvo-app.workers.dev';
 function hit(k,v){if(!STATS||navigator.doNotTrack==='1'||navigator.globalPrivacyControl)return;
  try{navigator.sendBeacon(STATS+'/c',JSON.stringify([[k,String(v)]]));}catch(e){}}
 function hits(a){if(!STATS||navigator.doNotTrack==='1'||navigator.globalPrivacyControl)return;try{navigator.sendBeacon(STATS+'/c',JSON.stringify(a));}catch(e){}}

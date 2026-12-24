@@ -3,7 +3,7 @@ import re,hashlib,base64,sys
 sys.path.insert(0,'src');sys.dont_write_bytecode=True
 import legal
 # כתובת המונה (Cloudflare Worker, תיקיית stats/). ריק = לא נספר דבר
-STATS=''
+STATS='https://flyvo-count.flyvo-app.workers.dev'
 # קוד אימות של Google Search Console (ציבורי)
 GSC=''
 assert re.fullmatch(r'(https://[a-z0-9.-]+)?',STATS)
