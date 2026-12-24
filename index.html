@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-g9WrntuWWmVNKSY1T+PnGZ9oXGmWjnv4uv6L0ZDBuik=' 'sha256-8S/zdT+XdPzFhFpcq1/to29RJ7frp2Imbyfsk428VTQ=' 'sha256-f2T1OA6xbkBb+2LHIKxqq9clrKpEY9b2L47hOPRbFKE='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-g9WrntuWWmVNKSY1T+PnGZ9oXGmWjnv4uv6L0ZDBuik=' 'sha256-KSMxIaPigdNnblgrD8aaqjpM7LUHbZ0Gb3k+MhXrjaA=' 'sha256-UeOM7ot57H+WKyITLofj35R1OPcS9MZNPVrsogZtdDw='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Flyvo — compare the flight comparison sites</title>
@@ -468,6 +468,192 @@ GOI:[['quiet','luxury'],['beach','luxury'],['nightlife','beach']],CMB:[['beach',
 MNL:[['views','villas'],['beach','luxury']],RIO:[['iconic','beach'],['luxury','views']],CPT:[['luxury','central'],['views','beach'],['views','central']]};
 if(typeof module!=='undefined')module.exports={CITY:CITY,ORIGINS:ORIGINS,CLIM:CLIM,SKITAG:SKITAG,HOTTAG:HOTTAG};
 
+// אירועים לטיסה: ספורט (s), הופעות (m), פסטיבלים ומסיבות (f).
+// כל תאריך נבדק מול האתר הרשמי או מול שני מקורות לפחות. נבדק לאחרונה: 24.12.2026
+// [סוג, קטגוריה, יעד, תאריכים (כמה מופעים) או [התחלה,'~',סיום], שם בעברית, שם באנגלית, מקום, זמן נסיעה מהשדה, קישור רשמי ('' = חיפוש כרטיסים בגוגל), מילות זיהוי, דגלים]
+// דגלים: t = היום המדויק עוד עשוי לזוז · x = הכרטיסים הרשמיים אזלו
+var _B='https://www.nba.com/blazers/schedule',_C='https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase-fixtures-a/',_F='https://www.formula1.com/en/racing/2027';
+var _BM='https://www.brunomars.com/tour',_U2='https://www.u2.com/tours',_HS='https://www.hstyles.co.uk/tour',_OA='https://oasisinet.com/',_GA='https://shop.gracieabrams.com/pages/tour',_CX='https://www.charlixcx.com/tour';
+var EVRAW=[
+// NBA – דני אבדיה (פורטלנד). המשחקים בניו יורק העונה (21.11, 21.12) כבר שוחקו
+['s','nba','MIA',['2027-01-19'],'דני אבדיה במיאמי: פורטלנד נגד מיאמי היט','Deni Avdija: Portland at Miami Heat','Kaseya Center','0:20',_B,'avdija blazers'],
+['s','nba','ORL',['2027-01-22'],'דני אבדיה באורלנדו: פורטלנד נגד אורלנדו מג׳יק','Deni Avdija: Portland at Orlando Magic','Kia Center','0:25',_B,'avdija blazers'],
+['s','nba','DEN',['2027-01-31'],'דני אבדיה בדנבר: פורטלנד נגד דנבר נאגטס','Deni Avdija: Portland at Denver Nuggets','Ball Arena','0:35',_B,'avdija blazers'],
+['s','nba','LAX',['2027-02-28'],'דני אבדיה בלוס אנג׳לס: פורטלנד נגד הקליפרס','Deni Avdija: Portland at LA Clippers','Intuit Dome','0:15',_B,'avdija blazers'],
+['s','nba','YTO',['2027-03-05'],'דני אבדיה בטורונטו: פורטלנד נגד הראפטורס','Deni Avdija: Portland at Toronto Raptors','Scotiabank Arena','0:30',_B,'avdija blazers'],
+['s','nba','CHI',['2027-03-07'],'דני אבדיה בשיקגו: פורטלנד נגד הבולס','Deni Avdija: Portland at Chicago Bulls','United Center','0:30',_B,'avdija blazers'],
+['s','nba','SFO',['2027-03-09','2027-03-19'],'דני אבדיה בסן פרנסיסקו: פורטלנד נגד גולדן סטייט','Deni Avdija: Portland at Golden State Warriors','Chase Center','0:25',_B,'avdija blazers'],
+['s','nba','PAR',['2027-01-14'],'NBA בפריז: סן אנטוניו (ומבניאמה) נגד ניו אורלינס','NBA Paris Game: Spurs (Wembanyama) vs Pelicans','Accor Arena','0:40','https://www.nba.com/news/spurs-pelicans-nba-paris-nba-manchester-2027','wemby spurs'],
+// ליגת האלופות
+['s','ucl','MIL',['2027-01-19'],'אינטר נגד ליברפול','Inter vs Liverpool','San Siro','0:45',_C,'inter liverpool'],
+['s','ucl','MAD',['2027-01-19'],'ריאל מדריד נגד לאסק','Real Madrid vs LASK','Santiago Bernabéu','0:20',_C,'real'],
+['s','ucl','LIS',['2027-01-20'],'ספורטינג ליסבון נגד ברצלונה','Sporting CP vs Barcelona','Estádio José Alvalade','0:10',_C,'barca'],
+['s','ucl','MIL',['2027-01-20'],'קומו נגד פריז סן ז׳רמן','Como vs Paris Saint-Germain','Stadio Sinigaglia, Como','0:50',_C,'psg'],
+['s','ucl','BCN',['2027-01-27'],'ברצלונה נגד קומו','Barcelona vs Como','Camp Nou','0:20',_C,'barca'],
+['s','ucl','LON',['2027-01-27'],'ארסנל נגד סבאח','Arsenal vs Sabah','Emirates Stadium','1:00',_C,'arsenal'],
+['s','ucl','MUC',['2027-01-27'],'באיירן מינכן נגד בטיס','Bayern Munich vs Real Betis','Allianz Arena','0:25',_C,'bayern'],
+['s','ucl','PAR',['2027-01-27'],'פריז סן ז׳רמן נגד גלאטסראיי','Paris Saint-Germain vs Galatasaray','Parc des Princes','0:50',_C,'psg'],
+['s','ucl','MAD',['2027-01-27'],'אתלטיקו מדריד נגד פנרבחצ׳ה','Atlético Madrid vs Fenerbahçe','Metropolitano','0:15',_C,'atletico'],
+['s','ucl','ROM',['2027-01-27'],'רומא נגד ליל','Roma vs Lille','Stadio Olimpico','0:45',_C,''],
+['s','ucl','NAP',['2027-01-27'],'נאפולי נגד ויקינג','Napoli vs Viking','Stadio Maradona','0:20',_C,'napoli'],
+['s','ucl','MAD',['2027-06-05'],'גמר ליגת האלופות 2027','Champions League Final 2027','Metropolitano','0:15','https://www.uefa.com/uefachampionsleague/news/02a6-20d57cfcd03e-407c22a7f465-1000--2026-27-champions-league-teams-dates-draws-format-final/','final'],
+// כדורגל – ליגות
+['s','foot','MAD',['2027-05-09'],'הקלאסיקו: ריאל מדריד נגד ברצלונה','El Clásico: Real Madrid vs Barcelona','Santiago Bernabéu','0:20','https://www.realmadrid.com/en-US/tickets','clasico real barca','t'],
+['s','foot','LON',['2027-02-06'],'ארסנל נגד ליברפול','Arsenal vs Liverpool','Emirates Stadium','1:00','','arsenal liverpool premier','t'],
+['s','foot','LON',['2027-02-27'],'טוטנהאם נגד ליברפול','Tottenham vs Liverpool','Tottenham Hotspur Stadium','1:10','','tottenham liverpool premier','t'],
+['s','foot','LON',['2027-05-01'],'דרבי צפון לונדון: ארסנל נגד טוטנהאם','North London derby: Arsenal vs Tottenham','Emirates Stadium','1:00','','arsenal tottenham premier','t'],
+// יורוליג
+['s','euro','AUH',['2027-05-28','~','2027-05-30'],'פיינל פור יורוליג 2027','EuroLeague Final Four 2027','Etihad Arena','0:15','https://www.euroleaguebasketball.com/en/news/final-four-2027-abu-dhabi-dates-tickets-schedule',''],
+// פורמולה 1
+['s','f1','MIA',['2027-04-30','~','2027-05-02'],'פורמולה 1: גרנד פרי מיאמי','F1 Miami Grand Prix','Miami International Autodrome','0:30',_F,''],
+['s','f1','NCE',['2027-06-04','~','2027-06-06'],'פורמולה 1: גרנד פרי מונקו','F1 Monaco Grand Prix','Circuit de Monaco','0:40',_F,'monaco'],
+['s','f1','LIS',['2027-06-18','~','2027-06-20'],'פורמולה 1: גרנד פרי פורטוגל','F1 Portuguese Grand Prix','Autódromo do Algarve, Portimão','2:45',_F,''],
+['s','f1','LON',['2027-07-02','~','2027-07-04'],'פורמולה 1: גרנד פרי בריטניה','F1 British Grand Prix','Silverstone Circuit','1:20',_F,'silverstone'],
+['s','f1','VIE',['2027-07-09','~','2027-07-11'],'פורמולה 1: גרנד פרי אוסטריה','F1 Austrian Grand Prix','Red Bull Ring, Spielberg','2:15',_F,''],
+['s','f1','BRU',['2027-07-23','~','2027-07-25'],'פורמולה 1: גרנד פרי בלגיה','F1 Belgian Grand Prix','Spa-Francorchamps','1:40',_F,'spa'],
+['s','f1','BUD',['2027-07-30','~','2027-08-01'],'פורמולה 1: גרנד פרי הונגריה','F1 Hungarian Grand Prix','Hungaroring','0:30',_F,''],
+['s','f1','MIL',['2027-09-03','~','2027-09-05'],'פורמולה 1: גרנד פרי איטליה','F1 Italian Grand Prix','Autodromo Nazionale Monza','0:55',_F,'monza'],
+['s','f1','MAD',['2027-09-10','~','2027-09-12'],'פורמולה 1: גרנד פרי ספרד','F1 Spanish Grand Prix','Madring, Madrid','0:10',_F,''],
+['s','f1','BAK',['2027-09-24','~','2027-09-26'],'פורמולה 1: גרנד פרי אזרבייג׳ן','F1 Azerbaijan Grand Prix','Baku City Circuit','0:30',_F,''],
+['s','f1','SIN',['2027-10-08','~','2027-10-10'],'פורמולה 1: גרנד פרי סינגפור','F1 Singapore Grand Prix','Marina Bay Street Circuit','0:25',_F,''],
+['s','f1','LAS',['2027-11-18','~','2027-11-20'],'פורמולה 1: גרנד פרי לאס וגאס','F1 Las Vegas Grand Prix','Las Vegas Strip Circuit','0:15',_F,''],
+['s','f1','AUH',['2027-12-10','~','2027-12-12'],'פורמולה 1: גרנד פרי אבו דאבי','F1 Abu Dhabi Grand Prix','Yas Marina Circuit','0:15',_F,''],
+// טניס
+['s','ten','PAR',['2027-05-23','~','2027-05-29'],'רולאן גארוס: השבוע הראשון','Roland-Garros: first week','Stade Roland-Garros','0:50','https://www.rolandgarros.com/en-us/','garros'],
+['s','ten','PAR',['2027-06-05','~','2027-06-06'],'רולאן גארוס: סוף שבוע הגמר','Roland-Garros: finals weekend','Stade Roland-Garros','0:50','https://www.rolandgarros.com/en-us/','garros'],
+['s','ten','LON',['2027-06-28','~','2027-07-04'],'ווימבלדון: השבוע הראשון','Wimbledon: first week','All England Club','0:40','https://www.wimbledon.com/','wimbledon'],
+['s','ten','LON',['2027-07-10','~','2027-07-11'],'ווימבלדון: סוף שבוע הגמר','Wimbledon: finals weekend','All England Club','0:40','https://www.wimbledon.com/','wimbledon'],
+['s','ten','NYC',['2027-08-29','~','2027-09-04'],'אליפות ארה״ב הפתוחה: השבוע הראשון','US Open tennis: first week','Billie Jean King National Tennis Center','0:20','https://www.usopen.org/','usopen'],
+['s','ten','NYC',['2027-09-11','~','2027-09-12'],'אליפות ארה״ב הפתוחה: סוף שבוע הגמר','US Open tennis: finals weekend','Billie Jean King National Tennis Center','0:20','https://www.usopen.org/','usopen'],
+// ---- הופעות
+['m','charli','DUB',['2027-02-13'],'Charli XCX','Charli XCX','3Arena','0:20',_CX,'charli'],
+['m','charli','AMS',['2027-02-22'],'Charli XCX','Charli XCX','Ziggo Dome','0:20',_CX,'charli'],
+['m','charli','PAR',['2027-02-24'],'Charli XCX','Charli XCX','Accor Arena','0:40',_CX,'charli'],
+['m','gracie','PAR',['2027-04-08','2027-04-09','2027-04-12'],'גרייסי אברמס','Gracie Abrams','Accor Arena','0:40',_GA,'gracie'],
+['m','gracie','DUB',['2027-04-19','2027-04-20'],'גרייסי אברמס','Gracie Abrams','3Arena','0:20',_GA,'gracie'],
+['m','gracie','LON',['2027-04-30','2027-05-01','2027-05-03','2027-05-04'],'גרייסי אברמס','Gracie Abrams','The O2','1:15',_GA,'gracie'],
+['m','gracie','AMS',['2027-05-07','2027-05-08','2027-05-10'],'גרייסי אברמס','Gracie Abrams','Ziggo Dome','0:20',_GA,'gracie'],
+['m','gracie','BER',['2027-05-12','2027-05-13'],'גרייסי אברמס','Gracie Abrams','Uber Arena','0:30',_GA,'gracie'],
+['m','gracie','STO',['2027-05-18','2027-05-19'],'גרייסי אברמס','Gracie Abrams','Avicii Arena','0:45',_GA,'gracie'],
+['m','gracie','MIL',['2027-05-23','2027-05-24'],'גרייסי אברמס','Gracie Abrams','Unipol Dome','0:55',_GA,'gracie'],
+['m','gracie','BCN',['2027-05-27','2027-05-28'],'גרייסי אברמס','Gracie Abrams','Palau Sant Jordi','0:20',_GA,'gracie'],
+['m','u2','STO',['2027-04-26','2027-04-28','2027-04-30'],'U2','U2','Strawberry Arena','0:30',_U2,'u2'],
+['m','u2','PAR',['2027-05-05','2027-05-08','2027-05-09'],'U2','U2','Stade de France','0:20',_U2,'u2'],
+['m','u2','BCN',['2027-05-13','2027-05-15','2027-05-17'],'U2','U2','Estadi Olímpic Lluís Companys','0:20',_U2,'u2'],
+['m','u2','LIS',['2027-05-27','2027-05-28'],'U2','U2','Estádio da Luz','0:15',_U2,'u2'],
+['m','u2','AMS',['2027-06-05','2027-06-06','2027-06-09','2027-06-11'],'U2','U2','Johan Cruijff ArenA','0:20',_U2,'u2'],
+['m','u2','LON',['2027-06-18','2027-06-19','2027-06-22','2027-06-25'],'U2','U2','Tottenham Hotspur Stadium','1:10',_U2,'u2'],
+['m','u2','BER',['2027-06-30','2027-07-01'],'U2','U2','Olympiastadion','0:45',_U2,'u2'],
+['m','u2','MIL',['2027-07-05','2027-07-06','2027-07-09'],'U2','U2','San Siro','0:45',_U2,'u2'],
+['m','celine','PAR',['2027-05-08','2027-05-12','2027-05-14','2027-05-15','2027-05-19','2027-05-21','2027-05-22','2027-05-26','2027-05-28','2027-05-29'],'סלין דיון','Céline Dion','Plenitude Arena','0:45','https://www.celinedion.com/','celine'],
+['m','bruno','DUB',['2027-06-23','2027-06-25'],'ברונו מארס','Bruno Mars','Aviva Stadium','0:25',_BM,'bruno'],
+['m','bruno','EDI',['2027-06-29'],'ברונו מארס','Bruno Mars','Murrayfield Stadium','0:20',_BM,'bruno'],
+['m','bruno','MUC',['2027-07-11','2027-07-13','2027-07-14'],'ברונו מארס','Bruno Mars','Allianz Arena','0:25',_BM,'bruno'],
+['m','bruno','STO',['2027-07-17','2027-07-18'],'ברונו מארס','Bruno Mars','Strawberry Arena','0:30',_BM,'bruno'],
+['m','bruno','WAW',['2027-07-21','2027-07-23','2027-07-24'],'ברונו מארס','Bruno Mars','PGE Narodowy','0:25',_BM,'bruno'],
+['m','bruno','VIE',['2027-07-27','2027-07-28'],'ברונו מארס','Bruno Mars','Ernst-Happel-Stadion','0:25',_BM,'bruno'],
+['m','bruno','FRA',['2027-07-31'],'ברונו מארס','Bruno Mars','Deutsche Bank Park','0:10',_BM,'bruno'],
+['m','bruno','ZRH',['2027-08-04','2027-08-05'],'ברונו מארס','Bruno Mars','Stadion Letzigrund','0:25',_BM,'bruno'],
+['m','bruno','BCN',['2027-08-08','2027-08-10','2027-08-11'],'ברונו מארס','Bruno Mars','Estadi Olímpic Lluís Companys','0:20',_BM,'bruno'],
+['m','bruno','LIS',['2027-08-14','2027-08-15'],'ברונו מארס','Bruno Mars','Estádio do Restelo','0:20',_BM,'bruno'],
+['m','harry','BER',['2027-07-02','2027-07-03','2027-07-09'],'הארי סטיילס','Harry Styles','Flughafen Tempelhof','0:25',_HS,'harry'],
+['m','harry','PAR',['2027-07-16','2027-07-17','2027-07-23','2027-07-24'],'הארי סטיילס','Harry Styles','Plenitude Arena','0:45',_HS,'harry'],
+['m','harry','MAD',['2027-07-30','2027-07-31','2027-08-02'],'הארי סטיילס','Harry Styles','Metropolitano','0:15',_HS,'harry'],
+['m','harry','ROM',['2027-08-07','2027-08-08'],'הארי סטיילס','Harry Styles','Circo Massimo','0:35',_HS,'harry'],
+['m','harry','DUB',['2027-08-18','2027-08-20','2027-08-21'],'הארי סטיילס','Harry Styles','Croke Park','0:20',_HS,'harry'],
+['m','harry','LON',['2027-08-25','2027-08-27','2027-08-28'],'הארי סטיילס','Harry Styles','Wembley Stadium','0:35',_HS,'harry'],
+['m','oasis','MUC',['2027-07-02','2027-07-03','2027-07-06'],'אואזיס','Oasis','Allianz Arena','0:25',_OA,'oasis','x'],
+['m','oasis','BCN',['2027-07-10','2027-07-11'],'אואזיס','Oasis','Estadi Olímpic Lluís Companys','0:20',_OA,'oasis','x'],
+['m','oasis','AMS',['2027-07-16','2027-07-17'],'אואזיס','Oasis','Johan Cruijff ArenA','0:20',_OA,'oasis','x'],
+['m','oasis','PAR',['2027-07-20','2027-07-23'],'אואזיס','Oasis','Stade de France','0:20',_OA,'oasis','x'],
+['m','oasis','ROM',['2027-07-26','2027-07-29','2027-07-30'],'אואזיס','Oasis','Stadio Olimpico','0:45',_OA,'oasis','x'],
+['m','skz','PAR',['2027-07-09'],'סטריי קידס','Stray Kids','Plenitude Arena','0:45','','straykids'],
+['m','skz','LON',['2027-07-13'],'סטריי קידס','Stray Kids','Tottenham Hotspur Stadium','1:10','','straykids'],
+['m','skz','MUC',['2027-07-17'],'סטריי קידס','Stray Kids','Allianz Arena','0:25','','straykids'],
+['m','skz','VIE',['2027-07-21'],'סטריי קידס','Stray Kids','Ernst-Happel-Stadion','0:25','','straykids'],
+['m','skz','BCN',['2027-07-24'],'סטריי קידס','Stray Kids','Estadi Olímpic Lluís Companys','0:20','','straykids'],
+['m','skz','MIL',['2027-07-31'],'סטריי קידס','Stray Kids','San Siro','0:45','','straykids'],
+// ---- פסטיבלים ומסיבות
+['f','street','RIO',['2027-02-05','~','2027-02-10'],'קרנבל ריו','Rio Carnival','Sambadrome','0:25','','carnival'],
+['f','edm','MIA',['2027-03-26','~','2027-03-28'],'אולטרה מיאמי','Ultra Music Festival Miami','Bayfront Park','0:20','https://ultramusicfestival.com/','ultra'],
+['f','techno','FRA',['2027-04-03'],'טיים וורפ מנהיים','Time Warp Mannheim','Maimarkthalle Mannheim','0:45','https://www.time-warp.de/','timewarp'],
+['f','pop','LAX',['2027-04-09','~','2027-04-11'],'קואצ׳לה, סוף שבוע 1','Coachella, weekend 1','Empire Polo Club, Indio','2:30','https://www.coachella.com/','coachella','x'],
+['f','pop','LAX',['2027-04-16','~','2027-04-18'],'קואצ׳לה, סוף שבוע 2','Coachella, weekend 2','Empire Polo Club, Indio','2:30','https://www.coachella.com/','coachella','x'],
+['f','street','BKK',['2027-04-13','~','2027-04-15'],'סונגקראן, פסטיבל המים','Songkran water festival','Silom Road, Bangkok','0:40','','songkran'],
+['f','street','AMS',['2027-04-27'],'יום המלך באמסטרדם','King’s Day Amsterdam','Jordaan, Amsterdam','0:25','','kingsday'],
+['f','edm','LAS',['2027-05-14','~','2027-05-16'],'EDC לאס וגאס, סוף שבוע 1','EDC Las Vegas, weekend 1','Las Vegas Motor Speedway','0:30','https://lasvegas.edc.com/','edc'],
+['f','edm','LAS',['2027-05-21','~','2027-05-23'],'EDC לאס וגאס, סוף שבוע 2','EDC Las Vegas, weekend 2','Las Vegas Motor Speedway','0:30','https://lasvegas.edc.com/','edc'],
+['f','pop','BCN',['2027-06-03','~','2027-06-05'],'פרימוורה סאונד','Primavera Sound','Parc del Fòrum','0:30','https://www.primaverasound.com/en/barcelona','primavera'],
+['f','techno','BCN',['2027-06-17','~','2027-06-19'],'סונאר ברצלונה','Sónar Barcelona','Fira Gran Via','0:15','https://sonar.es/en','sonar'],
+['f','pop','CPH',['2027-06-26','~','2027-07-03'],'רוסקילדה','Roskilde Festival','Roskilde Festival','0:35','https://www.roskilde-festival.dk/en','roskilde'],
+['f','pop','BRU',['2027-07-01','~','2027-07-04'],'רוק ורכטר','Rock Werchter','Festivalpark Werchter','0:30','https://www.rockwerchter.be/en/','werchter'],
+['f','edm','BEG',['2027-07-01','~','2027-07-04'],'אקזיט: החזרה הביתה','EXIT Festival: Homecoming','Petrovaradin Fortress, Novi Sad','1:00','https://www.exitfest.org/en','exitfest'],
+['f','techno','TRN',['2027-07-02','~','2027-07-04'],'קאפה פיוצ׳ר פסטיבל','Kappa FuturFestival','Parco Dora','0:20','https://www.kappafuturfestival.it/?lang=en','kappa'],
+['f','pop','GVA',['2027-07-02','~','2027-07-17'],'פסטיבל הג׳אז של מונטרה','Montreux Jazz Festival','Montreux','1:00','https://www.montreuxjazzfestival.com/en/','montreux'],
+['f','pop','MAD',['2027-07-07','~','2027-07-10'],'מאד קול','Mad Cool Festival','Iberdrola Music, Madrid','0:25','https://madcoolfestival.es/','madcool'],
+['f','pop','LIS',['2027-07-08','~','2027-07-10'],'נוס אלייב','NOS Alive','Passeio Marítimo de Algés','0:20','https://nosalive.com/en/','nosalive'],
+['f','edm','SPU',['2027-07-09','~','2027-07-11'],'אולטרה אירופה','Ultra Europe','Park Mladeži, Split','0:30','https://ultraeurope.com/','ultra'],
+['f','techno','AMS',['2027-07-09','~','2027-07-11'],'אוויקנינגס','Awakenings Festival','Hilvarenbeek','1:25','https://www.awakenings.com/en/','awakenings'],
+['f','edm','BRU',['2027-07-16','~','2027-07-18'],'טומורולנד, סוף שבוע 1','Tomorrowland, weekend 1','De Schorre, Boom','0:35','https://belgium.tomorrowland.com/en/welcome/','tomorrowland'],
+['f','edm','BRU',['2027-07-23','~','2027-07-25'],'טומורולנד, סוף שבוע 2','Tomorrowland, weekend 2','De Schorre, Boom','0:35','https://belgium.tomorrowland.com/en/welcome/','tomorrowland'],
+['f','pop','BUD',['2027-08-10','~','2027-08-14'],'סיגט','Sziget Festival','Óbuda Island','0:45','https://szigetfestival.com/en/','sziget'],
+['f','edm','AMS',['2027-08-27','~','2027-08-29'],'מיסטרילנד','Mysteryland','Haarlemmermeer','0:15','https://www.mysteryland.nl/','mysteryland'],
+['f','street','LON',['2027-08-29','~','2027-08-30'],'קרנבל נוטינג היל','Notting Hill Carnival','Notting Hill','0:35','https://nhcarnival.org/','nottinghill carnival'],
+['f','street','MUC',['2027-09-18','~','2027-10-03'],'אוקטוברפסט','Oktoberfest','Theresienwiese','0:40','https://www.oktoberfest.de/en','oktoberfest'],
+['f','techno','AMS',['2027-10-20','~','2027-10-24'],'ADE, שבוע המוזיקה האלקטרונית','Amsterdam Dance Event (ADE)','Amsterdam','0:25','https://www.amsterdam-dance-event.nl/en/','ade']
+];
+// מילים שמזהות אירוע מסוים בטקסט חופשי. מפתח = קטגוריה או מילת זיהוי מהרשימה למעלה
+var EVKEYS={
+ s:{avdija:['דני אבדיה','אבדיה','deni avdija','avdija','авдия','أفديا'],blazers:['פורטלנד טרייל בלייזרס','טרייל בלייזרס','בלייזרס','trail blazers','blazers'],wemby:['ומבניאמה','wembanyama'],nba:['nba','אן בי איי','אנ בי איי'],
+  final:['גמר ליגת האלופות','גמר ליגת אלופות','גמר הצמפיונס','champions league final'],ucl:['ליגת האלופות','ליגת אלופות','הצמפיונס','צמפיונס ליג','צמפיונס','champions league','ligue des champions','liga de campeones','лига чемпионов','лигу чемпионов','دوري أبطال أوروبا','欧冠'],
+  clasico:['קלאסיקו','אל קלאסיקו','el clasico','clásico','clasico'],real:['ריאל מדריד','real madrid'],barca:['בארסה','barca','barça','fc barcelona'],atletico:['אתלטיקו מדריד','אתלטיקו'],psg:['פסז','פריז סן זרמן','psg'],bayern:['באיירן מינכן','באיירן','bayern'],arsenal:['ארסנל','arsenal'],tottenham:['טוטנהאם','tottenham'],liverpool:['ליברפול','liverpool'],inter:['אינטר מילאנו','אינטר','inter milan'],napoli:['napoli fc'],premier:['פרמייר ליג','ליגה האנגלית','premier league'],
+  euro:['יורוליג','פיינל פור','euroleague','final four'],f1:['פורמולה 1','פורמולה אחת','פורמולה אחד','פורמולה','גרנד פרי','formula 1','formula one','formule 1','fórmula 1','формула 1','формулу 1','فورمولا 1','grand prix','f1','一级方程式'],monza:['מונזה','monza'],silverstone:['סילברסטון','silverstone'],spa:['ספא פרנקורשאן','spa francorchamps'],
+  ten:['טניס','tennis','tenis','теннис','تنس','网球'],garros:['רולאן גארוס','רולן גארוס','roland garros'],wimbledon:['ווימבלדון','וימבלדון','wimbledon'],usopen:['us open','יו אס אופן']},
+ m:{u2:['u2','יוטו'],bruno:['ברונו מארס','ברונו מרס','bruno mars'],harry:['הארי סטיילס','harry styles'],oasis:['אואזיס','oasis'],celine:['סלין דיון','celine dion','céline dion'],gracie:['גרייסי אברמס','gracie abrams'],charli:['צארלי xcx','charli xcx'],straykids:['סטריי קידס','stray kids']},
+ f:{tomorrowland:['טומורולנד','טומורואולנד','tomorrowland'],ultra:['אולטרה מיאמי','אולטרה אירופה','ultra music festival','ultra europe','ultra miami'],coachella:['קואצלה','coachella'],oktoberfest:['אוקטוברפסט','oktoberfest','октоберфест'],sziget:['סיגט','sziget'],primavera:['פרימוורה','primavera sound'],sonar:['סונאר','sónar','sonar'],exitfest:['פסטיבל אקזיט','exit festival'],edc:['edc'],ade:['amsterdam dance event'],kingsday:['יום המלך','kings day'],songkran:['סונגקראן','סונקראן','songkran'],carnival:['קרנבל','carnival','carnaval','карнавал'],nottinghill:['נוטינג היל','notting hill'],awakenings:['אוויקנינגס','awakenings'],mysteryland:['מיסטרילנד','mysteryland'],timewarp:['טיים וורפ','time warp'],roskilde:['רוסקילדה','roskilde'],montreux:['מונטרה','montreux'],madcool:['מאד קול','mad cool'],nosalive:['נוס אלייב','nos alive'],werchter:['rock werchter','werchter'],kappa:['kappa futur','קאפה פיוצר'],techno:['טכנו','techno','техно']}
+};
+// הסבר ייחודי לאירוע [עברית, אנגלית]. בשאר השפות מוצג ההסבר הכללי של הקטגוריה
+var EVNOTE={
+'PAR-2027-01-14-nba':['משחק ליגה רגיל של ה־NBA באירופה, קרוב ובלי טיסה ארוכה, עם ויקטור ומבניאמה מול הקהל הצרפתי.','A real NBA regular-season game in Europe, with Victor Wembanyama in front of his home crowd.'],
+'MIL-2027-01-20-ucl':['קומו משחקת באצטדיון קטן על שפת האגם. אפשר לשלב יום באגם קומו ולינה במילאנו.','Como play in a small stadium right on the lake: combine Lake Como with a stay in Milan.'],
+'MIL-2027-01-19-ucl':['אינטר מול ליברפול בסן סירו, מהמפגשים הבולטים של המחזור. יום אחרי משחקת גם קומו נגד פריז, 50 דקות משם.','Inter host Liverpool at San Siro. The next day Como play PSG less than an hour away.'],
+'RIO-2027-02-05-street':['מצעדי בתי הספר לסמבה בסמבדרום ומסיבות רחוב בכל שכונה.','Samba school parades at the Sambadrome and street parties in every neighbourhood.'],
+'MIA-2027-03-26-edm':['הפסטיבל שפותח את עונת המוזיקה האלקטרונית, בפארק על המים במרכז מיאמי.','The festival that opens the electronic season, in a waterfront park in downtown Miami.'],
+'FRA-2027-04-03-techno':['לילה אחד ארוך של טכנו, שמתקיים מאז 1994. מנהיים נמצאת פחות משעה מפרנקפורט.','One long techno night, running since 1994. Mannheim is under an hour from Frankfurt.'],
+'LAX-2027-04-09-pop':['הפסטיבל המפורסם בקליפורניה, במדבר ליד פאלם ספרינגס.','California’s most famous festival, in the desert near Palm Springs.'],
+'LAX-2027-04-16-pop':['סוף השבוע השני של קואצ׳לה, במדבר ליד פאלם ספרינגס.','Coachella’s second weekend, in the desert near Palm Springs.'],
+'BKK-2027-04-13-street':['ראש השנה התאילנדי: מלחמת מים ענקית ברחובות, ובמקביל טקסים במקדשים.','Thai New Year: a giant water fight in the streets, with temple ceremonies alongside.'],
+'AMS-2027-04-27-street':['יום אחד שבו כל אמסטרדם לובשת כתום, עם סירות מסיבה בתעלות ושוקי רחוב.','One day when all of Amsterdam wears orange, with party boats on the canals.'],
+'LAS-2027-05-14-edm':['מסיבת לילה עד הזריחה על מסלול המירוצים של לאס וגאס, עם מתקני לונה פארק.','All-night parties until sunrise at the Las Vegas speedway, with carnival rides.'],
+'LAS-2027-05-21-edm':['סוף השבוע השני של EDC: מסיבת לילה עד הזריחה על מסלול המירוצים.','EDC’s second weekend: all-night parties until sunrise at the speedway.'],
+'BCN-2027-06-03-pop':['פסטיבל עירוני ליד הים: ביום חוף, בלילה הופעות. לא צריך אוהל.','A city festival by the sea: beach by day, shows by night, no tent needed.'],
+'BCN-2027-06-17-techno':['מוזיקה אלקטרונית ויצירה דיגיטלית, ביום ובלילה, בתוך העיר.','Electronic music and digital creativity, by day and by night, in the city.'],
+'CPH-2027-06-26-pop':['מהפסטיבלים הוותיקים באירופה, שבוע שלם עם מחנה אוהלים ענק.','One of Europe’s oldest festivals: a full week with a huge campsite.'],
+'BRU-2027-07-01-pop':['פסטיבל הרוק הגדול של בלגיה, חצי שעה מבריסל.','Belgium’s big rock festival, half an hour from Brussels.'],
+'BEG-2027-07-01-edm':['מסיבות עד הבוקר בתוך מבצר מעל הדנובה, במחירים נוחים.','Parties until morning inside a fortress above the Danube, at friendly prices.'],
+'TRN-2027-07-02-techno':['במות בין שרידי מפעל ישן בפארק דורה, בתוך טורינו.','Stages among the remains of an old steelworks in Parco Dora, in the city.'],
+'GVA-2027-07-02-pop':['שבועיים של הופעות על שפת אגם ז׳נבה. לא רק ג׳אז, וחלק מהאירועים חינם.','Two weeks of shows on Lake Geneva. Not only jazz, and some events are free.'],
+'MAD-2027-07-07-pop':['ארבעה לילות של רוק ופופ במדריד. בקיץ חם מאוד ביום, וההופעות מתחילות לקראת ערב.','Four nights of rock and pop in Madrid. Days are hot; shows start towards evening.'],
+'LIS-2027-07-08-pop':['פסטיבל על קו המים, קרוב למרכז ליסבון ולחופים.','A waterfront festival, close to central Lisbon and the beaches.'],
+'SPU-2027-07-09-edm':['שלושה לילות של אלקטרוני בספליט, ובימים חופים ואיים.','Three electronic nights in Split, with beaches and islands by day.'],
+'AMS-2027-07-09-techno':['אחד משמות הטכנו הגדולים באירופה, בפסטיבל פתוח בטבע.','One of Europe’s biggest techno names, outdoors in nature.'],
+'BRU-2027-07-16-edm':['אחד הפסטיבלים המפורסמים בעולם, עם במות מהאגדות. הכרטיסים נמכרים מהר מאוד, אז כדאי להירשם מראש.','One of the world’s best-known festivals, with fairy-tale stages. Tickets go very fast, so register early.'],
+'BRU-2027-07-23-edm':['סוף השבוע השני של טומורולנד. הכרטיסים נמכרים מהר מאוד, אז כדאי להירשם מראש.','Tomorrowland’s second weekend. Tickets go very fast, so register early.'],
+'BUD-2027-08-10-pop':['חמישה ימים על אי בדנובה, בתוך בודפשט. אפשר לישון במלון בעיר.','Five days on a Danube island inside Budapest. You can stay in a city hotel.'],
+'AMS-2027-08-27-edm':['פסטיבל אלקטרוני ותיק ממש ליד שדה התעופה סכיפהול.','A long-running electronic festival right by Schiphol airport.'],
+'LON-2027-08-29-street':['קרנבל קריבי ברחובות לונדון, עם תהלוכות ומערכות סאונד. הכניסה חופשית.','A Caribbean street carnival in London with parades and sound systems. Free entry.'],
+'MUC-2027-09-18-street':['פסטיבל הבירה הגדול בעולם. תכננו סביב סוף השבוע הפותח, עם מצעד הפתיחה.','The world’s biggest beer festival. We planned around the opening weekend and its parade.'],
+'AMS-2027-10-20-techno':['חמישה ימים שבהם כל מועדון באמסטרדם מארח אירוע אחר.','Five days when clubs all over Amsterdam host events.'],
+'MAD-2027-06-05-ucl':['המשחק הגדול של השנה בכדורגל האירופי. הזוכה מקבל את הגביע בערב אחד במדריד.','The biggest club game of the year: one night in Madrid decides the trophy.'],
+'NCE-2027-06-04-f1':['המירוץ המפורסם ברחובות מונקו. ישנים בניס, חצי שעה ברכבת, ומשלבים חופשה בריביירה.','The famous street race. Stay in Nice, half an hour by train, and enjoy the Riviera.'],
+'VIE-2027-07-09-f1':['מסלול בין הרים ירוקים בשטיריה, קצת יותר משעתיים מווינה.','A track among green hills in Styria, a little over two hours from Vienna.'],
+'LAS-2027-11-18-f1':['מירוץ לילה על הסטריפ, בין בתי המלון המוארים.','A night race down the Strip, between the lit-up hotels.'],
+'SIN-2027-10-08-f1':['מירוץ לילה ברחובות העיר, עם הופעות על המסלול.','A night race through the city, with concerts at the track.'],
+'AUH-2027-12-10-f1':['המירוץ האחרון של העונה, במזג אוויר נעים של דצמבר.','The season finale, in pleasant December weather.'],
+'MIL-2027-09-03-f1':['הבית של פרארי: אחד המסלולים המהירים והאוהדים הכי רועשים.','Ferrari’s home crowd at one of the fastest tracks.']
+};
+if(typeof module!=='undefined'&&module.exports)module.exports={EVRAW:EVRAW,EVKEYS:EVKEYS,EVNOTE:EVNOTE};
+
 /* מעוף — מנוע הבנת שפה, יעדים ובניית קישורים */
 var Maof=(function(){
 'use strict';
@@ -590,6 +776,7 @@ var D=[
 ];
 var REG={eu:'אירופה',med:'ים תיכון קרוב',usa:'צפון אמריקה',fe:'המזרח הרחוק',af:'אפריקה',me:'המפרץ',sa:'מרכז ודרום אמריקה',il:'ישראל',oc:'אוקיאניה'};
 var _DT=(typeof CITY!=='undefined')?{CITY:CITY,ORIGINS:ORIGINS,CLIM:CLIM,SKITAG:SKITAG,HOTTAG:HOTTAG}:require('./data.js');
+var _EV=(typeof EVRAW!=='undefined')?{EVRAW:EVRAW,EVKEYS:EVKEYS,EVNOTE:EVNOTE}:require('./events.js');
 var LANGS=['he','en','fr','es','ru','ar','zh'];
 var DEST={};
 D.forEach(function(r){var c=_DT.CITY[r[0]];DEST[r[0]]={c:r[0],he:r[1],en:r[2],al:r[3]?r[3].split('|'):[],co:r[4],r:r[5],t:r[6].split(','),m:r[7],h:r[8],dir:!!r[9],note:r[10],
@@ -626,6 +813,9 @@ var TYPES={
  romantic:{he:'רומנטי',w:['ירח דבש','רומנטי','רומנטית','זוגי','זוגית','יום נישואין','יום הולדת לאשתי','הצעת נישואין','honeymoon'],nights:6},
  party:{he:'מסיבות',w:['מסיבות','מסיבה','בילויים','רווקים','רווקות','מסיבת רווקים','מסיבת רווקות','חיי לילה','party'],nights:4},
  bike:{he:'אופניים',w:['אופניים','אופני','גראבל','gravel','רכיבה','רכיבת','רכיבת שטח','רכיבת כביש','לרכוב','רוכבים','רוכב','מסלולי אופניים','мтб','маунтинбайк','вело','велотур','cyclisme','אופני הרים','אופני כביש','דאונהיל','אנדורו','bike park','biking','cycling','mtb','mountain bike','road bike','vélo','vtt','bicicleta','ciclismo','велосипед','велопрогулк','دراجات','دراجة','骑行','自行车','山地车'],nights:7},
+ sport:{he:'ספורט',w:['ספורט','אירוע ספורט','אירועי ספורט','משחק','משחקים','כדורגל','כדורסל','sport','sports','football','basketball','soccer','fútbol','футбол','баскетбол'],nights:3},
+ music:{he:'הופעות',w:['הופעה','הופעות','קונצרט','קונצרטים','מופע','concert','concerts','gig'],nights:3},
+ fest:{he:'פסטיבלים',w:['פסטיבל','פסטיבלים','פסטיבלי מוזיקה','רייב','רייבים','festival','festivals','rave'],nights:4},
  family:{he:'משפחתי',w:['משפחה','משפחתי','משפחתית','פארק שעשועים','פארקי שעשועים','עם הילדים','עם הקטנים','דיסני'],nights:6}
 };
 var ANY=['הפתעה','תפתיע','תפתיעו','לאן שזול','איפה שזול','לכל מקום','לא משנה לאן','כל יעד','הכי זול שיש','לאנשהו','לאן שהוא','anywhere','everywhere','לאן שיש מבצע','איפה שיש מבצע','לא אכפת לי לאן','כל מקום'];
@@ -705,7 +895,7 @@ var XW=[ // [regex source, replacement]
  ['été|ete|verano|летом|лето|الصيف|夏天|夏季','בקיץ'],['hiver|invierno|зимой|зима|الشتاء|冬天|冬季','בחורף'],['printemps|primavera|весной|الربيع|春天','באביב'],['automne|otoño|осенью|الخريف|秋天','בסתיו'],
  ['ski|esquí|esqui|лыж[а-я]*|горнолыжн[а-я]*|التزلج|تزلج|滑雪','סקי'],['plage|playa|пляж[а-я]*|на море|شاطئ|海滩|海边|tout compris|todo incluido|всё включено|все включено','חוף'],
  ['lune de miel|luna de miel|медовый месяц|شهر العسل|蜜月|romantique|romántico|романтич[а-я]*|رومانسي','ירח דבש'],['safari|сафари|سفاري|野生动物','ספארי'],
- ['nature|naturaleza|природ[а-я]+|طبيعة|徒步|trekking|randonnée','טבע'],['fête|fiesta|вечеринк[а-я]*|حفلات|派对','מסיבות'],['famille|familia|семь[еяи]|семьёй|عائلة|家庭','משפחה'],
+ ['nature|naturaleza|природ[а-я]+|طبيعة|徒步|trekking|randonnée','טבע'],['fête|fiesta|вечеринк[а-я]*|حفلات|派对','מסיבות'],['sports?|deportes?|спорт[а-я]*|رياضة|体育','ספורט'],['concierto|conciertos|концерт[а-я]*|حفلة موسيقية|حفل موسيقي|演唱会','הופעה'],['festivales|фестивал[а-яь]*|مهرجان|音乐节','פסטיבל'],['famille|familia|семь[еяи]|семьёй|عائلة|家庭','משפחה'],
  ['n.importe où|cualquier lugar|куда угодно|أي مكان|任何地方|随便','לאן שזול'],
  ['europe|europa|европ[а-я]*|أوروبا|اوروبا|欧洲','אירופה'],['asie|asia|ази[яию]|آسيا|اسيا|亚洲','אסיה'],['afrique|áfrica|africa|африк[а-я]+|أفريقيا|افريقيا|非洲','אפריקה'],['états-unis|etats-unis|estados unidos|сша|америк[а-я]+|أمريكا|امريكا|美国','ארהב'],
  ['bagage|maleta|equipaje|багаж[а-я]*|حقيبة|أمتعة|行李','מזוודה'],['de |desde |из |من |从','מ'],
@@ -719,9 +909,12 @@ function xlate(t){
 // ---------- ניתוח טקסט חופשי
 function parse(input,now){
  var t0=today(now),raw=String(input||'');
- var t=numWords(xlate(norm(raw))).replace(/(^|[^א-ת])(ו)?פלוס(?![א-ת])/g,'$1 + ').replace(/\s+/g,' ');
+ // אירועים (שחקן, קבוצה, אמן, פסטיבל): מזהים ומוציאים מהטקסט לפני התרגום, כדי ש״Bruno Mars״ לא ייקרא מרץ ו״פורמולה 1״ לא ייקרא נוסע אחד
+ var ek=evDetect(norm(raw).replace(/([א-ת])-(?=[a-z])/g,'$1'));
+ var t=numWords(xlate(ek.t)).replace(/(^|[^א-ת])(ו)?פלוס(?![א-ת])/g,'$1 + ').replace(/\s+/g,' ');
  var w=t.replace(/(^|\s)([ולבמה]) ?-? ?(?=[א-ת])/g,'$1$2').replace(/-/g,' ').replace(/\s+/g,' ');
  var r={from:'TLV',to:null,cands:[],region:null,types:[],dep:null,ret:null,month:null,flex:0,nights:null,oneway:false,adults:null,kids:[],kidsAgeUnknown:0,infants:0,cabin:'economy',direct:false,budget:null,cur:null,perPerson:false,maxH:null,holiday:null,anywhere:false,weekend:false,bags:false,ask:[],notes:[]};
+ r.evk=ek.keys;
  // יעדים
  var used=[];
  function free(s,e){for(var i=0;i<used.length;i++)if(s<used[i][1]&&e>used[i][0])return false;return true;}
@@ -757,6 +950,12 @@ function parse(input,now){
  if(regions.length)r.region=regions[0].g;
  // סוגים
  Object.keys(TYPES).forEach(function(k){if(has(w,TYPES[k].w))r.types.push(k);});
+ ek.kinds.forEach(function(k){if(r.types.indexOf(k)<0)r.types.push(k);});
+ if(r.types.some(isEvType)){
+  if(r.types.indexOf('fest')>=0&&ek.kinds.indexOf('music')<0)r.types=r.types.filter(function(x){return x!=='music';});
+  r.types=r.types.filter(function(x){return isEvType(x)||x==='family';}).sort(function(a,b){return isEvType(b)-isEvType(a);});
+  if(!r.evk.length&&r.types[0]==='sport'){if(/(כדורסל|basketball|баскетбол)/.test(w))r.evk=['nba','euro'];else if(/(כדורגל|football|soccer|fútbol|футбол)/.test(w))r.evk=['ucl','foot'];}
+ }
  if(r.types.indexOf('bike')>=0)r.types=r.types.filter(function(x){return x!=='nature';});
  if(r.types.indexOf('bike')>=0){if(/(כביש|road|route|carretera|шосс|طريق|公路|gravel|גראבל)/.test(w))r.bikeKind='road';else if(/(הרים|שטח|mtb|мтб|downhill|דאונהיל|אנדורו|enduro|bike ?park|vtt|горн|山地|ترابية)/.test(w))r.bikeKind='mtb';}
  if(r.types.indexOf('safari')<0&&r.region==='af'&&!r.to&&!r.cands.length&&!r.types.length)r.types.push('safari');
@@ -922,6 +1121,66 @@ function finalize(r,t0){
  if(r.weekend&&r.month&&r.nights>4)r.nights=3;
 }
 
+
+// ---------- אירועים: ספורט, הופעות, פסטיבלים ומסיבות
+var EVT={s:'sport',m:'music',f:'fest'};
+function isEvType(t){return t==='sport'||t==='music'||t==='fest';}
+var EVENTS=_EV.EVRAW.map(function(e){var span=e[3][1]==='~';return {id:e[2]+'-'+e[3][0]+'-'+e[1],k:EVT[e[0]],cat:e[1],c:e[2],days:span?[e[3][0]]:e[3],end:span?e[3][2]:null,he:e[4],en:e[5],v:e[6],dr:e[7],u:e[8],kw:(e[9]||'').split(' ').filter(Boolean),tbc:/t/.test(e[10]||''),sold:/x/.test(e[10]||'')};});
+EVENTS.forEach(function(e){e.note=_EV.EVNOTE[e.id]||null;var d=DEST[e.c];if(d.t.indexOf(e.k)<0)d.t.push(e.k);});
+function evById(id){for(var i=0;i<EVENTS.length;i++)if(EVENTS[i].id===id)return EVENTS[i];return null;}
+var EVRE=[];
+Object.keys(_EV.EVKEYS).forEach(function(k){var g=_EV.EVKEYS[k];Object.keys(g).forEach(function(key){g[key].slice().sort(function(a,b){return b.length-a.length;}).forEach(function(x){EVRE.push({k:EVT[k],key:key,s:norm(x),re:wre(x)});});});});
+function evDetect(t){
+ var keys=[],kinds=[];
+ EVRE.forEach(function(x){if(t.indexOf(x.s)<0)return;var t2=t.replace(x.re,'$1 ');if(t2===t)return;t=t2;
+  if(keys.indexOf(x.key)<0)keys.push(x.key);if(kinds.indexOf(x.k)<0)kinds.push(x.k);});
+ if(keys.indexOf('f1')>=0&&/(מונקו|monaco|монако)/.test(t)){keys.push('monaco');t=t.replace(/[בל]?(מונקו|monaco|монако)/g,' ');}
+ return {t:t.replace(/\s+/g,' '),keys:keys,kinds:kinds};
+}
+function evHits(e,keys){var n=0;keys.forEach(function(k){if(e.cat===k||e.kw.indexOf(k)>=0)n++;});return n;}
+// טיסה סביב האירוע: מגיעים לפחות יום לפני וחוזרים לפחות יום אחרי
+function evTrip(e,day,q){
+ var far=hours(q.from||'TLV',e.c)>7,end=e.end||day,t0=add(today(),1);
+ if(q.dep&&q.dep<day&&(q.oneway||(q.ret&&q.ret>end))&&!q.evAuto)return {dep:q.dep,ret:q.oneway?null:q.ret};
+ var dep=add(pd(day),-(far?2:1)-(e.tbc?1:0)),long=e.end&&diff(day,e.end)>5;
+ if(dep<t0)dep=t0;
+ var ret=long?add(pd(day),4):add(pd(end),(far?3:e.end?1:2)+(e.tbc?1:0));
+ if(q.nights&&!q.evAuto&&!q.dep){var r2=add(dep,q.nights);if(r2>pd(long?day:end))ret=r2;}
+ return {dep:iso(dep),ret:q.oneway?null:iso(ret)};
+}
+// אירועים שמתאימים לחיפוש, לפי תאריך. רק אירועים שעוד אפשר להגיע אליהם
+function events(q){
+ var kinds=(q.types||[]).filter(isEvType),min=iso(add(today(),2)),keys=q.evk||[],best=0,out=[];
+ EVENTS.forEach(function(e){
+  if(kinds.length&&kinds.indexOf(e.k)<0)return;
+  if(q.evCat&&e.cat!==q.evCat)return;
+  if(e.c===q.from||q.to&&e.c!==q.to)return;
+  if(q.cands&&q.cands.length&&q.cands.indexOf(e.c)<0)return;
+  var d=DEST[e.c];if(q.region&&!(d.r===q.region||(q.region==='eu'&&d.r==='med')))return;
+  if(q.maxH&&hours(q.from||'TLV',e.c)>q.maxH)return;
+  var ds=e.days.filter(function(x){if(x<min)return false;
+   if(q.dep&&!q.evAuto){var to=q.ret||iso(add(pd(q.dep),q.nights||7));return x>=q.dep&&x<=to;}
+   if(q.month)return x.slice(0,7)===q.month||!!(e.end&&e.end.slice(0,7)===q.month);
+   return true;});
+  if(!ds.length)return;
+  var h=keys.length?evHits(e,keys):0;if(keys.length&&!h)return;
+  if(h>best)best=h;out.push({e:e,day:ds[0],days:ds,h:h});
+ });
+ return out.filter(function(x){return x.h===best;}).sort(function(a,b){return a.day<b.day?-1:a.day>b.day?1:a.e.id<b.e.id?-1:1;});
+}
+// אם אין תוצאה מדויקת: מרחיבים בהדרגה ואומרים למשתמש מה הורחב
+function eventsFor(q){
+ var l=events(q);if(l.length)return {list:l,miss:null};
+ function w(o){return events(Object.assign({},q,o));}
+ if(q.to||(q.cands||[]).length||q.region){l=w({dep:null,ret:null,month:null});if(l.length)return {list:l,miss:'date'};
+  l=w({to:null,cands:[],region:null});if(l.length)return {list:l,miss:'city'};
+  l=w({to:null,cands:[],region:null,dep:null,ret:null,month:null});if(l.length)return {list:l,miss:'city'};}
+ l=w({dep:null,ret:null,month:null});if(l.length)return {list:l,miss:'date'};
+ return {list:w({to:null,cands:[],region:null,dep:null,ret:null,month:null,evk:[],evCat:null,maxH:null}),miss:'any'};
+}
+// מה קורה ביעד בתאריכי הטיול, מכל הסוגים
+function eventsIn(c,dep,ret,skip){var min=iso(add(today(),2));return EVENTS.filter(function(e){return e.c===c&&e.id!==skip&&!e.sold;}).map(function(e){return {e:e,days:e.days.filter(function(x){return x>=min&&(e.end?x<=ret&&e.end>=dep:x>=dep&&x<=ret);})};}).filter(function(x){return x.days.length;}).map(function(x){x.day=x.days[0];return x;}).sort(function(a,b){return a.day<b.day?-1:1;});}
+function evURL(e){return e.u||'https://www.google.com/search?q='+encodeURIComponent(e.en+(e.k==='music'?' '+e.v+' '+DEST[e.c].en:'')+' '+e.days[0].slice(0,4)+' official tickets');}
 
 // אתרי סקי בקרבת כל שער (זמן נסיעה משוער מהשדה)
 var SKI={
@@ -1282,7 +1541,7 @@ function validate(q){
  return e;
 }
 function plusMonths(n,now){var t=today(now),d=mk(t.getFullYear(),t.getMonth()+1+n,1);return d.getFullYear()+'-'+pad(d.getMonth()+1);}
-return {AFF:AFF,aff:aff,affOn:affOn,BIKE:BIKE,plusMonths:plusMonths,ORIG:ORIG,place:place,cname:cname,hours:hours,distKm:distKm,price:price,climate:climate,LANGS:LANGS,xlate:xlate,HOTELS:HOTELS,typePool:typePool,mapsURL:mapsURL,bookingURL:bookingURL,SKI:SKI,verdict:verdict,gTfs:gTfs,DEST:DEST,REG:REG,TYPES:TYPES,HOL:HOL,MN:MNAMES,parse:parse,suggest:suggest,PROV:PROV,rank:rank,dates:dates,validate:validate,iso:iso,pd:pd,add:add,diff:diff,today:today,norm:norm};
+return {EVENTS:EVENTS,events:events,eventsFor:eventsFor,eventsIn:eventsIn,evTrip:evTrip,evById:evById,evURL:evURL,isEvType:isEvType,AFF:AFF,aff:aff,affOn:affOn,BIKE:BIKE,plusMonths:plusMonths,ORIG:ORIG,place:place,cname:cname,hours:hours,distKm:distKm,price:price,climate:climate,LANGS:LANGS,xlate:xlate,HOTELS:HOTELS,typePool:typePool,mapsURL:mapsURL,bookingURL:bookingURL,SKI:SKI,verdict:verdict,gTfs:gTfs,DEST:DEST,REG:REG,TYPES:TYPES,HOL:HOL,MN:MNAMES,parse:parse,suggest:suggest,PROV:PROV,rank:rank,dates:dates,validate:validate,iso:iso,pd:pd,add:add,diff:diff,today:today,norm:norm};
 })();
 if(typeof module!=='undefined')module.exports=Maof;
 
@@ -1470,6 +1729,63 @@ how2t:['יעד, תאריכים, מבוגרים, גילאי ילדים ומחלק
 how3:['לוחצים ומשווים','Tap and compare','Cliquez et comparez','Toca y compara','Нажмите и сравните','انقر وقارن','点击比价'],
 how3t:['כל קישור נפתח ישר בתוצאות. משווים מחירים בין האתרים ובוחרים את הטוב ביותר.','Each link opens straight to results. Compare prices across sites and pick the best.','Chaque lien ouvre directement les résultats. Comparez les prix et choisissez.','Cada enlace abre directamente los resultados. Compara precios y elige el mejor.','Каждая ссылка сразу открывает результаты. Сравните цены и выберите лучшее.','كل رابط يفتح النتائج مباشرة. قارن الأسعار واختر الأفضل.','每个链接直达结果页。比较各网站价格，选最好的。'],
 faq:['שאלות נפוצות','FAQ','Questions fréquentes','Preguntas frecuentes','Частые вопросы','أسئلة شائعة','常见问题'],
+t_sport:['ספורט','Sports','Sport','Deporte','Спорт','رياضة','体育赛事'],
+t_music:['הופעות','Concerts','Concerts','Conciertos','Концерты','حفلات موسيقية','演唱会'],
+t_fest:['פסטיבלים ומסיבות','Festivals & parties','Festivals et fêtes','Festivales y fiestas','Фестивали и вечеринки','مهرجانات وحفلات','音乐节与派对'],
+stEvent:['אירוע','Event','Événement','Evento','Событие','الفعالية','活动'],
+evQ_sport:['איזה אירוע ספורט באים לראות?','Which sports event do you want to see?','Quel événement sportif voulez-vous voir ?','¿Qué evento deportivo quieres ver?','Какое спортивное событие хотите увидеть?','أي حدث رياضي تريد أن تحضر؟','想看哪场赛事？'],
+evQ_music:['לאיזו הופעה טסים?','Which concert are you flying to?','Quel concert voulez-vous voir ?','¿A qué concierto vuelas?','На какой концерт летим?','إلى أي حفل تسافر؟','想去看谁的演唱会？'],
+evQ_fest:['לאיזה פסטיבל טסים?','Which festival are you flying to?','Quel festival vous tente ?','¿A qué festival vuelas?','На какой фестиваль летим?','إلى أي مهرجان تسافر؟','想去哪个音乐节？'],
+evS:['בוחרים אירוע, ואנחנו ממלאים לבד את היעד ואת התאריכים.','Pick an event and we fill in the destination and dates for you.','Choisissez un événement : destination et dates se remplissent seules.','Elige un evento y rellenamos destino y fechas.','Выберите событие, а город и даты мы подставим сами.','اختر الفعالية ونحن نملأ الوجهة والتواريخ.','选好活动，我们自动填好目的地和日期。'],
+evAll:['הכול','All','Tout','Todo','Все','الكل','全部'],
+evAnyMonth:['כל התאריכים','Any date','Toutes les dates','Cualquier fecha','Любые даты','كل التواريخ','任意日期'],
+evMissCity:['לא מצאנו אירוע מתאים ב{c} מהיום והלאה. הנה איפה ומתי כן:','We found no matching event in {c} from today on. Here is where and when you can catch one:','Aucun événement correspondant à {c} à partir d’aujourd’hui. Voici où et quand :','No encontramos ningún evento en {c} a partir de hoy. Aquí sí:','В городе {c} подходящих событий пока нет. Вот где и когда они есть:','لم نجد فعالية مناسبة في {c} من اليوم فصاعدًا. إليك أين ومتى:','从今天起在{c}没有找到相符的活动，以下地点和日期有：'],
+evMissDate:['אין אירוע מתאים בתאריכים שביקשתם. הנה התאריכים הקרובים:','No matching event on your dates. Here are the nearest ones:','Aucun événement à vos dates. Voici les plus proches :','No hay eventos en tus fechas. Estas son las más próximas:','На ваши даты ничего нет. Вот ближайшие:','لا توجد فعالية في تواريخك. إليك أقرب المواعيد:','您的日期内没有相符活动，以下是最近的：'],
+evMissAny:['לא מצאנו בדיוק את זה. הנה אירועים אחרים ששווים טיסה:','We couldn’t find exactly that. Here are other events worth flying for:','Pas de résultat exact. Voici d’autres événements :','No encontramos justo eso. Aquí tienes otros eventos:','Точного совпадения нет. Вот другие события:','لم نجد ذلك تحديدًا. إليك فعاليات أخرى:','没有找到完全相符的，以下活动也值得飞一趟：'],
+evGoAnyway:['להמשיך ל{c} בלי אירוע','Continue to {c} without an event','Continuer vers {c} sans événement','Seguir a {c} sin evento','Продолжить: {c}, без события','المتابعة إلى {c} بدون فعالية','不看活动，继续去{c}'],
+evBtn:['למה דווקא האירוע הזה?','Why this event?','Pourquoi cet événement ?','¿Por qué este evento?','Почему это событие?','لماذا هذه الفعالية؟','为什么推荐它？'],
+evDet:['כל הפרטים על האירוע','Event details','Détails de l’événement','Detalles del evento','Подробнее о событии','تفاصيل الفعالية','活动详情'],
+evPick:['טסים לאירוע הזה','Fly to this event','Partir à cet événement','Volar a este evento','Лечу на это событие','سافر إلى هذه الفعالية','就飞去看这个'],
+evWhen:['מתי','When','Quand','Cuándo','Когда','متى','时间'],
+evWhere:['איפה','Where','Où','Dónde','Где','أين','地点'],
+evDrive:['~{t} שעות מהשדה','~{t} h from the airport','~{t} h depuis l’aéroport','~{t} h desde el aeropuerto','~{t} ч от аэропорта','~{t} ساعة من المطار','距机场约 {t} 小时'],
+evFly:['התאריכים שנחפש: {d}. מגיעים לפני האירוע וחוזרים אחריו.','Dates we’ll search: {d}. You arrive before the event and leave after it.','Dates recherchées : {d}. Arrivée avant, retour après l’événement.','Fechas de búsqueda: {d}. Llegas antes y vuelves después.','Даты поиска: {d}. Прилёт до события, вылет после.','تواريخ البحث: {d}. تصل قبل الفعالية وتعود بعدها.','搜索日期：{d}。活动前到达，活动后返回。'],
+evTkt:['אתר רשמי וכרטיסים','Official site & tickets','Site officiel et billets','Web oficial y entradas','Официальный сайт и билеты','الموقع الرسمي والتذاكر','官网与门票'],
+evTktG:['חיפוש כרטיסים רשמיים','Find official tickets','Trouver des billets officiels','Buscar entradas oficiales','Найти официальные билеты','البحث عن تذاكر رسمية','搜索官方门票'],
+evMap:['המקום במפה','Venue on the map','Le lieu sur la carte','Lugar en el mapa','Место на карте','المكان على الخريطة','在地图上查看'],
+evCheck:['חשוב: ודאו שיש כרטיסים לאירוע לפני שמזמינים טיסה.','Important: make sure you can get event tickets before booking a flight.','Important : vérifiez les billets de l’événement avant de réserver le vol.','Importante: asegúrate de tener entradas antes de reservar el vuelo.','Важно: убедитесь, что билеты на событие есть, до покупки авиабилета.','مهم: تأكد من توفر تذاكر الفعالية قبل حجز الرحلة.','重要：订机票前请先确认能买到活动门票。'],
+evTbc:['היום המדויק עוד עשוי לזוז קצת, אז השארנו יום נוסף מכל צד.','The exact day may still shift, so we left a spare day on each side.','Le jour exact peut encore bouger : un jour de marge de chaque côté.','El día exacto aún puede moverse; dejamos un día extra a cada lado.','Точный день ещё может сдвинуться, поэтому мы добавили по дню с каждой стороны.','قد يتغير اليوم قليلًا، لذا تركنا يومًا إضافيًا من كل جهة.','具体日期可能微调，因此前后各多留一天。'],
+evTbcB:['התאריך עשוי לזוז','Date may shift','Date à confirmer','Fecha por confirmar','Дата может сдвинуться','قد يتغير الموعد','日期或有变动'],
+evSold:['הכרטיסים הרשמיים אזלו. נשארה רק מכירה חוזרת.','Official tickets are sold out; only resale is left.','Billets officiels épuisés, revente uniquement.','Entradas oficiales agotadas; solo reventa.','Официальные билеты распроданы, осталась перепродажа.','نفدت التذاكر الرسمية ولم يبق سوى إعادة البيع.','官方门票已售罄，仅剩转售票。'],
+evSoldB:['הכרטיסים אזלו','Sold out','Complet','Agotado','Распродано','نفدت التذاكر','已售罄'],
+evMore:['+{n} מועדים','+{n} dates','+{n} dates','+{n} fechas','ещё {n}','+{n} مواعيد','另有{n}场'],
+evOther:['מועדים נוספים באותה עיר','More dates in this city','Autres dates dans cette ville','Más fechas en esta ciudad','Другие даты в этом городе','مواعيد أخرى في هذه المدينة','同城其他场次'],
+evAlso:['מה עוד קורה ב{c} בתאריכים שלכם','Also on in {c} on your dates','Aussi à {c} à vos dates','También en {c} en tus fechas','Что ещё в городе {c} в ваши даты','ما يحدث أيضًا في {c} في تواريخك','您出行期间{c}还有'],
+evOut:['שימו לב: {e} לא נופל בתוך תאריכי הטיסה שבחרתם.','Note: {e} falls outside your flight dates.','Attention : {e} est en dehors de vos dates.','Ojo: {e} queda fuera de tus fechas.','Внимание: {e} не попадает в ваши даты.','انتبه: {e} خارج تواريخ رحلتك.','注意：{e}不在您的行程日期内。'],
+evYours:['האירוע שלכם','Your event','Votre événement','Tu evento','Ваше событие','فعاليتك','您的活动'],
+ec_nba:['NBA','NBA','NBA','NBA','НБА','NBA','NBA'],
+ec_ucl:['ליגת האלופות','Champions League','Ligue des champions','Champions League','Лига чемпионов','دوري الأبطال','欧冠'],
+ec_foot:['כדורגל','Football','Football','Fútbol','Футбол','كرة القدم','足球'],
+ec_euro:['יורוליג','EuroLeague','EuroLeague','Euroliga','Евролига','يوروليغ','欧洲篮球联赛'],
+ec_f1:['פורמולה 1','Formula 1','Formule 1','Fórmula 1','Формула 1','فورمولا 1','F1'],
+ec_ten:['טניס','Tennis','Tennis','Tenis','Теннис','تنس','网球'],
+ec_edm:['אלקטרוני','EDM','Électro','Electrónica','Электроника','إلكترونية','电音'],
+ec_techno:['טכנו','Techno','Techno','Techno','Техно','تكنو','Techno'],
+ec_pop:['רוק ופופ','Rock & pop','Rock et pop','Rock y pop','Рок и поп','روك وبوب','摇滚与流行'],
+ec_street:['קרנבלים ורחוב','Carnivals & street','Carnavals et rue','Carnavales y calle','Карнавалы','كرنفالات','狂欢节'],
+ew_nba:['משחק ליגה רגילה באולם מלא. מגיעים, רואים NBA מקרוב וממשיכים לטייל בעיר.','A regular-season game in a packed arena: see the NBA up close, then enjoy the city.','Un match de saison régulière dans une salle pleine, puis la ville à découvrir.','Un partido de temporada regular en un pabellón lleno, y luego la ciudad.','Матч регулярного чемпионата в полном зале, а потом прогулки по городу.','مباراة في الموسم المنتظم وسط قاعة ممتلئة، ثم الاستمتاع بالمدينة.','常规赛现场观战，看完再逛城市。'],
+ew_avdija:['דני אבדיה מגיע לכאן עם פורטלנד. הזדמנות לראות את הישראלי הבולט ב־NBA מקרוב ולשלב טיול בעיר.','Deni Avdija comes to town with Portland: see Israel’s NBA star up close and enjoy the city.','Deni Avdija joue ici avec Portland : voir la star israélienne de la NBA de près.','Deni Avdija juega aquí con Portland: la estrella israelí de la NBA, de cerca.','Дени Авдия приезжает сюда с «Портлендом»: увидеть израильскую звезду НБА вблизи.','ديني أفديا يلعب هنا مع بورتلاند: فرصة لمشاهدته عن قرب.','阿夫迪亚随波特兰开拓者来此客场作战，近距离看球再逛城市。'],
+ew_clasico:['היריבות הגדולה בכדורגל, בסנטיאגו ברנבאו ובישורת האחרונה של העונה.','Football’s greatest rivalry, at the Bernabéu in the season’s final stretch.','La plus grande rivalité du football, au Bernabéu, en fin de saison.','La mayor rivalidad del fútbol, en el Bernabéu y en la recta final.','Главное противостояние футбола на «Бернабеу» в конце сезона.','أكبر منافسة في كرة القدم، في البرنابيو وفي نهاية الموسم.','足坛最大宿敌之战，赛季冲刺阶段在伯纳乌上演。'],
+ew_ucl:['ערב ליגת אלופות באצטדיון: ההמנון, האורות והקהל המקומי. אחת החוויות הגדולות בכדורגל.','A Champions League night: the anthem, the lights and the home crowd. Football at its best.','Une soirée de Ligue des champions : l’hymne, les lumières, le public. Le grand frisson.','Una noche de Champions: el himno, las luces y la afición local.','Вечер Лиги чемпионов: гимн, прожекторы и домашние трибуны.','ليلة أبطال: النشيد والأضواء والجمهور المحلي.','欧冠之夜：主题曲、灯光与主场球迷，足球最美的体验。'],
+ew_foot:['אחד המשחקים הגדולים של העונה, עם יריבות ואווירה שמרגישים בכל העיר.','One of the biggest games of the season, with a rivalry you feel all over town.','L’un des plus grands matchs de la saison, une rivalité qui se vit dans toute la ville.','Uno de los grandes partidos de la temporada, con una rivalidad que se vive en toda la ciudad.','Один из главных матчей сезона: соперничество чувствует весь город.','من أكبر مباريات الموسم، بأجواء تشعر بها في كل المدينة.','赛季焦点大战，整座城市都能感受到的对决气氛。'],
+ew_euro:['ארבע הקבוצות הטובות באירופה בסוף שבוע אחד: חצאי גמר וגמר באותו אולם.','Europe’s four best teams in one weekend: semi-finals and final in the same arena.','Les quatre meilleures équipes d’Europe en un week-end, demi-finales et finale.','Los cuatro mejores equipos de Europa en un fin de semana: semifinales y final.','Четыре лучшие команды Европы за один уикенд: полуфиналы и финал.','أفضل أربعة فرق في أوروبا في عطلة واحدة: نصف النهائي والنهائي.','欧洲四强齐聚一个周末：半决赛与决赛同馆进行。'],
+ew_f1:['שלושה ימים של אימונים, דירוג ומירוץ. המלונות מתמלאים מוקדם, אז כדאי להזמין בזמן.','Three days of practice, qualifying and the race. Hotels fill early, so book in time.','Trois jours d’essais, qualifications et course. Les hôtels se remplissent vite.','Tres días de libres, clasificación y carrera. Los hoteles se llenan pronto.','Три дня: практика, квалификация и гонка. Отели заполняются рано.','ثلاثة أيام من التجارب والتأهيل والسباق. الفنادق تمتلئ مبكرًا.','三天练习赛、排位赛和正赛，酒店很早订满，请提早预订。'],
+ew_ten:['טורניר גראנד סלאם: השחקנים הטובים בעולם, וקל לשלב עם חופשה בעיר.','A Grand Slam: the world’s best players, easy to combine with a city break.','Un Grand Chelem : les meilleurs du monde, à combiner avec un séjour en ville.','Un Grand Slam: los mejores del mundo, fácil de combinar con la ciudad.','Турнир Большого шлема: лучшие игроки мира и отдых в городе.','بطولة غراند سلام: أفضل لاعبي العالم مع عطلة في المدينة.','大满贯赛事：世界顶尖球员，轻松搭配城市度假。'],
+ew_music:['הופעה גדולה בסיבוב ההופעות של 2027, בעיר שקל לבנות סביבה סוף שבוע.','A big show on the 2027 tour, in a city that makes an easy long weekend.','Un grand concert de la tournée 2027, dans une ville idéale pour un long week-end.','Un gran concierto de la gira 2027, en una ciudad ideal para una escapada.','Большой концерт тура 2027 года в городе, удобном для поездки на выходные.','حفل كبير ضمن جولة 2027 في مدينة مناسبة لعطلة قصيرة.','2027巡演重磅一站，城市也适合周末小假期。'],
+ew_edm:['מהאירועים הגדולים בעולם במוזיקה אלקטרונית: במות ענק והדיג׳יים המובילים.','One of the world’s big electronic events: giant stages and leading DJs.','L’un des grands rendez-vous électro au monde : scènes géantes et DJ de premier plan.','Uno de los grandes eventos de electrónica: escenarios gigantes y DJ de primera.','Одно из главных электронных событий мира: гигантские сцены и ведущие диджеи.','من أكبر فعاليات الموسيقى الإلكترونية: مسارح ضخمة وأشهر الدي جي.','全球顶级电音盛会：巨型舞台与一线DJ。'],
+ew_techno:['יעד קבוע לחובבי טכנו והאוס, עם שמות חזקים וסאונד רציני.','A fixture for techno and house fans, with strong names and serious sound.','Un rendez-vous pour les amateurs de techno et house.','Cita fija para los amantes del techno y el house.','Место притяжения для любителей техно и хауса.','موعد ثابت لعشاق التكنو والهاوس.','Techno与House乐迷的必到之选，阵容强、音响好。'],
+ew_pop:['כמה ימים של הופעות על במות רבות, במחיר של כרטיס אחד.','Several days of live acts on many stages, all on one ticket.','Plusieurs jours de concerts sur de nombreuses scènes avec un seul billet.','Varios días de conciertos en muchos escenarios con una sola entrada.','Несколько дней выступлений на многих сценах по одному билету.','عدة أيام من العروض على مسارح كثيرة بتذكرة واحدة.','一张门票，多天多舞台现场演出。'],
+ew_street:['כל העיר חוגגת בחוץ. רוב האירועים ברחוב, אז הדבר הדחוף להזמין הוא מלון.','The whole city celebrates outdoors. Most of it is on the street, so book the hotel first.','Toute la ville fait la fête dehors. Réservez surtout l’hôtel.','Toda la ciudad celebra en la calle. Lo urgente es reservar el hotel.','Весь город празднует на улицах. Главное: заранее забронировать отель.','المدينة كلها تحتفل في الخارج، والأهم حجز الفندق مبكرًا.','全城户外狂欢，最要紧的是先订好酒店。'],
 q1:['האם Flyvo מוכרת כרטיסים?','Does Flyvo sell tickets?','Flyvo vend-il des billets ?','¿Flyvo vende billetes?','Flyvo продаёт билеты?','هل تبيع Flyvo التذاكر؟','Flyvo 卖机票吗？'],
 a1:['לא. אנחנו מבינים מה אתם מחפשים ופותחים חיפוש מוכן באתרי ההשוואה. ההזמנה והתשלום נעשים שם.','No. We understand what you want and open a ready search on comparison sites; you book and pay there.','Non. Nous ouvrons une recherche prête sur les comparateurs ; vous réservez là-bas.','No. Abrimos una búsqueda lista en los comparadores; reservas allí.','Нет. Мы открываем готовый поиск на сайтах сравнения, бронирование — там.','لا. نفتح بحثاً جاهزاً في مواقع المقارنة والحجز يتم هناك.','不卖。我们在比价网站打开现成搜索，你在那里预订付款。'],
 q2:['איך מחושב המחיר המשוער?','How is the price estimated?','Comment le prix est-il estimé ?','¿Cómo se estima el precio?','Как считается оценка цены?','كيف يُقدّر السعر؟','预估价格怎么算？'],
@@ -1533,9 +1849,12 @@ const ICON={
  fe:'<path d="M6 18h36M10 18l2-6h24l2 6M12 18v22M36 18v22M8 26h32M18 26v14M30 26v14M4 40h40" stroke="currentColor" stroke-width="3" fill="none" stroke-linejoin="round"/>',
  romantic:'<path d="M24 41S6 29 6 17a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 12-18 24-18 24z" fill="currentColor"/>',
  bike:'<circle cx="11" cy="32" r="8" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="37" cy="32" r="8" fill="none" stroke="currentColor" stroke-width="3"/><path d="M11 32l8-14h12l6 14M19 18l5 14h7M29 12h5" stroke="currentColor" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>',
+ sport:'<circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 6v36M6 24h36M11 11c8 7 8 19 0 26M37 11c-8 7-8 19 0 26" stroke="currentColor" stroke-width="3" fill="none"/>',
+ music:'<path d="M18 36V10l22-4v26" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linejoin="round"/><circle cx="13" cy="36" r="6" fill="currentColor"/><circle cx="35" cy="32" r="6" fill="currentColor"/>',
+ fest:'<path d="M24 5 5 40h38z" fill="currentColor"/><path d="M24 20l-6 20h12z" fill="var(--tc)"/><path d="M24 5V1M24 1l7 2-7 2" stroke="currentColor" stroke-width="2.5" fill="currentColor"/>',
  any:'<circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="3"/><path d="M30 18l-4 10-10 4 4-10z" fill="currentColor"/>'
 };
-const TILES=[['beach','#3F8F86'],['ski','#5b7fb5'],['bike','#5f8a45'],['city','#d9603f'],['safari','#b07d3c'],['usa','#4f5f86'],['fe','#9d5e86'],['romantic','#c25f6e'],['any','#2E2238']];
+const TILES=[['beach','#3F8F86'],['ski','#5b7fb5'],['bike','#5f8a45'],['city','#d9603f'],['safari','#b07d3c'],['usa','#4f5f86'],['fe','#9d5e86'],['romantic','#c25f6e'],['sport','#c2572b'],['music','#7a4fc0'],['fest','#c2387a'],['any','#2E2238']];
 let S=null;
 const PCOL={sky:'#2f6fd6',gf:'#2f8f5b',kayak:'#e06a2c',momo:'#7a4fc0',exp:'#1f4f8a',avia:'#c2387a'};
 
@@ -1563,7 +1882,7 @@ function defOrigin(){if(L==='he')return 'TLV';const tz=(Intl.DateTimeFormat().re
 function start(r,typeKey){S=r;S.lang=L;S.typeKey=typeKey||null;
  if(!r._fromSet&&r.from==='TLV'&&!/(תל אביב|tel aviv|נתבג|ישראל)/i.test(r._raw||''))S.from=defOrigin();
  if(S.adults==null){S.adults=2;S.askPax=true;}
- S.askKids=S.kidsAgeUnknown>0;S.showAll=false;
+ S.askKids=S.kidsAgeUnknown>0;S.showAll=false;evInit();
  HIST=[];document.body.classList.add('inplan');$('#plan').classList.remove('hid');renderPlan();
  setTimeout(()=>window.scrollTo(0,0),30);}
 let HIST=[];
@@ -1579,19 +1898,21 @@ $('#advBtn').addEventListener('click',()=>{const r=M.parse('');r.adults=2;start(
 // ---------- סיכום עליון
 function whenTxt(){if(S.dep)return fmt(S.dep)+(S.ret?' – '+fmt(S.ret):' · '+t('oneway'));if(S.month)return ymName(S.month)+' · '+S.nights+' '+t('nights');return null;}
 function whoTxt(){let s=S.adults+' '+t('adults');if(S.kids.length)s+=' + '+S.kids.length+' '+t('kids').split(' ')[0];if(S.infants)s+=' + '+S.infants+' '+t('infants').split(' ')[0];return s;}
-function whereTxt(){if(S.to)return cn(S.to);if(S.anywhere)return t('anywhere');if(S.typeKey)return t('t_'+S.typeKey);if(S.types.length)return t('t_'+S.types[0]);if(S.cands.length)return S.cands.slice(0,3).map(cn).join(' / ');return '…';}
+function whereTxt(){if(S.ev)return cn(S.to)+' · '+evN(M.evById(S.ev));if(S.to)return cn(S.to);if(S.anywhere)return t('anywhere');if(S.typeKey)return t('t_'+S.typeKey);if(S.types.length)return t('t_'+S.types[0]);if(S.cands.length)return S.cands.slice(0,3).map(cn).join(' / ');return '…';}
 function renderSum(){const w=whenTxt();
  $('#sumt').innerHTML=`${esc(cn(S.from))} ${arrow()} ${esc(whereTxt())}<small>${esc(w||t('notSet'))} · ${esc(whoTxt())}${S.cabin!=='economy'?' · '+esc(t('c_'+S.cabin)):''}${S.bags?' · 23kg':''}</small>`;}
 
 // ---------- גוף התכנון
-function stepOf(){if(!S.dep&&!S.month)return 0;if(S.askPax||S.askKids)return 1;if(!S.to&&!S.anywhere)return 2;return 3;}
-function renderProg(cur){const lb=[t('stWhen'),t('stWho'),t('stWhere'),t('stGo')];
+function stepOf(){if(evOn())return S.ev?((S.askPax||S.askKids)?1:3):2;if(!S.dep&&!S.month)return 0;if(S.askPax||S.askKids)return 1;if(!S.to&&!S.anywhere)return 2;return 3;}
+function renderProg(cur){let lb=[t('stWhen'),t('stWho'),t('stWhere'),t('stGo')];
+ if(evOn()){lb=[t('stEvent'),t('stWho'),t('stGo')];cur=cur===2?0:cur===1?1:2;}
  $('#prog').innerHTML=`<div class="prog"><button type="button" class="back" id="backBtn">${L==='he'||L==='ar'?'→':'←'} ${esc(t('back'))}</button><div class="dots">${lb.map((x,i)=>`<i class="${i<cur?'done':i===cur?'cur':''}">${esc(x)}</i>`).join('')}</div></div>`;}
-function renderPlan(){S.lang=L;renderSum();const o=[],cur=stepOf();renderProg(cur);
+function renderPlan(){S.lang=L;evSync();renderSum();const o=[],cur=stepOf();renderProg(cur);
  if(cur===0){o.push(`<h2 class="qh">${esc(t('whenQ'))}</h2><div class="qs">${esc(t('whenS'))}</div><div class="bigc" data-q="when">${quickWhen()}</div>`);}
  else if(cur===1){o.push(`<h2 class="qh">${esc(S.askPax?t('whoQ'):t('kidAge'))}</h2>`);
   if(S.askPax)o.push(`<div class="bigc">${[[1,0,t('pSolo')],[2,0,t('pCouple')],[2,1,t('pC1')],[2,2,t('pC2')]].map(x=>`<button type="button" data-pre="${x[0]},${x[1]}"${S.adults===x[0]&&S.kids.length===x[1]&&!S.infants?' class="on"':''}>${esc(x[2])}</button>`).join('')}</div><div class="sub2">${esc(t('pExact'))}</div>`);
   o.push((S.askPax?paxHTML():agesHTML())+warns()+`<button type="button" class="cont" data-pax-done="1">${esc(t('cont'))} ${arrow()}</button>`);}
+ else if(cur===2&&evOn())evPicker(o);
  else if(cur===2){
   const n=S.showAll?12:5,sug=M.suggest(S,S.cands.length||12);
   const title=S.cands.length?t('sugCands'):(S.types.length||S.region)?t('sugType'):t('sugIdeas');
@@ -1620,6 +1941,9 @@ function destCard(x){const d=x.d,h=M.hours(S.from,d.c);
  <div class="pp">${esc(t('fromPP',{p:ppFrom(d.c)}))} <small>(${esc(t('estimate'))})</small></div>${extra}
  <button type="button" class="pick" data-pick="${d.c}">${esc(t('pickD',{c:cn(d.c)}))} ${arrow()}</button></div>`;}
 function results(o){
+  if(S.ev){const e=M.evById(S.ev),inR=e.end?(S.dep<=e.end&&(!S.ret||S.ret>=S.evDay)):(S.dep<=S.evDay&&(!S.ret||S.ret>=S.evDay));
+  if(!inR)o.push(`<div class="warn">${esc(t('evOut',{e:evN(e)}))}</div>`);
+  o.push(`<div class="tz evt"><small>${esc(t('evYours'))}</small><h3>${esc(evN(e))}</h3>${evBadges(e,S.evDay,e.days)}<p>${esc(evWhy(e))}</p><p class="n">${esc(t('evCheck'))}</p><button type="button" class="sec" data-ev="${esc(e.id)}">${esc(t('evDet'))} ${arrow()}</button></div>`);}
  if(S.dep||S.month){
  const list=M.rank(S),top=list[0];
  const sum=[S.to?cn(S.from)+' '+arrow()+' '+cn(S.to):t('anywhere'),whenTxt(),whoTxt()].filter(Boolean).join(' · ');
@@ -1637,12 +1961,61 @@ function results(o){
   if(v){vh=`<div class="v v-${v.lvl}"><h3><span class="ico">${v.lvl==='good'?'✓':v.lvl==='ok'?'~':'!'}</span>${esc(t('v_'+v.lvl))}</h3><p>${esc(tempTxt({m:mon(v.mo),c:cn(S.to),lo:v.lo,hi:v.hi}))} ${esc(t('w_'+v.why))}</p>${v.lvl!=='good'&&v.best.length?`<p class="n">${esc(t('bestM',{m:v.best.map(mon).join(', ')}))}</p>`:''}${v.notes.map(n=>`<p class="n">${esc(t('n_'+n))}</p>`).join('')}</div>`;}
   const pc=p?`<div class="v price"><h3>${esc(t('priceT'))}</h3><span class="big">${usd(p.lo)}–${usd(p.hi)}</span><p>${esc(S.oneway?t('oneway'):t('priceRT'))}${S.bags?' · '+esc(t('priceBag')):''}</p><p class="n">${esc(t('priceN'))}</p></div>`:'';
   o.push(`<div class="vcard">${vh||''}${pc}</div>`);
-  o.push(teaser());
+  if(!S.ev)o.push(teaser());
+  const dd=M.dates(S),also=dd.dep?M.eventsIn(S.to,dd.dep,dd.ret||M.iso(M.add(M.pd(dd.dep),S.nights||7)),S.ev).slice(0,4):[];
+  if(also.length)o.push(`<div class="tz"><h3>${esc(t('evAlso',{c:cn(S.to)}))}</h3>${also.map(x=>`<div class="al"><span><b>${esc(evN(x.e))}</b><small>${esc(evDates(x.e,x.day))}</small></span><button type="button" class="lk" data-ev="${esc(x.e.id)}">${esc(t('evDet'))}</button></div>`).join('')}</div>`);
  }
  o.push(`<div class="tools">${S.to?`<button type="button" class="sec" data-change="1">${esc(t('changeDest'))}</button>`:''}<button type="button" class="sec" data-copy="1">${esc(t('copyAll'))}</button></div>`);
 }
 
 
+// ---------- אירועים: ספורט, הופעות, פסטיבלים
+function evOn(){return !!S&&S.types.some(M.isEvType);}
+function evKind(){return S.types.find(M.isEvType);}
+const isoT=x=>(RTL[L]?'\u2067':'\u2066')+x+'\u2069';
+const evN=e=>L==='he'?e.he:e.en;
+const evWhy=e=>e.note&&(L==='he'||L==='en')?e.note[L==='he'?0:1]:e.kw.includes('avdija')?t('ew_avdija'):e.kw.includes('clasico')?t('ew_clasico'):t(e.k==='music'?'ew_music':'ew_'+e.cat);
+function evDates(e,day){return e.end?fmt(day)+' – '+fmt(e.end):fmt(day);}
+function catN(c){if(I18N['ec_'+c])return t('ec_'+c);const e=M.EVENTS.find(x=>x.cat===c);return e?evN(e):c;}
+function evAttach(id,day){const e=M.evById(id);if(!e)return;const tr=M.evTrip(e,day,S);
+ S.ev=id;S.evDay=day;S.to=e.c;S.anywhere=false;S.cands=[];S.dep=tr.dep;S.ret=tr.ret;S.month=null;S.evAuto=true;S.nights=tr.ret?M.diff(tr.dep,tr.ret):S.nights;S.holiday=null;}
+// חיפוש טקסט שמוביל לאירוע אחד בלבד: מצרפים אותו מיד
+function evInit(){S.evk=S.evk||[];if(!evOn())return;const r=M.eventsFor(S);
+ S.evMiss=r.miss;S.evWant=S.to;
+ if(!r.miss&&r.list.length===1&&(S.evk.length||S.to))evAttach(r.list[0].e.id,r.list[0].day);}
+function evSync(){if(S.ev&&S.to!==M.evById(S.ev).c){S.ev=null;S.evAuto=false;S.types=S.types.filter(x=>!M.isEvType(x));}}
+function evBadges(e,day,days){const n=days.filter(d=>d>=day).length-1;
+ return `<div class="bdg"><span class="b good">${isoT(esc(evDates(e,day)))}</span>${n>0?`<span class="b">${esc(t('evMore',{n:String(n)}))}</span>`:''}<span class="b">${esc(t('evDrive',{t:e.dr}))}</span>${e.tbc?`<span class="b ok">${esc(t('evTbcB'))}</span>`:''}${e.sold?`<span class="b bad">${esc(t('evSoldB'))}</span>`:''}</div>`;}
+function evCard(x){const e=x.e,tr=M.evTrip(e,x.day,S),p=M.price(Object.assign({},S,{adults:1,kids:[],infants:0,bags:false,dep:tr.dep,ret:tr.ret,month:null}),e.c);
+ return `<div class="dc" data-pev="${esc(e.id+'|'+x.day)}"><h3>${esc(evN(e))}</h3><div class="meta">${esc(cn(e.c))}, ${esc(country(M.DEST[e.c].iso))} · ${esc(e.v)} · ${esc(t('hrs',{h:String(M.hours(S.from,e.c))}))}</div>
+ ${evBadges(e,x.day,x.days)}<div class="meta">${esc(evWhy(e))}</div>
+ <div class="pp">${esc(t('fromPP',{p:usd(p.lo)}))} <small>(${esc(t('estimate'))})</small></div><button type="button" class="lk" data-ev="${esc(e.id)}">${esc(t('evBtn'))}</button>
+ <button type="button" class="pick" data-pev="${esc(e.id+'|'+x.day)}">${esc(t('evPick'))} ${arrow()}</button></div>`;}
+function evPicker(o){const k=evKind(),r=M.eventsFor(S);
+ // רשימת המסננים תמיד מכל האירועים מהסוג הזה
+ const all=M.events({types:S.types.filter(M.isEvType),from:S.from}),cats=[...new Set(all.map(x=>x.e.cat))],mons=[...new Set(all.map(x=>x.day.slice(0,7)))].sort();
+ o.push(`<h2 class="qh">${esc(t('evQ_'+k))}</h2><div class="qs">${esc(t('evS'))}</div>`);
+ o.push(`<div class="evf"><div class="chips"><button type="button" data-cat=""${!S.evCat&&!S.evk.length?' class="on"':''}>${esc(t('evAll'))}</button>${cats.map(c=>`<button type="button" data-cat="${esc(c)}"${S.evCat===c?' class="on"':''}>${esc(catN(c))}</button>`).join('')}</div><select id="evMon" aria-label="${esc(t('evWhen'))}"><option value="">${esc(t('evAnyMonth'))}</option>${mons.map(m=>`<option value="${m}"${S.month===m?' selected':''}>${esc(ymName(m))}</option>`).join('')}</select></div>`);
+ if(r.miss)o.push(`<div class="warn soft">${esc(r.miss==='city'&&S.to?t('evMissCity',{c:cn(S.to)}):r.miss==='date'?t('evMissDate'):t('evMissAny'))}</div>`);
+ // במסך הראשון: אחד מכל קטגוריה, כדי שלא יופיעו רק משחקים מאותו סוג
+ let l=r.list,n=6;
+ if(!S.showAll&&l.length>n){const seen={},first=[],rest=[];l.forEach(x=>{if(seen[x.e.cat])rest.push(x);else{seen[x.e.cat]=1;first.push(x);}});l=first.concat(rest).slice(0,n).sort((a,b)=>a.day<b.day?-1:1);}
+ o.push(`<div class="dests">${l.map(evCard).join('')}</div>`);
+ const tl=[];if(l.length<r.list.length)tl.push(`<button type="button" class="sec" data-more="1">${esc(t('more'))} (${r.list.length-l.length})</button>`);
+ if(S.to)tl.push(`<button type="button" class="sec" data-noev="1">${esc(t('evGoAnyway',{c:cn(S.to)}))}</button>`);
+ if(tl.length)o.push(`<div class="tools">${tl.join('')}</div>`);}
+function openEv(id){const e=M.evById(id);if(!e)return;const min=M.iso(M.add(M.today(),2)),ds=e.days.filter(d=>d>=min),day=S.ev===id&&S.evDay?S.evDay:(M.events(Object.assign({},S,{types:[e.k],to:null,evk:[],evCat:null})).find(x=>x.e.id===id)||{day:ds[0]||e.days[0]}).day;
+ const tr=S.ev===id?{dep:S.dep,ret:S.ret}:M.evTrip(e,day,S),others=ds.filter(d=>d!==day);
+ const near=M.eventsIn(e.c,tr.dep,tr.ret||tr.dep,id).slice(0,3);
+ const row=(a,b)=>`<div class="er"><span>${esc(a)}</span><b>${b}</b></div>`;
+ infoOpen(`<h3>${esc(evN(e))}</h3><div class="s2">${esc(cn(e.c))}, ${esc(country(M.DEST[e.c].iso))}</div><p class="ew">${esc(evWhy(e))}</p>
+ ${row(t('evWhen'),isoT(esc(evDates(e,day))))}${row(t('evWhere'),'<bdi>'+esc(e.v)+'</bdi><em>'+esc(t('evDrive',{t:e.dr}))+'</em>')}
+ <p class="ef">✈ ${esc(t('evFly',{d:isoT(fmt(tr.dep)+(tr.ret?' – '+fmt(tr.ret):''))}))}</p>${e.tbc?`<p class="n">${esc(t('evTbc'))}</p>`:''}${e.sold?`<p class="n">${esc(t('evSold'))}</p>`:''}
+ <div class="evl"><a href="${esc(M.evURL(e))}" target="_blank" rel="noopener">${esc(t(e.u?'evTkt':'evTktG'))} ${arrow()}</a><a href="${esc(M.mapsURL(e.v+(e.v.includes(M.DEST[e.c].en)?'':', '+(e.v.includes(',')?'':M.DEST[e.c].en))))}" target="_blank" rel="noopener">${esc(t('evMap'))} ${arrow()}</a></div>
+ ${others.length?`<p class="n">${esc(t('evOther'))}</p><div class="chips">${others.map(d=>`<button type="button" data-pev="${esc(id+'|'+d)}">${isoT(esc(fmt(d)))}</button>`).join('')}</div>`:''}
+ ${near.length?`<p class="n">${esc(t('evAlso',{c:cn(e.c)}))}</p>${near.map(x=>`<div class="er"><span>${isoT(esc(evDates(x.e,x.day)))}</span><b>${esc(evN(x.e))}</b></div>`).join('')}`:''}
+ <p class="n">${esc(t('evCheck'))}</p>${S.ev===id?'':`<button type="button" class="pick" data-pev="${esc(id+'|'+day)}">${esc(t('evPick'))} ${arrow()}</button>`}`);}
+function pickEv(v){const [id,day]=v.split('|');push();if(!evOn())S.types=[M.evById(id).k];evAttach(id,day);$('#info').classList.add('hid');renderPlan();window.scrollTo(0,0);}
 // המלצות באתר היעד – כרטיס בתוך הדף במקום חלון קופץ
 function teaser(){const c=S.to;let ttl,names,btn,at;
  if(S.types.includes('bike')&&M.BIKE[c]){ttl=t('bikeT',{c:cn(c)});names=M.BIKE[c].r.map(r=>L==='he'?r[0]:r[2].replace(/ (mountain bike|cycling|bike trails|bike tour)$/i,''));btn=t('bikeBtn');at='data-bike';}
@@ -1671,13 +2044,17 @@ $('#planIn').addEventListener('click',e=>{
  const sk=e.target.closest('[data-ski]');if(sk){openSki(sk.dataset.ski);return;}
  const ht=e.target.closest('[data-hot]');if(ht){openHot(ht.dataset.hot);return;}
  const bk=e.target.closest('[data-bike]');if(bk){openBike(bk.dataset.bike);return;}
+ const ei=e.target.closest('[data-ev]');if(ei){openEv(ei.dataset.ev);return;}
+ const pe=e.target.closest('[data-pev]');if(pe){pickEv(pe.dataset.pev);return;}
+ const ct=e.target.closest('[data-cat]');if(ct){S.evCat=ct.dataset.cat||null;S.evk=[];S.showAll=!!S.evCat;if(!S.evCat){S.to=null;S.cands=[];S.region=null;S.maxH=null;S.month=null;if(!S.evAuto){S.dep=S.ret=null;}}renderPlan();return;}
+ if(e.target.closest('[data-noev]')){push();S.types=S.types.filter(x=>!M.isEvType(x));S.typeKey=null;renderPlan();window.scrollTo(0,0);return;}
  const p=e.target.closest('[data-pick]');if(p){push();S.to=p.dataset.pick;S.anywhere=false;renderPlan();window.scrollTo(0,0);return;}
  if(e.target.closest('[data-more]')){S.showAll=true;renderPlan();return;}
- if(e.target.closest('[data-change]')){push();S.to=null;renderPlan();window.scrollTo(0,0);return;}
+ if(e.target.closest('[data-change]')){push();S.to=null;if(S.ev){S.ev=null;if(S.evAuto){S.dep=S.ret=null;S.nights=null;S.evAuto=false;}S.evk=[];}renderPlan();window.scrollTo(0,0);return;}
  const c=e.target.closest('[data-copy]');if(c){const txt=M.rank(S).map(p=>p.name+': '+p.url(S)).join('\n');
   try{navigator.clipboard.writeText(txt).then(()=>{c.textContent=t('copied');},()=>{});}catch(x){}}
 });
-$('#planIn').addEventListener('change',e=>{if(e.target.dataset.age!=null){S.kids[+e.target.dataset.age]=+e.target.value;S.kidsAgeUnknown=0;renderSum();rerenderResultsOnly();}});
+$('#planIn').addEventListener('change',e=>{if(e.target.id==='evMon'){S.month=e.target.value||null;S.dep=S.ret=null;S.evAuto=false;S.showAll=false;renderPlan();return;}if(e.target.dataset.age!=null){S.kids[+e.target.dataset.age]=+e.target.value;S.kidsAgeUnknown=0;renderSum();rerenderResultsOnly();}});
 function rerenderResultsOnly(){const keep=S.askKids;renderPlan();S.askKids=keep;}
 function step(k,d){if(k==='adults')S.adults=Math.max(1,Math.min(9,S.adults+d));
  if(k==='kids'){if(d>0&&S.kids.length<8){S.kids.push(8);S.kidsAgeUnknown++;S.askKids=true;}else if(d<0&&S.kids.length){S.kids.pop();S.kidsAgeUnknown=Math.max(0,S.kidsAgeUnknown-1);}}
@@ -1710,6 +2087,7 @@ $('#sheet').addEventListener('change',e=>{const id=e.target.id,v=e.target.value;
  if(e.target.dataset.age!=null){S.kids[+e.target.dataset.age]=+v;S.kidsAgeUnknown=0;S.askKids=false;}
  if(id==='eFrom')S.from=v;
  if(id==='eTo'){if(v==='ANY'){S.to=null;S.anywhere=true;}else{S.to=v||null;S.anywhere=false;}}
+ if(id==='eDep'||id==='eRet'||id==='eMon')S.evAuto=false;
  if(id==='eDep'){S.dep=v||null;if(S.dep&&!S.oneway&&(!S.ret||S.ret<=S.dep))S.ret=M.iso(M.add(M.pd(S.dep),S.nights||7));}
  if(id==='eRet')S.ret=v||null;
  if(S.dep&&S.ret)S.nights=M.diff(S.dep,S.ret);
@@ -1729,7 +2107,7 @@ function openHot(c){const H=M.HOTELS[c];if(!H)return;
 function openBike(c){const B=M.BIKE[c];if(!B)return;
  infoOpen(`<h3>${esc(t('bikeT',{c:cn(c)}))}</h3><div class="s2">${esc(t('bikeS'))}</div>${B.r.map(r=>`<div class="ri"><b>${esc(L==='he'?r[0]:r[2].replace(/ (mountain bike|cycling|bike trails|bike tour)$/i,''))}</b><em>~${esc(r[1])}</em><div class="tg"><span class="b ${r[3].includes(M.verdict(c,Object.assign({},S,{types:['bike']}))?.mo)?'good':''}">${esc(t('openM',{m:r[3].map(m=>mon(m).slice(0,L==='zh'?3:4)).join(' · ')}))}</span>${r[4].map(x=>`<span class="b">${esc(tag(x))}</span>`).join('')}</div><a href="${esc(M.mapsURL(r[2]))}" target="_blank" rel="noopener" data-q="${esc(r[2])}">${esc(t('rating'))} ${arrow()}</a></div>`).join('')}`);}
 function autoInfo(){if(!S||!S.to)return;if(S.types.includes('bike')&&M.BIKE[S.to])openBike(S.to);else if(S.types.includes('ski')&&M.SKI[S.to])openSki(S.to);else if(S.types.includes('beach')&&M.HOTELS[S.to])openHot(S.to);}
-$('#info').addEventListener('click',e=>{if(e.target.id==='info'||e.target.id==='iX')$('#info').classList.add('hid');});
+$('#info').addEventListener('click',e=>{const pe=e.target.closest('[data-pev]');if(pe){pickEv(pe.dataset.pev);return;}if(e.target.id==='info'||e.target.id==='iX')$('#info').classList.add('hid');});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#info').classList.add('hid');$('#sheet').classList.add('hid');}});
 // דירוג כוכבים חי מגוגל (רק כשמוגדר GKEY; הנתון לא נשמר)
 let gReady=null;
@@ -1815,6 +2193,21 @@ footer b{font-family:Rubik,sans-serif}
 .free{font-size:13px}
 .stick a{border-radius:999px;font-weight:600;background:#0b6bde}
 .b{border-radius:999px}
+.evf{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;min-height:40px;padding:0 14px;font-size:15px;font-weight:500;cursor:pointer}
+.chips button:hover,.chips button.on{border-color:#0b6bde;background:#eef5ff;color:#0a57b5}
+#evMon{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;min-height:40px;padding:0 14px;font-size:15px;font-weight:500}
+.warn.soft{margin:0 0 12px;background:#eef5ff;color:#0d2b4e;border-color:#c9def8}
+.evt{margin:0 0 16px}.evt small{color:#0a57b5;font-weight:700;font-size:14px}.evt p{margin:8px 0;line-height:1.5}
+.bdg{display:flex;flex-wrap:wrap;gap:6px}
+.evt .n,#infoBox p.n{font-size:14px;color:var(--mute);margin:10px 0 6px;line-height:1.45}
+#infoBox .ew{font-size:16px;line-height:1.5;margin:0 0 8px}#infoBox .ef{background:#eef5ff;border-radius:12px;padding:10px 12px;margin:10px 0;font-weight:500;line-height:1.45}
+.er{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid var(--line);line-height:1.35}.er span{color:var(--mute);flex:none}.er b{text-align:end;font-weight:600}.er em{display:block;font-style:normal;font-weight:500;color:#0a57b5;font-size:14px}
+.evl{display:flex;flex-wrap:wrap;gap:8px}.evl a{flex:1 1 150px;text-align:center;border:1px solid #0b6bde;color:#0a57b5;border-radius:999px;padding:10px 8px;font-weight:600;text-decoration:none;white-space:nowrap;font-size:15px}
+#infoBox .pick{width:100%;margin-top:6px}
+.al{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--line)}.al small{display:block;color:var(--mute);font-size:14px}
+.al .lk{border:0;background:none;color:#0a57b5;font-weight:600;font-size:14.5px;cursor:pointer;min-height:40px;flex:none}
 </style>
 </body>
 </html>

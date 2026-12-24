@@ -260,9 +260,12 @@ const ICON={
  fe:'<path d="M6 18h36M10 18l2-6h24l2 6M12 18v22M36 18v22M8 26h32M18 26v14M30 26v14M4 40h40" stroke="currentColor" stroke-width="3" fill="none" stroke-linejoin="round"/>',
  romantic:'<path d="M24 41S6 29 6 17a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 12-18 24-18 24z" fill="currentColor"/>',
  bike:'<circle cx="11" cy="32" r="8" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="37" cy="32" r="8" fill="none" stroke="currentColor" stroke-width="3"/><path d="M11 32l8-14h12l6 14M19 18l5 14h7M29 12h5" stroke="currentColor" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/>',
+ sport:'<circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 6v36M6 24h36M11 11c8 7 8 19 0 26M37 11c-8 7-8 19 0 26" stroke="currentColor" stroke-width="3" fill="none"/>',
+ music:'<path d="M18 36V10l22-4v26" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linejoin="round"/><circle cx="13" cy="36" r="6" fill="currentColor"/><circle cx="35" cy="32" r="6" fill="currentColor"/>',
+ fest:'<path d="M24 5 5 40h38z" fill="currentColor"/><path d="M24 20l-6 20h12z" fill="var(--tc)"/><path d="M24 5V1M24 1l7 2-7 2" stroke="currentColor" stroke-width="2.5" fill="currentColor"/>',
  any:'<circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="3"/><path d="M30 18l-4 10-10 4 4-10z" fill="currentColor"/>'
 };
-const TILES=[['beach','#3F8F86'],['ski','#5b7fb5'],['bike','#5f8a45'],['city','#d9603f'],['safari','#b07d3c'],['usa','#4f5f86'],['fe','#9d5e86'],['romantic','#c25f6e'],['any','#2E2238']];
+const TILES=[['beach','#3F8F86'],['ski','#5b7fb5'],['bike','#5f8a45'],['city','#d9603f'],['safari','#b07d3c'],['usa','#4f5f86'],['fe','#9d5e86'],['romantic','#c25f6e'],['sport','#c2572b'],['music','#7a4fc0'],['fest','#c2387a'],['any','#2E2238']];
 let S=null;
 const PCOL={sky:'#2f6fd6',gf:'#2f8f5b',kayak:'#e06a2c',momo:'#7a4fc0',exp:'#1f4f8a',avia:'#c2387a'};
 
@@ -290,7 +293,7 @@ function defOrigin(){if(L==='he')return 'TLV';const tz=(Intl.DateTimeFormat().re
 function start(r,typeKey){S=r;S.lang=L;S.typeKey=typeKey||null;
  if(!r._fromSet&&r.from==='TLV'&&!/(תל אביב|tel aviv|נתבג|ישראל)/i.test(r._raw||''))S.from=defOrigin();
  if(S.adults==null){S.adults=2;S.askPax=true;}
- S.askKids=S.kidsAgeUnknown>0;S.showAll=false;
+ S.askKids=S.kidsAgeUnknown>0;S.showAll=false;evInit();
  HIST=[];document.body.classList.add('inplan');$('#plan').classList.remove('hid');renderPlan();
  setTimeout(()=>window.scrollTo(0,0),30);}
 let HIST=[];
@@ -306,19 +309,21 @@ $('#advBtn').addEventListener('click',()=>{const r=M.parse('');r.adults=2;start(
 // ---------- סיכום עליון
 function whenTxt(){if(S.dep)return fmt(S.dep)+(S.ret?' – '+fmt(S.ret):' · '+t('oneway'));if(S.month)return ymName(S.month)+' · '+S.nights+' '+t('nights');return null;}
 function whoTxt(){let s=S.adults+' '+t('adults');if(S.kids.length)s+=' + '+S.kids.length+' '+t('kids').split(' ')[0];if(S.infants)s+=' + '+S.infants+' '+t('infants').split(' ')[0];return s;}
-function whereTxt(){if(S.to)return cn(S.to);if(S.anywhere)return t('anywhere');if(S.typeKey)return t('t_'+S.typeKey);if(S.types.length)return t('t_'+S.types[0]);if(S.cands.length)return S.cands.slice(0,3).map(cn).join(' / ');return '…';}
+function whereTxt(){if(S.ev)return cn(S.to)+' · '+evN(M.evById(S.ev));if(S.to)return cn(S.to);if(S.anywhere)return t('anywhere');if(S.typeKey)return t('t_'+S.typeKey);if(S.types.length)return t('t_'+S.types[0]);if(S.cands.length)return S.cands.slice(0,3).map(cn).join(' / ');return '…';}
 function renderSum(){const w=whenTxt();
  $('#sumt').innerHTML=`${esc(cn(S.from))} ${arrow()} ${esc(whereTxt())}<small>${esc(w||t('notSet'))} · ${esc(whoTxt())}${S.cabin!=='economy'?' · '+esc(t('c_'+S.cabin)):''}${S.bags?' · 23kg':''}</small>`;}
 
 // ---------- גוף התכנון
-function stepOf(){if(!S.dep&&!S.month)return 0;if(S.askPax||S.askKids)return 1;if(!S.to&&!S.anywhere)return 2;return 3;}
-function renderProg(cur){const lb=[t('stWhen'),t('stWho'),t('stWhere'),t('stGo')];
+function stepOf(){if(evOn())return S.ev?((S.askPax||S.askKids)?1:3):2;if(!S.dep&&!S.month)return 0;if(S.askPax||S.askKids)return 1;if(!S.to&&!S.anywhere)return 2;return 3;}
+function renderProg(cur){let lb=[t('stWhen'),t('stWho'),t('stWhere'),t('stGo')];
+ if(evOn()){lb=[t('stEvent'),t('stWho'),t('stGo')];cur=cur===2?0:cur===1?1:2;}
  $('#prog').innerHTML=`<div class="prog"><button type="button" class="back" id="backBtn">${L==='he'||L==='ar'?'→':'←'} ${esc(t('back'))}</button><div class="dots">${lb.map((x,i)=>`<i class="${i<cur?'done':i===cur?'cur':''}">${esc(x)}</i>`).join('')}</div></div>`;}
-function renderPlan(){S.lang=L;renderSum();const o=[],cur=stepOf();renderProg(cur);
+function renderPlan(){S.lang=L;evSync();renderSum();const o=[],cur=stepOf();renderProg(cur);
  if(cur===0){o.push(`<h2 class="qh">${esc(t('whenQ'))}</h2><div class="qs">${esc(t('whenS'))}</div><div class="bigc" data-q="when">${quickWhen()}</div>`);}
  else if(cur===1){o.push(`<h2 class="qh">${esc(S.askPax?t('whoQ'):t('kidAge'))}</h2>`);
   if(S.askPax)o.push(`<div class="bigc">${[[1,0,t('pSolo')],[2,0,t('pCouple')],[2,1,t('pC1')],[2,2,t('pC2')]].map(x=>`<button type="button" data-pre="${x[0]},${x[1]}"${S.adults===x[0]&&S.kids.length===x[1]&&!S.infants?' class="on"':''}>${esc(x[2])}</button>`).join('')}</div><div class="sub2">${esc(t('pExact'))}</div>`);
   o.push((S.askPax?paxHTML():agesHTML())+warns()+`<button type="button" class="cont" data-pax-done="1">${esc(t('cont'))} ${arrow()}</button>`);}
+ else if(cur===2&&evOn())evPicker(o);
  else if(cur===2){
   const n=S.showAll?12:5,sug=M.suggest(S,S.cands.length||12);
   const title=S.cands.length?t('sugCands'):(S.types.length||S.region)?t('sugType'):t('sugIdeas');
@@ -347,6 +352,9 @@ function destCard(x){const d=x.d,h=M.hours(S.from,d.c);
  <div class="pp">${esc(t('fromPP',{p:ppFrom(d.c)}))} <small>(${esc(t('estimate'))})</small></div>${extra}
  <button type="button" class="pick" data-pick="${d.c}">${esc(t('pickD',{c:cn(d.c)}))} ${arrow()}</button></div>`;}
 function results(o){
+  if(S.ev){const e=M.evById(S.ev),inR=e.end?(S.dep<=e.end&&(!S.ret||S.ret>=S.evDay)):(S.dep<=S.evDay&&(!S.ret||S.ret>=S.evDay));
+  if(!inR)o.push(`<div class="warn">${esc(t('evOut',{e:evN(e)}))}</div>`);
+  o.push(`<div class="tz evt"><small>${esc(t('evYours'))}</small><h3>${esc(evN(e))}</h3>${evBadges(e,S.evDay,e.days)}<p>${esc(evWhy(e))}</p><p class="n">${esc(t('evCheck'))}</p><button type="button" class="sec" data-ev="${esc(e.id)}">${esc(t('evDet'))} ${arrow()}</button></div>`);}
  if(S.dep||S.month){
  const list=M.rank(S),top=list[0];
  const sum=[S.to?cn(S.from)+' '+arrow()+' '+cn(S.to):t('anywhere'),whenTxt(),whoTxt()].filter(Boolean).join(' · ');
@@ -364,12 +372,61 @@ function results(o){
   if(v){vh=`<div class="v v-${v.lvl}"><h3><span class="ico">${v.lvl==='good'?'✓':v.lvl==='ok'?'~':'!'}</span>${esc(t('v_'+v.lvl))}</h3><p>${esc(tempTxt({m:mon(v.mo),c:cn(S.to),lo:v.lo,hi:v.hi}))} ${esc(t('w_'+v.why))}</p>${v.lvl!=='good'&&v.best.length?`<p class="n">${esc(t('bestM',{m:v.best.map(mon).join(', ')}))}</p>`:''}${v.notes.map(n=>`<p class="n">${esc(t('n_'+n))}</p>`).join('')}</div>`;}
   const pc=p?`<div class="v price"><h3>${esc(t('priceT'))}</h3><span class="big">${usd(p.lo)}–${usd(p.hi)}</span><p>${esc(S.oneway?t('oneway'):t('priceRT'))}${S.bags?' · '+esc(t('priceBag')):''}</p><p class="n">${esc(t('priceN'))}</p></div>`:'';
   o.push(`<div class="vcard">${vh||''}${pc}</div>`);
-  o.push(teaser());
+  if(!S.ev)o.push(teaser());
+  const dd=M.dates(S),also=dd.dep?M.eventsIn(S.to,dd.dep,dd.ret||M.iso(M.add(M.pd(dd.dep),S.nights||7)),S.ev).slice(0,4):[];
+  if(also.length)o.push(`<div class="tz"><h3>${esc(t('evAlso',{c:cn(S.to)}))}</h3>${also.map(x=>`<div class="al"><span><b>${esc(evN(x.e))}</b><small>${esc(evDates(x.e,x.day))}</small></span><button type="button" class="lk" data-ev="${esc(x.e.id)}">${esc(t('evDet'))}</button></div>`).join('')}</div>`);
  }
  o.push(`<div class="tools">${S.to?`<button type="button" class="sec" data-change="1">${esc(t('changeDest'))}</button>`:''}<button type="button" class="sec" data-copy="1">${esc(t('copyAll'))}</button></div>`);
 }
 
 
+// ---------- אירועים: ספורט, הופעות, פסטיבלים
+function evOn(){return !!S&&S.types.some(M.isEvType);}
+function evKind(){return S.types.find(M.isEvType);}
+const isoT=x=>(RTL[L]?'\u2067':'\u2066')+x+'\u2069';
+const evN=e=>L==='he'?e.he:e.en;
+const evWhy=e=>e.note&&(L==='he'||L==='en')?e.note[L==='he'?0:1]:e.kw.includes('avdija')?t('ew_avdija'):e.kw.includes('clasico')?t('ew_clasico'):t(e.k==='music'?'ew_music':'ew_'+e.cat);
+function evDates(e,day){return e.end?fmt(day)+' – '+fmt(e.end):fmt(day);}
+function catN(c){if(I18N['ec_'+c])return t('ec_'+c);const e=M.EVENTS.find(x=>x.cat===c);return e?evN(e):c;}
+function evAttach(id,day){const e=M.evById(id);if(!e)return;const tr=M.evTrip(e,day,S);
+ S.ev=id;S.evDay=day;S.to=e.c;S.anywhere=false;S.cands=[];S.dep=tr.dep;S.ret=tr.ret;S.month=null;S.evAuto=true;S.nights=tr.ret?M.diff(tr.dep,tr.ret):S.nights;S.holiday=null;}
+// חיפוש טקסט שמוביל לאירוע אחד בלבד: מצרפים אותו מיד
+function evInit(){S.evk=S.evk||[];if(!evOn())return;const r=M.eventsFor(S);
+ S.evMiss=r.miss;S.evWant=S.to;
+ if(!r.miss&&r.list.length===1&&(S.evk.length||S.to))evAttach(r.list[0].e.id,r.list[0].day);}
+function evSync(){if(S.ev&&S.to!==M.evById(S.ev).c){S.ev=null;S.evAuto=false;S.types=S.types.filter(x=>!M.isEvType(x));}}
+function evBadges(e,day,days){const n=days.filter(d=>d>=day).length-1;
+ return `<div class="bdg"><span class="b good">${isoT(esc(evDates(e,day)))}</span>${n>0?`<span class="b">${esc(t('evMore',{n:String(n)}))}</span>`:''}<span class="b">${esc(t('evDrive',{t:e.dr}))}</span>${e.tbc?`<span class="b ok">${esc(t('evTbcB'))}</span>`:''}${e.sold?`<span class="b bad">${esc(t('evSoldB'))}</span>`:''}</div>`;}
+function evCard(x){const e=x.e,tr=M.evTrip(e,x.day,S),p=M.price(Object.assign({},S,{adults:1,kids:[],infants:0,bags:false,dep:tr.dep,ret:tr.ret,month:null}),e.c);
+ return `<div class="dc" data-pev="${esc(e.id+'|'+x.day)}"><h3>${esc(evN(e))}</h3><div class="meta">${esc(cn(e.c))}, ${esc(country(M.DEST[e.c].iso))} · ${esc(e.v)} · ${esc(t('hrs',{h:String(M.hours(S.from,e.c))}))}</div>
+ ${evBadges(e,x.day,x.days)}<div class="meta">${esc(evWhy(e))}</div>
+ <div class="pp">${esc(t('fromPP',{p:usd(p.lo)}))} <small>(${esc(t('estimate'))})</small></div><button type="button" class="lk" data-ev="${esc(e.id)}">${esc(t('evBtn'))}</button>
+ <button type="button" class="pick" data-pev="${esc(e.id+'|'+x.day)}">${esc(t('evPick'))} ${arrow()}</button></div>`;}
+function evPicker(o){const k=evKind(),r=M.eventsFor(S);
+ // רשימת המסננים תמיד מכל האירועים מהסוג הזה
+ const all=M.events({types:S.types.filter(M.isEvType),from:S.from}),cats=[...new Set(all.map(x=>x.e.cat))],mons=[...new Set(all.map(x=>x.day.slice(0,7)))].sort();
+ o.push(`<h2 class="qh">${esc(t('evQ_'+k))}</h2><div class="qs">${esc(t('evS'))}</div>`);
+ o.push(`<div class="evf"><div class="chips"><button type="button" data-cat=""${!S.evCat&&!S.evk.length?' class="on"':''}>${esc(t('evAll'))}</button>${cats.map(c=>`<button type="button" data-cat="${esc(c)}"${S.evCat===c?' class="on"':''}>${esc(catN(c))}</button>`).join('')}</div><select id="evMon" aria-label="${esc(t('evWhen'))}"><option value="">${esc(t('evAnyMonth'))}</option>${mons.map(m=>`<option value="${m}"${S.month===m?' selected':''}>${esc(ymName(m))}</option>`).join('')}</select></div>`);
+ if(r.miss)o.push(`<div class="warn soft">${esc(r.miss==='city'&&S.to?t('evMissCity',{c:cn(S.to)}):r.miss==='date'?t('evMissDate'):t('evMissAny'))}</div>`);
+ // במסך הראשון: אחד מכל קטגוריה, כדי שלא יופיעו רק משחקים מאותו סוג
+ let l=r.list,n=6;
+ if(!S.showAll&&l.length>n){const seen={},first=[],rest=[];l.forEach(x=>{if(seen[x.e.cat])rest.push(x);else{seen[x.e.cat]=1;first.push(x);}});l=first.concat(rest).slice(0,n).sort((a,b)=>a.day<b.day?-1:1);}
+ o.push(`<div class="dests">${l.map(evCard).join('')}</div>`);
+ const tl=[];if(l.length<r.list.length)tl.push(`<button type="button" class="sec" data-more="1">${esc(t('more'))} (${r.list.length-l.length})</button>`);
+ if(S.to)tl.push(`<button type="button" class="sec" data-noev="1">${esc(t('evGoAnyway',{c:cn(S.to)}))}</button>`);
+ if(tl.length)o.push(`<div class="tools">${tl.join('')}</div>`);}
+function openEv(id){const e=M.evById(id);if(!e)return;const min=M.iso(M.add(M.today(),2)),ds=e.days.filter(d=>d>=min),day=S.ev===id&&S.evDay?S.evDay:(M.events(Object.assign({},S,{types:[e.k],to:null,evk:[],evCat:null})).find(x=>x.e.id===id)||{day:ds[0]||e.days[0]}).day;
+ const tr=S.ev===id?{dep:S.dep,ret:S.ret}:M.evTrip(e,day,S),others=ds.filter(d=>d!==day);
+ const near=M.eventsIn(e.c,tr.dep,tr.ret||tr.dep,id).slice(0,3);
+ const row=(a,b)=>`<div class="er"><span>${esc(a)}</span><b>${b}</b></div>`;
+ infoOpen(`<h3>${esc(evN(e))}</h3><div class="s2">${esc(cn(e.c))}, ${esc(country(M.DEST[e.c].iso))}</div><p class="ew">${esc(evWhy(e))}</p>
+ ${row(t('evWhen'),isoT(esc(evDates(e,day))))}${row(t('evWhere'),'<bdi>'+esc(e.v)+'</bdi><em>'+esc(t('evDrive',{t:e.dr}))+'</em>')}
+ <p class="ef">✈ ${esc(t('evFly',{d:isoT(fmt(tr.dep)+(tr.ret?' – '+fmt(tr.ret):''))}))}</p>${e.tbc?`<p class="n">${esc(t('evTbc'))}</p>`:''}${e.sold?`<p class="n">${esc(t('evSold'))}</p>`:''}
+ <div class="evl"><a href="${esc(M.evURL(e))}" target="_blank" rel="noopener">${esc(t(e.u?'evTkt':'evTktG'))} ${arrow()}</a><a href="${esc(M.mapsURL(e.v+(e.v.includes(M.DEST[e.c].en)?'':', '+(e.v.includes(',')?'':M.DEST[e.c].en))))}" target="_blank" rel="noopener">${esc(t('evMap'))} ${arrow()}</a></div>
+ ${others.length?`<p class="n">${esc(t('evOther'))}</p><div class="chips">${others.map(d=>`<button type="button" data-pev="${esc(id+'|'+d)}">${isoT(esc(fmt(d)))}</button>`).join('')}</div>`:''}
+ ${near.length?`<p class="n">${esc(t('evAlso',{c:cn(e.c)}))}</p>${near.map(x=>`<div class="er"><span>${isoT(esc(evDates(x.e,x.day)))}</span><b>${esc(evN(x.e))}</b></div>`).join('')}`:''}
+ <p class="n">${esc(t('evCheck'))}</p>${S.ev===id?'':`<button type="button" class="pick" data-pev="${esc(id+'|'+day)}">${esc(t('evPick'))} ${arrow()}</button>`}`);}
+function pickEv(v){const [id,day]=v.split('|');push();if(!evOn())S.types=[M.evById(id).k];evAttach(id,day);$('#info').classList.add('hid');renderPlan();window.scrollTo(0,0);}
 // המלצות באתר היעד – כרטיס בתוך הדף במקום חלון קופץ
 function teaser(){const c=S.to;let ttl,names,btn,at;
  if(S.types.includes('bike')&&M.BIKE[c]){ttl=t('bikeT',{c:cn(c)});names=M.BIKE[c].r.map(r=>L==='he'?r[0]:r[2].replace(/ (mountain bike|cycling|bike trails|bike tour)$/i,''));btn=t('bikeBtn');at='data-bike';}
@@ -398,13 +455,17 @@ $('#planIn').addEventListener('click',e=>{
  const sk=e.target.closest('[data-ski]');if(sk){openSki(sk.dataset.ski);return;}
  const ht=e.target.closest('[data-hot]');if(ht){openHot(ht.dataset.hot);return;}
  const bk=e.target.closest('[data-bike]');if(bk){openBike(bk.dataset.bike);return;}
+ const ei=e.target.closest('[data-ev]');if(ei){openEv(ei.dataset.ev);return;}
+ const pe=e.target.closest('[data-pev]');if(pe){pickEv(pe.dataset.pev);return;}
+ const ct=e.target.closest('[data-cat]');if(ct){S.evCat=ct.dataset.cat||null;S.evk=[];S.showAll=!!S.evCat;if(!S.evCat){S.to=null;S.cands=[];S.region=null;S.maxH=null;S.month=null;if(!S.evAuto){S.dep=S.ret=null;}}renderPlan();return;}
+ if(e.target.closest('[data-noev]')){push();S.types=S.types.filter(x=>!M.isEvType(x));S.typeKey=null;renderPlan();window.scrollTo(0,0);return;}
  const p=e.target.closest('[data-pick]');if(p){push();S.to=p.dataset.pick;S.anywhere=false;renderPlan();window.scrollTo(0,0);return;}
  if(e.target.closest('[data-more]')){S.showAll=true;renderPlan();return;}
- if(e.target.closest('[data-change]')){push();S.to=null;renderPlan();window.scrollTo(0,0);return;}
+ if(e.target.closest('[data-change]')){push();S.to=null;if(S.ev){S.ev=null;if(S.evAuto){S.dep=S.ret=null;S.nights=null;S.evAuto=false;}S.evk=[];}renderPlan();window.scrollTo(0,0);return;}
  const c=e.target.closest('[data-copy]');if(c){const txt=M.rank(S).map(p=>p.name+': '+p.url(S)).join('\n');
   try{navigator.clipboard.writeText(txt).then(()=>{c.textContent=t('copied');},()=>{});}catch(x){}}
 });
-$('#planIn').addEventListener('change',e=>{if(e.target.dataset.age!=null){S.kids[+e.target.dataset.age]=+e.target.value;S.kidsAgeUnknown=0;renderSum();rerenderResultsOnly();}});
+$('#planIn').addEventListener('change',e=>{if(e.target.id==='evMon'){S.month=e.target.value||null;S.dep=S.ret=null;S.evAuto=false;S.showAll=false;renderPlan();return;}if(e.target.dataset.age!=null){S.kids[+e.target.dataset.age]=+e.target.value;S.kidsAgeUnknown=0;renderSum();rerenderResultsOnly();}});
 function rerenderResultsOnly(){const keep=S.askKids;renderPlan();S.askKids=keep;}
 function step(k,d){if(k==='adults')S.adults=Math.max(1,Math.min(9,S.adults+d));
  if(k==='kids'){if(d>0&&S.kids.length<8){S.kids.push(8);S.kidsAgeUnknown++;S.askKids=true;}else if(d<0&&S.kids.length){S.kids.pop();S.kidsAgeUnknown=Math.max(0,S.kidsAgeUnknown-1);}}
@@ -437,6 +498,7 @@ $('#sheet').addEventListener('change',e=>{const id=e.target.id,v=e.target.value;
  if(e.target.dataset.age!=null){S.kids[+e.target.dataset.age]=+v;S.kidsAgeUnknown=0;S.askKids=false;}
  if(id==='eFrom')S.from=v;
  if(id==='eTo'){if(v==='ANY'){S.to=null;S.anywhere=true;}else{S.to=v||null;S.anywhere=false;}}
+ if(id==='eDep'||id==='eRet'||id==='eMon')S.evAuto=false;
  if(id==='eDep'){S.dep=v||null;if(S.dep&&!S.oneway&&(!S.ret||S.ret<=S.dep))S.ret=M.iso(M.add(M.pd(S.dep),S.nights||7));}
  if(id==='eRet')S.ret=v||null;
  if(S.dep&&S.ret)S.nights=M.diff(S.dep,S.ret);
@@ -456,7 +518,7 @@ function openHot(c){const H=M.HOTELS[c];if(!H)return;
 function openBike(c){const B=M.BIKE[c];if(!B)return;
  infoOpen(`<h3>${esc(t('bikeT',{c:cn(c)}))}</h3><div class="s2">${esc(t('bikeS'))}</div>${B.r.map(r=>`<div class="ri"><b>${esc(L==='he'?r[0]:r[2].replace(/ (mountain bike|cycling|bike trails|bike tour)$/i,''))}</b><em>~${esc(r[1])}</em><div class="tg"><span class="b ${r[3].includes(M.verdict(c,Object.assign({},S,{types:['bike']}))?.mo)?'good':''}">${esc(t('openM',{m:r[3].map(m=>mon(m).slice(0,L==='zh'?3:4)).join(' · ')}))}</span>${r[4].map(x=>`<span class="b">${esc(tag(x))}</span>`).join('')}</div><a href="${esc(M.mapsURL(r[2]))}" target="_blank" rel="noopener" data-q="${esc(r[2])}">${esc(t('rating'))} ${arrow()}</a></div>`).join('')}`);}
 function autoInfo(){if(!S||!S.to)return;if(S.types.includes('bike')&&M.BIKE[S.to])openBike(S.to);else if(S.types.includes('ski')&&M.SKI[S.to])openSki(S.to);else if(S.types.includes('beach')&&M.HOTELS[S.to])openHot(S.to);}
-$('#info').addEventListener('click',e=>{if(e.target.id==='info'||e.target.id==='iX')$('#info').classList.add('hid');});
+$('#info').addEventListener('click',e=>{const pe=e.target.closest('[data-pev]');if(pe){pickEv(pe.dataset.pev);return;}if(e.target.id==='info'||e.target.id==='iX')$('#info').classList.add('hid');});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#info').classList.add('hid');$('#sheet').classList.add('hid');}});
 // דירוג כוכבים חי מגוגל (רק כשמוגדר GKEY; הנתון לא נשמר)
 let gReady=null;
@@ -542,6 +604,21 @@ footer b{font-family:Rubik,sans-serif}
 .free{font-size:13px}
 .stick a{border-radius:999px;font-weight:600;background:#0b6bde}
 .b{border-radius:999px}
+.evf{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;min-height:40px;padding:0 14px;font-size:15px;font-weight:500;cursor:pointer}
+.chips button:hover,.chips button.on{border-color:#0b6bde;background:#eef5ff;color:#0a57b5}
+#evMon{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;min-height:40px;padding:0 14px;font-size:15px;font-weight:500}
+.warn.soft{margin:0 0 12px;background:#eef5ff;color:#0d2b4e;border-color:#c9def8}
+.evt{margin:0 0 16px}.evt small{color:#0a57b5;font-weight:700;font-size:14px}.evt p{margin:8px 0;line-height:1.5}
+.bdg{display:flex;flex-wrap:wrap;gap:6px}
+.evt .n,#infoBox p.n{font-size:14px;color:var(--mute);margin:10px 0 6px;line-height:1.45}
+#infoBox .ew{font-size:16px;line-height:1.5;margin:0 0 8px}#infoBox .ef{background:#eef5ff;border-radius:12px;padding:10px 12px;margin:10px 0;font-weight:500;line-height:1.45}
+.er{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid var(--line);line-height:1.35}.er span{color:var(--mute);flex:none}.er b{text-align:end;font-weight:600}.er em{display:block;font-style:normal;font-weight:500;color:#0a57b5;font-size:14px}
+.evl{display:flex;flex-wrap:wrap;gap:8px}.evl a{flex:1 1 150px;text-align:center;border:1px solid #0b6bde;color:#0a57b5;border-radius:999px;padding:10px 8px;font-weight:600;text-decoration:none;white-space:nowrap;font-size:15px}
+#infoBox .pick{width:100%;margin-top:6px}
+.al{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--line)}.al small{display:block;color:var(--mute);font-size:14px}
+.al .lk{border:0;background:none;color:#0a57b5;font-weight:600;font-size:14.5px;cursor:pointer;min-height:40px;flex:none}
 </style>
 </body>
 </html>

@@ -1,7 +1,7 @@
 # בונה index.html אחד מתוך src/, כולל מדיניות אבטחה (CSP) עם חתימה לכל סקריפט
 import re,hashlib,base64
 p=open('src/page.html').read()
-b='\n'.join(open('src/'+f).read() for f in ['data.js','engine.js','i18n.js'])
+b='\n'.join(open('src/'+f).read() for f in ['data.js','events.js','engine.js','i18n.js'])
 p=p.replace('/*BUNDLE*/',b)
 assert not re.search(r'<[a-z][^>]* on[a-z]+="',re.sub(r'<script.*?</script>','',p,flags=re.S)),'inline event handler: blocked by CSP'
 h=' '.join("'sha256-"+base64.b64encode(hashlib.sha256(s.encode()).digest()).decode()+"'" for s in re.findall(r'<script>(.*?)</script>',p,flags=re.S))

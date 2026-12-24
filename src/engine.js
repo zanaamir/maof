@@ -120,6 +120,7 @@ var D=[
 ];
 var REG={eu:'אירופה',med:'ים תיכון קרוב',usa:'צפון אמריקה',fe:'המזרח הרחוק',af:'אפריקה',me:'המפרץ',sa:'מרכז ודרום אמריקה',il:'ישראל',oc:'אוקיאניה'};
 var _DT=(typeof CITY!=='undefined')?{CITY:CITY,ORIGINS:ORIGINS,CLIM:CLIM,SKITAG:SKITAG,HOTTAG:HOTTAG}:require('./data.js');
+var _EV=(typeof EVRAW!=='undefined')?{EVRAW:EVRAW,EVKEYS:EVKEYS,EVNOTE:EVNOTE}:require('./events.js');
 var LANGS=['he','en','fr','es','ru','ar','zh'];
 var DEST={};
 D.forEach(function(r){var c=_DT.CITY[r[0]];DEST[r[0]]={c:r[0],he:r[1],en:r[2],al:r[3]?r[3].split('|'):[],co:r[4],r:r[5],t:r[6].split(','),m:r[7],h:r[8],dir:!!r[9],note:r[10],
@@ -156,6 +157,9 @@ var TYPES={
  romantic:{he:'רומנטי',w:['ירח דבש','רומנטי','רומנטית','זוגי','זוגית','יום נישואין','יום הולדת לאשתי','הצעת נישואין','honeymoon'],nights:6},
  party:{he:'מסיבות',w:['מסיבות','מסיבה','בילויים','רווקים','רווקות','מסיבת רווקים','מסיבת רווקות','חיי לילה','party'],nights:4},
  bike:{he:'אופניים',w:['אופניים','אופני','גראבל','gravel','רכיבה','רכיבת','רכיבת שטח','רכיבת כביש','לרכוב','רוכבים','רוכב','מסלולי אופניים','мтб','маунтинбайк','вело','велотур','cyclisme','אופני הרים','אופני כביש','דאונהיל','אנדורו','bike park','biking','cycling','mtb','mountain bike','road bike','vélo','vtt','bicicleta','ciclismo','велосипед','велопрогулк','دراجات','دراجة','骑行','自行车','山地车'],nights:7},
+ sport:{he:'ספורט',w:['ספורט','אירוע ספורט','אירועי ספורט','משחק','משחקים','כדורגל','כדורסל','sport','sports','football','basketball','soccer','fútbol','футбол','баскетбол'],nights:3},
+ music:{he:'הופעות',w:['הופעה','הופעות','קונצרט','קונצרטים','מופע','concert','concerts','gig'],nights:3},
+ fest:{he:'פסטיבלים',w:['פסטיבל','פסטיבלים','פסטיבלי מוזיקה','רייב','רייבים','festival','festivals','rave'],nights:4},
  family:{he:'משפחתי',w:['משפחה','משפחתי','משפחתית','פארק שעשועים','פארקי שעשועים','עם הילדים','עם הקטנים','דיסני'],nights:6}
 };
 var ANY=['הפתעה','תפתיע','תפתיעו','לאן שזול','איפה שזול','לכל מקום','לא משנה לאן','כל יעד','הכי זול שיש','לאנשהו','לאן שהוא','anywhere','everywhere','לאן שיש מבצע','איפה שיש מבצע','לא אכפת לי לאן','כל מקום'];
@@ -235,7 +239,7 @@ var XW=[ // [regex source, replacement]
  ['été|ete|verano|летом|лето|الصيف|夏天|夏季','בקיץ'],['hiver|invierno|зимой|зима|الشتاء|冬天|冬季','בחורף'],['printemps|primavera|весной|الربيع|春天','באביב'],['automne|otoño|осенью|الخريف|秋天','בסתיו'],
  ['ski|esquí|esqui|лыж[а-я]*|горнолыжн[а-я]*|التزلج|تزلج|滑雪','סקי'],['plage|playa|пляж[а-я]*|на море|شاطئ|海滩|海边|tout compris|todo incluido|всё включено|все включено','חוף'],
  ['lune de miel|luna de miel|медовый месяц|شهر العسل|蜜月|romantique|romántico|романтич[а-я]*|رومانسي','ירח דבש'],['safari|сафари|سفاري|野生动物','ספארי'],
- ['nature|naturaleza|природ[а-я]+|طبيعة|徒步|trekking|randonnée','טבע'],['fête|fiesta|вечеринк[а-я]*|حفلات|派对','מסיבות'],['famille|familia|семь[еяи]|семьёй|عائلة|家庭','משפחה'],
+ ['nature|naturaleza|природ[а-я]+|طبيعة|徒步|trekking|randonnée','טבע'],['fête|fiesta|вечеринк[а-я]*|حفلات|派对','מסיבות'],['sports?|deportes?|спорт[а-я]*|رياضة|体育','ספורט'],['concierto|conciertos|концерт[а-я]*|حفلة موسيقية|حفل موسيقي|演唱会','הופעה'],['festivales|фестивал[а-яь]*|مهرجان|音乐节','פסטיבל'],['famille|familia|семь[еяи]|семьёй|عائلة|家庭','משפחה'],
  ['n.importe où|cualquier lugar|куда угодно|أي مكان|任何地方|随便','לאן שזול'],
  ['europe|europa|европ[а-я]*|أوروبا|اوروبا|欧洲','אירופה'],['asie|asia|ази[яию]|آسيا|اسيا|亚洲','אסיה'],['afrique|áfrica|africa|африк[а-я]+|أفريقيا|افريقيا|非洲','אפריקה'],['états-unis|etats-unis|estados unidos|сша|америк[а-я]+|أمريكا|امريكا|美国','ארהב'],
  ['bagage|maleta|equipaje|багаж[а-я]*|حقيبة|أمتعة|行李','מזוודה'],['de |desde |из |من |从','מ'],
@@ -249,9 +253,12 @@ function xlate(t){
 // ---------- ניתוח טקסט חופשי
 function parse(input,now){
  var t0=today(now),raw=String(input||'');
- var t=numWords(xlate(norm(raw))).replace(/(^|[^א-ת])(ו)?פלוס(?![א-ת])/g,'$1 + ').replace(/\s+/g,' ');
+ // אירועים (שחקן, קבוצה, אמן, פסטיבל): מזהים ומוציאים מהטקסט לפני התרגום, כדי ש״Bruno Mars״ לא ייקרא מרץ ו״פורמולה 1״ לא ייקרא נוסע אחד
+ var ek=evDetect(norm(raw).replace(/([א-ת])-(?=[a-z])/g,'$1'));
+ var t=numWords(xlate(ek.t)).replace(/(^|[^א-ת])(ו)?פלוס(?![א-ת])/g,'$1 + ').replace(/\s+/g,' ');
  var w=t.replace(/(^|\s)([ולבמה]) ?-? ?(?=[א-ת])/g,'$1$2').replace(/-/g,' ').replace(/\s+/g,' ');
  var r={from:'TLV',to:null,cands:[],region:null,types:[],dep:null,ret:null,month:null,flex:0,nights:null,oneway:false,adults:null,kids:[],kidsAgeUnknown:0,infants:0,cabin:'economy',direct:false,budget:null,cur:null,perPerson:false,maxH:null,holiday:null,anywhere:false,weekend:false,bags:false,ask:[],notes:[]};
+ r.evk=ek.keys;
  // יעדים
  var used=[];
  function free(s,e){for(var i=0;i<used.length;i++)if(s<used[i][1]&&e>used[i][0])return false;return true;}
@@ -287,6 +294,12 @@ function parse(input,now){
  if(regions.length)r.region=regions[0].g;
  // סוגים
  Object.keys(TYPES).forEach(function(k){if(has(w,TYPES[k].w))r.types.push(k);});
+ ek.kinds.forEach(function(k){if(r.types.indexOf(k)<0)r.types.push(k);});
+ if(r.types.some(isEvType)){
+  if(r.types.indexOf('fest')>=0&&ek.kinds.indexOf('music')<0)r.types=r.types.filter(function(x){return x!=='music';});
+  r.types=r.types.filter(function(x){return isEvType(x)||x==='family';}).sort(function(a,b){return isEvType(b)-isEvType(a);});
+  if(!r.evk.length&&r.types[0]==='sport'){if(/(כדורסל|basketball|баскетбол)/.test(w))r.evk=['nba','euro'];else if(/(כדורגל|football|soccer|fútbol|футбол)/.test(w))r.evk=['ucl','foot'];}
+ }
  if(r.types.indexOf('bike')>=0)r.types=r.types.filter(function(x){return x!=='nature';});
  if(r.types.indexOf('bike')>=0){if(/(כביש|road|route|carretera|шосс|طريق|公路|gravel|גראבל)/.test(w))r.bikeKind='road';else if(/(הרים|שטח|mtb|мтб|downhill|דאונהיל|אנדורו|enduro|bike ?park|vtt|горн|山地|ترابية)/.test(w))r.bikeKind='mtb';}
  if(r.types.indexOf('safari')<0&&r.region==='af'&&!r.to&&!r.cands.length&&!r.types.length)r.types.push('safari');
@@ -452,6 +465,66 @@ function finalize(r,t0){
  if(r.weekend&&r.month&&r.nights>4)r.nights=3;
 }
 
+
+// ---------- אירועים: ספורט, הופעות, פסטיבלים ומסיבות
+var EVT={s:'sport',m:'music',f:'fest'};
+function isEvType(t){return t==='sport'||t==='music'||t==='fest';}
+var EVENTS=_EV.EVRAW.map(function(e){var span=e[3][1]==='~';return {id:e[2]+'-'+e[3][0]+'-'+e[1],k:EVT[e[0]],cat:e[1],c:e[2],days:span?[e[3][0]]:e[3],end:span?e[3][2]:null,he:e[4],en:e[5],v:e[6],dr:e[7],u:e[8],kw:(e[9]||'').split(' ').filter(Boolean),tbc:/t/.test(e[10]||''),sold:/x/.test(e[10]||'')};});
+EVENTS.forEach(function(e){e.note=_EV.EVNOTE[e.id]||null;var d=DEST[e.c];if(d.t.indexOf(e.k)<0)d.t.push(e.k);});
+function evById(id){for(var i=0;i<EVENTS.length;i++)if(EVENTS[i].id===id)return EVENTS[i];return null;}
+var EVRE=[];
+Object.keys(_EV.EVKEYS).forEach(function(k){var g=_EV.EVKEYS[k];Object.keys(g).forEach(function(key){g[key].slice().sort(function(a,b){return b.length-a.length;}).forEach(function(x){EVRE.push({k:EVT[k],key:key,s:norm(x),re:wre(x)});});});});
+function evDetect(t){
+ var keys=[],kinds=[];
+ EVRE.forEach(function(x){if(t.indexOf(x.s)<0)return;var t2=t.replace(x.re,'$1 ');if(t2===t)return;t=t2;
+  if(keys.indexOf(x.key)<0)keys.push(x.key);if(kinds.indexOf(x.k)<0)kinds.push(x.k);});
+ if(keys.indexOf('f1')>=0&&/(מונקו|monaco|монако)/.test(t)){keys.push('monaco');t=t.replace(/[בל]?(מונקו|monaco|монако)/g,' ');}
+ return {t:t.replace(/\s+/g,' '),keys:keys,kinds:kinds};
+}
+function evHits(e,keys){var n=0;keys.forEach(function(k){if(e.cat===k||e.kw.indexOf(k)>=0)n++;});return n;}
+// טיסה סביב האירוע: מגיעים לפחות יום לפני וחוזרים לפחות יום אחרי
+function evTrip(e,day,q){
+ var far=hours(q.from||'TLV',e.c)>7,end=e.end||day,t0=add(today(),1);
+ if(q.dep&&q.dep<day&&(q.oneway||(q.ret&&q.ret>end))&&!q.evAuto)return {dep:q.dep,ret:q.oneway?null:q.ret};
+ var dep=add(pd(day),-(far?2:1)-(e.tbc?1:0)),long=e.end&&diff(day,e.end)>5;
+ if(dep<t0)dep=t0;
+ var ret=long?add(pd(day),4):add(pd(end),(far?3:e.end?1:2)+(e.tbc?1:0));
+ if(q.nights&&!q.evAuto&&!q.dep){var r2=add(dep,q.nights);if(r2>pd(long?day:end))ret=r2;}
+ return {dep:iso(dep),ret:q.oneway?null:iso(ret)};
+}
+// אירועים שמתאימים לחיפוש, לפי תאריך. רק אירועים שעוד אפשר להגיע אליהם
+function events(q){
+ var kinds=(q.types||[]).filter(isEvType),min=iso(add(today(),2)),keys=q.evk||[],best=0,out=[];
+ EVENTS.forEach(function(e){
+  if(kinds.length&&kinds.indexOf(e.k)<0)return;
+  if(q.evCat&&e.cat!==q.evCat)return;
+  if(e.c===q.from||q.to&&e.c!==q.to)return;
+  if(q.cands&&q.cands.length&&q.cands.indexOf(e.c)<0)return;
+  var d=DEST[e.c];if(q.region&&!(d.r===q.region||(q.region==='eu'&&d.r==='med')))return;
+  if(q.maxH&&hours(q.from||'TLV',e.c)>q.maxH)return;
+  var ds=e.days.filter(function(x){if(x<min)return false;
+   if(q.dep&&!q.evAuto){var to=q.ret||iso(add(pd(q.dep),q.nights||7));return x>=q.dep&&x<=to;}
+   if(q.month)return x.slice(0,7)===q.month||!!(e.end&&e.end.slice(0,7)===q.month);
+   return true;});
+  if(!ds.length)return;
+  var h=keys.length?evHits(e,keys):0;if(keys.length&&!h)return;
+  if(h>best)best=h;out.push({e:e,day:ds[0],days:ds,h:h});
+ });
+ return out.filter(function(x){return x.h===best;}).sort(function(a,b){return a.day<b.day?-1:a.day>b.day?1:a.e.id<b.e.id?-1:1;});
+}
+// אם אין תוצאה מדויקת: מרחיבים בהדרגה ואומרים למשתמש מה הורחב
+function eventsFor(q){
+ var l=events(q);if(l.length)return {list:l,miss:null};
+ function w(o){return events(Object.assign({},q,o));}
+ if(q.to||(q.cands||[]).length||q.region){l=w({dep:null,ret:null,month:null});if(l.length)return {list:l,miss:'date'};
+  l=w({to:null,cands:[],region:null});if(l.length)return {list:l,miss:'city'};
+  l=w({to:null,cands:[],region:null,dep:null,ret:null,month:null});if(l.length)return {list:l,miss:'city'};}
+ l=w({dep:null,ret:null,month:null});if(l.length)return {list:l,miss:'date'};
+ return {list:w({to:null,cands:[],region:null,dep:null,ret:null,month:null,evk:[],evCat:null,maxH:null}),miss:'any'};
+}
+// מה קורה ביעד בתאריכי הטיול, מכל הסוגים
+function eventsIn(c,dep,ret,skip){var min=iso(add(today(),2));return EVENTS.filter(function(e){return e.c===c&&e.id!==skip&&!e.sold;}).map(function(e){return {e:e,days:e.days.filter(function(x){return x>=min&&(e.end?x<=ret&&e.end>=dep:x>=dep&&x<=ret);})};}).filter(function(x){return x.days.length;}).map(function(x){x.day=x.days[0];return x;}).sort(function(a,b){return a.day<b.day?-1:1;});}
+function evURL(e){return e.u||'https://www.google.com/search?q='+encodeURIComponent(e.en+(e.k==='music'?' '+e.v+' '+DEST[e.c].en:'')+' '+e.days[0].slice(0,4)+' official tickets');}
 
 // אתרי סקי בקרבת כל שער (זמן נסיעה משוער מהשדה)
 var SKI={
@@ -812,6 +885,6 @@ function validate(q){
  return e;
 }
 function plusMonths(n,now){var t=today(now),d=mk(t.getFullYear(),t.getMonth()+1+n,1);return d.getFullYear()+'-'+pad(d.getMonth()+1);}
-return {AFF:AFF,aff:aff,affOn:affOn,BIKE:BIKE,plusMonths:plusMonths,ORIG:ORIG,place:place,cname:cname,hours:hours,distKm:distKm,price:price,climate:climate,LANGS:LANGS,xlate:xlate,HOTELS:HOTELS,typePool:typePool,mapsURL:mapsURL,bookingURL:bookingURL,SKI:SKI,verdict:verdict,gTfs:gTfs,DEST:DEST,REG:REG,TYPES:TYPES,HOL:HOL,MN:MNAMES,parse:parse,suggest:suggest,PROV:PROV,rank:rank,dates:dates,validate:validate,iso:iso,pd:pd,add:add,diff:diff,today:today,norm:norm};
+return {EVENTS:EVENTS,events:events,eventsFor:eventsFor,eventsIn:eventsIn,evTrip:evTrip,evById:evById,evURL:evURL,isEvType:isEvType,AFF:AFF,aff:aff,affOn:affOn,BIKE:BIKE,plusMonths:plusMonths,ORIG:ORIG,place:place,cname:cname,hours:hours,distKm:distKm,price:price,climate:climate,LANGS:LANGS,xlate:xlate,HOTELS:HOTELS,typePool:typePool,mapsURL:mapsURL,bookingURL:bookingURL,SKI:SKI,verdict:verdict,gTfs:gTfs,DEST:DEST,REG:REG,TYPES:TYPES,HOL:HOL,MN:MNAMES,parse:parse,suggest:suggest,PROV:PROV,rank:rank,dates:dates,validate:validate,iso:iso,pd:pd,add:add,diff:diff,today:today,norm:norm};
 })();
 if(typeof module!=='undefined')module.exports=Maof;
