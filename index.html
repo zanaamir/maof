@@ -2,23 +2,32 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-g9WrntuWWmVNKSY1T+PnGZ9oXGmWjnv4uv6L0ZDBuik=' 'sha256-KSMxIaPigdNnblgrD8aaqjpM7LUHbZ0Gb3k+MhXrjaA=' 'sha256-UeOM7ot57H+WKyITLofj35R1OPcS9MZNPVrsogZtdDw='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-g9WrntuWWmVNKSY1T+PnGZ9oXGmWjnv4uv6L0ZDBuik=' 'sha256-kGy68DeM8kGu2X4TLWYXhrb2zaOaAbdiRzzdjcuw+yU=' 'sha256-fa6p6XLWCOrq6PqJtjUWiHczH9GXWOJ+EDh+pPpyiCQ='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Flyvo — compare the flight comparison sites</title>
+<title>Flyvo: השוואת טיסות ב־6 אתרים בחיפוש אחד</title>
+
 <meta name="claude:search" content="Flyvo, a multilingual flight search and comparison site in 7 languages. Describe a trip in your own words or tap a vacation style such as beach, ski, Europe or safari; it shows real seasonal temperatures, a good-time verdict and an estimated USD price range, then opens ready-filled searches on Skyscanner, Google Flights, Kayak, Momondo and Expedia. Warm plum, terracotta and sand design with a paper-plane A logo.">
-<meta name="description" content="Flyvo: describe your trip once and get ready-made searches on Skyscanner, Google Flights, Kayak, Momondo, Expedia and Aviasales. 7 languages.">
+<meta name="description" content="כותבים פעם אחת לאן, מתי ומי טס, ו־Flyvo פותחת חיפוש מוכן ב־Skyscanner, Google Flights, Kayak, Momondo, Expedia ו־Aviasales. חינם ובלי הרשמה.">
+<link rel="canonical" href="https://flyvo.co.il/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Flyvo"><meta property="og:locale" content="he_IL"><meta property="og:url" content="https://flyvo.co.il/">
+<meta property="og:title" content="Flyvo: השוואת טיסות ב־6 אתרים בחיפוש אחד"><meta property="og:description" content="כותבים פעם אחת לאן, מתי ומי טס, ומקבלים חיפוש מוכן בכל אתרי הטיסות."><meta property="og:image" content="https://flyvo.co.il/assets/og.png"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Flyvo","url":"https://flyvo.co.il/","inLanguage":["he","en","fr","es","ru","ar","zh"]}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%230b6bde'/%3E%3Cpath d='M16 37V13H31M16 25H27' stroke='%23FFF8F2' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cg fill='%23F2A541'%3E%3Ccircle cx='33' cy='25' r='2'/%3E%3Ccircle cx='38.5' cy='25' r='2'/%3E%3C/g%3E%3Cpath d='M24 3 28.4 12.2 24 10.2 19.6 12.2Z' fill='%23E06C4F' transform='translate%2814 4%29 rotate%2890 24 9%29'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@800&family=Rubik:wght@400;500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
 <script>/* עיצוב בהיר קבוע */document.documentElement.dataset.theme='light';
 /* הגנה מהטמעה באתר זר (clickjacking) */if(self!==top&&/(^|\.)(github\.io|flyvo\.[a-z.]+|getflyvo\.com)$/.test(location.hostname))document.documentElement.style.display='none';</script>
 <style>
+@font-face{font-family:Rubik;src:url(assets/rubik-arabic-wght-normal.woff2) format('woff2');font-weight:300 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Rubik;src:url(assets/rubik-cyrillic-wght-normal.woff2) format('woff2');font-weight:300 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Rubik;src:url(assets/rubik-hebrew-wght-normal.woff2) format('woff2');font-weight:300 900;font-display:swap;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Rubik;src:url(assets/rubik-latin-ext-wght-normal.woff2) format('woff2');font-weight:300 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20A9,U+20AD-20C0}
+@font-face{font-family:Rubik;src:url(assets/rubik-latin-wght-normal.woff2) format('woff2');font-weight:300 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-200B,U+2011-206F,U+20AC,U+2122,U+2190-2193,U+2212,U+2215}
+@font-face{font-family:Outfit;src:url(assets/outfit-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap}
 :root{color-scheme:light dark;--plum:#2E2238;--terra:light-dark(#d9603f,#ec8366);--terrah:light-dark(#c25033,#f29a80);--saff:#F2A541;--teal:light-dark(#2f7d74,#6fc2b6);--bg:light-dark(#FFF8F2,#1b1720);--card:light-dark(#fff,#262030);--sand:light-dark(#FBE3D4,#2b2232);--soft:light-dark(#f8ece3,#30283a);--line:light-dark(#efdccf,#3e3449);--ink:light-dark(#2E2238,#f6eee7);--mute:light-dark(#6f6274,#b9abbb);--f:Rubik,'IBM Plex Sans Arabic','Noto Sans SC',system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--f);overflow-x:clip}
-:lang(ar) body{--f:'IBM Plex Sans Arabic',Rubik,sans-serif}:lang(zh) body{--f:'Noto Sans SC',Rubik,sans-serif}
+:lang(zh) body{--f:Rubik,'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif}
 h1,h2,h3{line-height:1.08;margin:0;font-weight:800}
 button,input,select{font:inherit;color:inherit}a{color:inherit}
 :focus-visible{outline:3px solid var(--saff);outline-offset:2px}
@@ -228,7 +237,8 @@ footer b{font:800 22px Outfit,Rubik,sans-serif;color:#fff;direction:ltr}
 </style>
 <section class="how wrap"><h2 id="howT"></h2><div class="hw" id="hw"></div></section>
 <section class="faqs wrap"><h2 id="faqT"></h2><div id="faqs"></div></section>
-<footer><div class="wrap"><b>flyvo</b><span id="foot"></span></div></footer>
+<nav class="wrap seo" id="seo" aria-label="מדריכי טיסות"><h2>מדריכים לפני שטסים</h2><div class="chips"><a href="/flights/">כל היעדים</a><a href="/events/">אירועים ב־2027</a><a href="/events/champions-league/">ליגת האלופות</a><a href="/events/nba/">דני אבדיה ו־NBA</a><a href="/events/formula-1/">פורמולה 1</a><a href="/events/concerts/">הופעות</a><a href="/events/festivals/">פסטיבלים</a><a href="/trips/ski/">סקי</a><a href="/trips/beach/">בטן גב לפי חודש</a><a href="/trips/cycling/">אופניים</a><a href="/flights/london/">לונדון</a><a href="/flights/paris/">פריז</a><a href="/flights/rome/">רומא</a><a href="/flights/athens/">אתונה</a><a href="/flights/bangkok/">בנגקוק</a><a href="/flights/new-york/">ניו יורק</a></div></nav>
+<footer><div class="wrap"><b>flyvo</b><span id="foot"></span><nav id="legal"></nav></div></footer>
 
 <script>
 /* נתונים: שמות ב־7 שפות, קואורדינטות, מדינה, אקלים */
@@ -1786,6 +1796,13 @@ ew_edm:['מהאירועים הגדולים בעולם במוזיקה אלקטר�
 ew_techno:['יעד קבוע לחובבי טכנו והאוס, עם שמות חזקים וסאונד רציני.','A fixture for techno and house fans, with strong names and serious sound.','Un rendez-vous pour les amateurs de techno et house.','Cita fija para los amantes del techno y el house.','Место притяжения для любителей техно и хауса.','موعد ثابت لعشاق التكنو والهاوس.','Techno与House乐迷的必到之选，阵容强、音响好。'],
 ew_pop:['כמה ימים של הופעות על במות רבות, במחיר של כרטיס אחד.','Several days of live acts on many stages, all on one ticket.','Plusieurs jours de concerts sur de nombreuses scènes avec un seul billet.','Varios días de conciertos en muchos escenarios con una sola entrada.','Несколько дней выступлений на многих сценах по одному билету.','عدة أيام من العروض على مسارح كثيرة بتذكرة واحدة.','一张门票，多天多舞台现场演出。'],
 ew_street:['כל העיר חוגגת בחוץ. רוב האירועים ברחוב, אז הדבר הדחוף להזמין הוא מלון.','The whole city celebrates outdoors. Most of it is on the street, so book the hotel first.','Toute la ville fait la fête dehors. Réservez surtout l’hôtel.','Toda la ciudad celebra en la calle. Lo urgente es reservar el hotel.','Весь город празднует на улицах. Главное: заранее забронировать отель.','المدينة كلها تحتفل في الخارج، والأهم حجز الفندق مبكرًا.','全城户外狂欢，最要紧的是先订好酒店。'],
+lgNav:['מידע משפטי','Legal information','Informations légales','Información legal','Правовая информация','معلومات قانونية','法律信息'],
+lg_terms:['תנאי שימוש','Terms of use','Conditions d’utilisation','Términos de uso','Условия использования','شروط الاستخدام','使用条款'],
+lg_privacy:['פרטיות','Privacy','Confidentialité','Privacidad','Конфиденциальность','الخصوصية','隐私'],
+lg_cookies:['עוגיות','Cookies','Cookies','Cookies','Файлы cookie','ملفات الارتباط','Cookie'],
+lg_access:['נגישות','Accessibility','Accessibilité','Accesibilidad','Доступность','إمكانية الوصول','无障碍'],
+lg_affiliate:['גילוי נאות','Affiliate disclosure','Affiliation','Afiliación','О комиссиях','الإفصاح','佣金披露'],
+lg_contact:['יצירת קשר','Contact','Contact','Contacto','Контакты','اتصل بنا','联系我们'],
 q1:['האם Flyvo מוכרת כרטיסים?','Does Flyvo sell tickets?','Flyvo vend-il des billets ?','¿Flyvo vende billetes?','Flyvo продаёт билеты?','هل تبيع Flyvo التذاكر؟','Flyvo 卖机票吗？'],
 a1:['לא. אנחנו מבינים מה אתם מחפשים ופותחים חיפוש מוכן באתרי ההשוואה. ההזמנה והתשלום נעשים שם.','No. We understand what you want and open a ready search on comparison sites; you book and pay there.','Non. Nous ouvrons une recherche prête sur les comparateurs ; vous réservez là-bas.','No. Abrimos una búsqueda lista en los comparadores; reservas allí.','Нет. Мы открываем готовый поиск на сайтах сравнения, бронирование — там.','لا. نفتح بحثاً جاهزاً في مواقع المقارنة والحجز يتم هناك.','不卖。我们在比价网站打开现成搜索，你在那里预订付款。'],
 q2:['איך מחושב המחיר המשוער?','How is the price estimated?','Comment le prix est-il estimé ?','¿Cómo se estima el precio?','Как считается оценка цены?','كيف يُقدّر السعر؟','预估价格怎么算？'],
@@ -1856,6 +1873,11 @@ const ICON={
 };
 const TILES=[['beach','#3F8F86'],['ski','#5b7fb5'],['bike','#5f8a45'],['city','#d9603f'],['safari','#b07d3c'],['usa','#4f5f86'],['fe','#9d5e86'],['romantic','#c25f6e'],['sport','#c2572b'],['music','#7a4fc0'],['fest','#c2387a'],['any','#2E2238']];
 let S=null;
+// ---------- מונה אנונימי: רק מספרים מצטברים. בלי עוגיות, בלי מזהה, בלי טקסט החיפוש. ריק = כבוי
+const STATS='';
+function hit(k,v){if(!STATS||navigator.doNotTrack==='1'||navigator.globalPrivacyControl)return;
+ try{navigator.sendBeacon(STATS+'/c',JSON.stringify([[k,String(v)]]));}catch(e){}}
+function hits(a){if(!STATS||navigator.doNotTrack==='1'||navigator.globalPrivacyControl)return;try{navigator.sendBeacon(STATS+'/c',JSON.stringify(a));}catch(e){}}
 const PCOL={sky:'#2f6fd6',gf:'#2f8f5b',kayak:'#e06a2c',momo:'#7a4fc0',exp:'#1f4f8a',avia:'#c2387a'};
 
 // ---------- שפה
@@ -1869,7 +1891,7 @@ function applyLang(){
  $('#howT').textContent=t('howT');
  $('#hw').innerHTML=`<div class="hw3">${[1,2,3].map(i=>`<div><i>${i}</i><b>${esc(t('how'+i))}</b><p>${esc(t('how'+i+'t'))}</p></div>`).join('')}</div>`;
  $('#faqT').textContent=t('faq');$('#faqs').innerHTML=[1,2,3,4].map(i=>`<details><summary>${esc(t('q'+i))}</summary><p>${esc(t('a'+i))}</p></details>`).join('');
- $('#foot').textContent=t('footer');$('#editBtn').textContent=t('edit');dnames=null;
+ $('#foot').textContent=t('footer');{const f=L==='he'?'legal.html':'legal-en.html';$('#legal').setAttribute('aria-label',t('lgNav'));$('#legal').innerHTML=['terms','privacy','cookies','access','affiliate','contact'].map(k=>`<a href="${f}#${k}">${esc(t('lg_'+k))}</a>`).join('');}$('#editBtn').textContent=t('edit');dnames=null;$('#seo').classList.toggle('hid',L!=='he');
  if(S){S.lang=L;renderPlan();}
 }
 $('.logo').addEventListener('click',e=>{if(document.body.classList.contains('inplan')){e.preventDefault();goHome();}});
@@ -1888,9 +1910,9 @@ function start(r,typeKey){S=r;S.lang=L;S.typeKey=typeKey||null;
 let HIST=[];
 function push(){HIST.push(JSON.stringify(S));}
 function goBack(){if(HIST.length){S=JSON.parse(HIST.pop());renderPlan();window.scrollTo(0,0);}else goHome();}
-function goHome(){document.body.classList.remove('inplan');$('#plan').classList.add('hid');$('#stick').classList.remove('on');S=null;window.scrollTo(0,0);}
-$('#sform').addEventListener('submit',e=>{e.preventDefault();const v=$('#q').value.trim();if(!v){$('#q').focus();return;}const r=M.parse(v);r._raw=v;start(r);});
-$('#tiles').addEventListener('click',e=>{const b=e.target.closest('[data-type]');if(!b)return;const k=b.dataset.type;const r=M.parse('');
+function goHome(){seenTo='';document.body.classList.remove('inplan');$('#plan').classList.add('hid');$('#stick').classList.remove('on');S=null;window.scrollTo(0,0);}
+$('#sform').addEventListener('submit',e=>{e.preventDefault();const v=$('#q').value.trim();if(!v){$('#q').focus();return;}const r=M.parse(v);r._raw=v;start(r);hits([['search','text']].concat((r.types||[]).slice(0,2).map(x=>['style',x])));});
+$('#tiles').addEventListener('click',e=>{const b=e.target.closest('[data-type]');if(!b)return;const k=b.dataset.type;hits([['search','tile'],['style',k]]);const r=M.parse('');
  if(k==='usa')r.region='usa';else if(k==='fe')r.region='fe';else if(k==='any')r.anywhere=true;else if(k==='safari'){r.types=['safari'];}else if(k==='city'){r.types=['city'];r.region='eu';}else r.types=[k];
  start(r,k);});
 $('#advBtn').addEventListener('click',()=>{const r=M.parse('');r.adults=2;start(r);openSheet();});
@@ -1907,7 +1929,13 @@ function stepOf(){if(evOn())return S.ev?((S.askPax||S.askKids)?1:3):2;if(!S.dep&
 function renderProg(cur){let lb=[t('stWhen'),t('stWho'),t('stWhere'),t('stGo')];
  if(evOn()){lb=[t('stEvent'),t('stWho'),t('stGo')];cur=cur===2?0:cur===1?1:2;}
  $('#prog').innerHTML=`<div class="prog"><button type="button" class="back" id="backBtn">${L==='he'||L==='ar'?'→':'←'} ${esc(t('back'))}</button><div class="dots">${lb.map((x,i)=>`<i class="${i<cur?'done':i===cur?'cur':''}">${esc(x)}</i>`).join('')}</div></div>`;}
-function renderPlan(){S.lang=L;evSync();renderSum();const o=[],cur=stepOf();renderProg(cur);
+// יעד ואירוע נספרים פעם אחת כשמגיעים למסך המחירים
+let seenTo='';
+function countDest(cur){if(cur!==3||!S.to)return;const k=S.to+(S.ev||'');if(k===seenTo)return;seenTo=k;hits([['dest',S.to]].concat(S.ev?[['event',S.ev]]:[]));}
+$('#planIn').addEventListener('click',e=>{const a=e.target.closest('a[data-p]');if(a)hits([['out',a.dataset.p]].concat(S.to?[['outdest',S.to]]:[]));const x=e.target.closest('a.bk');if(x)hit('out','booking');});
+$('#stickA').addEventListener('click',()=>{const m=$('#planIn [data-main]');if(m)hits([['out',m.dataset.p]].concat(S&&S.to?[['outdest',S.to]]:[]));});
+$('#infoBox').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;if(a.classList.contains('bk'))hit('out','booking');else if(a.closest('.evl'))hit('out',a.href.includes('/maps/')?'maps':'tickets');else hit('out','maps');});
+function renderPlan(){S.lang=L;evSync();renderSum();const o=[],cur=stepOf();renderProg(cur);countDest(cur);
  if(cur===0){o.push(`<h2 class="qh">${esc(t('whenQ'))}</h2><div class="qs">${esc(t('whenS'))}</div><div class="bigc" data-q="when">${quickWhen()}</div>`);}
  else if(cur===1){o.push(`<h2 class="qh">${esc(S.askPax?t('whoQ'):t('kidAge'))}</h2>`);
   if(S.askPax)o.push(`<div class="bigc">${[[1,0,t('pSolo')],[2,0,t('pCouple')],[2,1,t('pC1')],[2,2,t('pC2')]].map(x=>`<button type="button" data-pre="${x[0]},${x[1]}"${S.adults===x[0]&&S.kids.length===x[1]&&!S.infants?' class="on"':''}>${esc(x[2])}</button>`).join('')}</div><div class="sub2">${esc(t('pExact'))}</div>`);
@@ -1950,7 +1978,7 @@ function results(o){
  const pr=S.to?M.price(S):null;
  const vq=S.to?M.verdict(S.to,S):null;
  o.push(`<h2 class="ph2">${esc(t('ptitle',{n:String(list.length)}))}</h2><div class="ready">${esc(t('ready2'))}${vq?` <span class="b ${vq.lvl} vb">${esc(t('b_'+vq.lvl))} · ⁦${vq.lo}°–${vq.hi}°C⁩</span>`:''}</div>`);
- o.push(`<div class="pgrid">${list.map((p,i)=>`<a class="pt" style="--pc:${PCOL[p.id]}" href="${esc(p.url(S))}" target="_blank" rel="noopener"${i===0?` data-main="1" data-name="${esc(p.name)}"`:''}>${i===0?`<i class="rec">★ ${esc(t('recommended'))}</i>`:''}<b>${esc(p.name)}</b><small>${esc(t('p_'+p.id))}</small>${pr?`<div class="pp"><span>${esc(t('estLbl'))}</span><strong>${usd(pr.lo)}–${usd(pr.hi)}</strong></div>`:''}<span class="cta">${esc(t('showP'))}<em aria-hidden="true">${arrow()}</em></span></a>`).join('')}</div>`);
+ o.push(`<div class="pgrid">${list.map((p,i)=>`<a class="pt" data-p="${p.id}" style="--pc:${PCOL[p.id]}" href="${esc(p.url(S))}" target="_blank" rel="noopener"${i===0?` data-main="1" data-name="${esc(p.name)}"`:''}>${i===0?`<i class="rec">★ ${esc(t('recommended'))}</i>`:''}<b>${esc(p.name)}</b><small>${esc(t('p_'+p.id))}</small>${pr?`<div class="pp"><span>${esc(t('estLbl'))}</span><strong>${usd(pr.lo)}–${usd(pr.hi)}</strong></div>`:''}<span class="cta">${esc(t('showP'))}<em aria-hidden="true">${arrow()}</em></span></a>`).join('')}</div>`);
  if(pr)o.push(`<div class="free">ⓘ ${esc(t(S.oneway?'estNoteOW':'estNote'))}</div>`);
  o.push(`<div class="free">✓ ${esc(t('freeNote'))}</div>`);
  if(S.bags)o.push(`<div class="hint">🧳 ${esc(t('bagHint'))}</div>`);
@@ -2062,7 +2090,7 @@ function step(k,d){if(k==='adults')S.adults=Math.max(1,Math.min(9,S.adults+d));
 
 // ---------- גיליון עריכה
 $('#editBtn').addEventListener('click',openSheet);
-function dt(id,val){return `<span class="dt">${val?esc(fmt(val)):'—'}<input type="date" id="${id}" value="${val||''}" min="${M.iso(M.today())}" lang="${L}"></span>`;}
+function dt(id,val){return `<span class="dt">${val?esc(fmt(val)):'—'}<input type="date" id="${id}" value="${val||''}" min="${M.iso(M.today())}" lang="${L}" aria-label="${esc(t(id==='eDep'?'dep':'ret'))}"></span>`;}
 function openSheet(){const all=Object.keys(M.DEST).concat(Object.keys(M.ORIG)).filter((c,i,a)=>a.indexOf(c)===i);
  const byName=a=>a.sort((x,y)=>cn(x).localeCompare(cn(y),LOCALE[L].split('-u')[0]));
  const pool=(S.types.filter(x=>x!=='family').length||S.region)?M.typePool(S.types,S.region):Object.keys(M.DEST);if(S.to&&!pool.includes(S.to))pool.push(S.to);
@@ -2118,6 +2146,9 @@ function loadStars(){if(!GKEY)return;
  }).catch(()=>{});}
 
 applyLang();
+function fromHash(){const ev=/^#e=([A-Za-z0-9-]{8,40})$/.exec(location.hash);if(ev){history.replaceState(null,'',location.pathname);const e=M.evById(ev[1]),d=e&&e.days.find(x=>x>=M.iso(M.add(M.today(),2)));const r=M.parse('');if(e)r.types=[e.k];if(e&&!d)r.evCat=e.cat;start(r);if(d){evAttach(e.id,d);renderPlan();}hits([['search','guide']]);return;}const m=/^#q=(.{1,900})$/.exec(location.hash);if(!m)return;let v='';try{v=decodeURIComponent(m[1]).slice(0,300).trim();}catch(e){}history.replaceState(null,'',location.pathname);if(!v)return;const r=M.parse(v);r._raw=v;start(r);hits([['search','guide']]);}
+fromHash();window.addEventListener('hashchange',fromHash);
+hits([['view','all'],['lang',L],['device',innerWidth<760?'phone':'computer']]);
 }
 </script>
 <style id="skin">
@@ -2155,6 +2186,7 @@ h1,h2,h3{font-weight:600;letter-spacing:-.3px}
 .faqs{padding-top:24px}
 footer{background:#0d2b4e}
 footer b{font-family:Rubik,sans-serif}
+#legal{flex-basis:100%;display:flex;flex-wrap:wrap;gap:4px 18px}#legal a{color:#fff;text-decoration:underline;text-underline-offset:3px;min-height:32px;display:inline-flex;align-items:center;font-size:15px}
 .sum{background:#fff;border-bottom:1px solid var(--line)}
 .edit{border-radius:999px!important;border-width:1px!important}
 .back{background:#fff;border:1px solid var(--line);border-radius:999px;font-weight:500}
@@ -2193,6 +2225,7 @@ footer b{font-family:Rubik,sans-serif}
 .free{font-size:13px}
 .stick a{border-radius:999px;font-weight:600;background:#0b6bde}
 .b{border-radius:999px}
+.seo{padding:26px 16px 30px}.seo h2{font-size:22px;margin-bottom:12px}.chips a{border:1px solid var(--line);background:#fff;color:#0a57b5;border-radius:999px;min-height:40px;padding:0 14px;font-size:15px;font-weight:500;text-decoration:none;display:inline-flex;align-items:center}.inplan .seo{display:none}
 .evf{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
 .chips{display:flex;flex-wrap:wrap;gap:7px}
 .chips button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;min-height:40px;padding:0 14px;font-size:15px;font-weight:500;cursor:pointer}
