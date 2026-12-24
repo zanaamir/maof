@@ -1,7 +1,7 @@
 /* מחרוזות ממשק: [he, en, fr, es, ru, ar, zh] */
 var I18N={
 lname:['עברית','English','Français','Español','Русский','العربية','中文'],
-title:['Flyvo — חיפוש טיסות חכם','Flyvo — smart flight search','Flyvo — recherche de vols intelligente','Flyvo — búsqueda de vuelos inteligente','Flyvo — умный поиск авиабилетов','Flyvo — بحث ذكي عن الرحلات','Flyvo — 智能机票搜索'],
+title:['Flyvo: השוואת טיסות ב־6 אתרים בחיפוש אחד','Flyvo — smart flight search','Flyvo — recherche de vols intelligente','Flyvo — búsqueda de vuelos inteligente','Flyvo — умный поиск авиабилетов','Flyvo — بحث ذكي عن الرحلات','Flyvo — 智能机票搜索'],
 tagline:['ספרו לנו על הטיול. אנחנו נמצא את הטיסה.','Tell us the trip. We’ll find the flight.','Racontez-nous le voyage. On trouve le vol.','Cuéntanos el viaje. Nosotros encontramos el vuelo.','Расскажите о поездке — мы найдём рейс.','أخبرنا عن رحلتك، ونحن نجد الطيران.','说出你的旅程，我们帮你找航班。'],
 h1:['חיפוש אחד. כל אתרי הטיסות.','One search. Every flight site.','Une recherche. Tous les sites de vols.','Una búsqueda. Todos los sitios de vuelos.','Один поиск. Все сайты авиабилетов.','بحث واحد. كل مواقع الطيران.','一次搜索，覆盖所有机票网站'],
 sub:['כותבים פעם אחת לאן, מתי ומי טס. Flyvo פותחת לכם את החיפוש מוכן ב־6 אתרי הטיסות המובילים.','Describe your trip once. Flyvo opens a ready-made search on the 6 leading flight sites.','Décrivez votre voyage une fois. Flyvo ouvre une recherche prête sur les 6 meilleurs sites de vols.','Describe tu viaje una vez. Flyvo abre la búsqueda lista en los 6 mejores sitios de vuelos.','Опишите поездку один раз. Flyvo откроет готовый поиск на 6 ведущих сайтах авиабилетов.','صِف رحلتك مرة واحدة. يفتح لك Flyvo بحثًا جاهزًا في أفضل 6 مواقع رحلات.','描述一次行程，Flyvo 即在 6 大机票网站为你打开现成的搜索。'],
