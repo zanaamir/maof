@@ -1,0 +1,7 @@
+fails_*.json
+preview/
+.env*
+*.key
+*.pem
+__pycache__/
+fonts/

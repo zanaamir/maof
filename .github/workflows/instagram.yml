@@ -3,18 +3,23 @@ on:
   schedule:
     - cron: '17 6 * * *'   # 08:17 שעון ישראל (חורף)
   workflow_dispatch: {}
-permissions:
-  contents: write
+permissions: {}
+concurrency: instagram
 jobs:
   post:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    if: vars.INSTAGRAM_ON == '1'   # כבוי עד שמגדירים את המשתנה הזה
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - name: Install image tools
         run: |
-          pip install pillow
+          pip install pillow==13.0.0
           mkdir -p fonts
-          curl -sL -o fonts/Rubik.ttf "https://github.com/google/fonts/raw/main/ofl/rubik/Rubik%5Bwght%5D.ttf"
+          curl -fsSL -o fonts/Rubik.ttf "https://github.com/google/fonts/raw/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/rubik/Rubik%5Bwght%5D.ttf"
+          echo "a9d4346494aafd1327d0f4c82a424ba3709c88249489851215ac4b8df1e6cb0f  fonts/Rubik.ttf" | sha256sum -c
       - name: Pick today's campaign
         env:
           ORIGIN: ${{ vars.ORIGIN || 'TLV' }}

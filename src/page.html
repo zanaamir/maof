@@ -2,6 +2,8 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
+<!--CSP-->
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Flyvo — compare the flight comparison sites</title>
 <meta name="claude:search" content="Flyvo, a multilingual flight search and comparison site in 7 languages. Describe a trip in your own words or tap a vacation style such as beach, ski, Europe or safari; it shows real seasonal temperatures, a good-time verdict and an estimated USD price range, then opens ready-filled searches on Skyscanner, Google Flights, Kayak, Momondo and Expedia. Warm plum, terracotta and sand design with a paper-plane A logo.">
@@ -9,7 +11,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%230b6bde'/%3E%3Cpath d='M16 37V13H31M16 25H27' stroke='%23FFF8F2' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cg fill='%23F2A541'%3E%3Ccircle cx='33' cy='25' r='2'/%3E%3Ccircle cx='38.5' cy='25' r='2'/%3E%3C/g%3E%3Cpath d='M24 3 28.4 12.2 24 10.2 19.6 12.2Z' fill='%23E06C4F' transform='translate%2814 4%29 rotate%2890 24 9%29'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@800&family=Rubik:wght@400;500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
-<script>/* עיצוב בהיר קבוע */document.documentElement.dataset.theme='light';</script>
+<script>/* עיצוב בהיר קבוע */document.documentElement.dataset.theme='light';
+/* הגנה מהטמעה באתר זר (clickjacking) */if(self!==top&&/(^|\.)(github\.io|flyvo\.[a-z.]+|getflyvo\.com)$/.test(location.hostname))document.documentElement.style.display='none';</script>
 <style>
 :root{color-scheme:light dark;--plum:#2E2238;--terra:light-dark(#d9603f,#ec8366);--terrah:light-dark(#c25033,#f29a80);--saff:#F2A541;--teal:light-dark(#2f7d74,#6fc2b6);--bg:light-dark(#FFF8F2,#1b1720);--card:light-dark(#fff,#262030);--sand:light-dark(#FBE3D4,#2b2232);--soft:light-dark(#f8ece3,#30283a);--line:light-dark(#efdccf,#3e3449);--ink:light-dark(#2E2238,#f6eee7);--mute:light-dark(#6f6274,#b9abbb);--f:Rubik,'IBM Plex Sans Arabic','Noto Sans SC',system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -35,7 +38,7 @@ button,input,select{font:inherit;color:inherit}a{color:inherit}
 .lang{margin-inline-start:auto;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:8px 10px;min-height:42px;font-weight:700;font-size:15px}
 </style>
 <header class="top"><div class="wrap bar">
- <a class="logo" href="#top" onclick="if(document.body.classList.contains('inplan')){event.preventDefault();goHome();}" aria-label="Flyvo"><svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#2E2238"/><path d="M16 37V13H31M16 25H27" stroke="#FFF8F2" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g fill="#F2A541"><circle cx="33" cy="25" r="2"/><circle cx="38.5" cy="25" r="2"/></g><path d="M24 3 28.4 12.2 24 10.2 19.6 12.2Z" fill="#E06C4F" transform="translate(14 4) rotate(90 24 9)"/></svg><b>flyvo</b></a>
+ <a class="logo" href="#top" aria-label="Flyvo"><svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#2E2238"/><path d="M16 37V13H31M16 25H27" stroke="#FFF8F2" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g fill="#F2A541"><circle cx="33" cy="25" r="2"/><circle cx="38.5" cy="25" r="2"/></g><path d="M24 3 28.4 12.2 24 10.2 19.6 12.2Z" fill="#E06C4F" transform="translate(14 4) rotate(90 24 9)"/></svg><b>flyvo</b></a>
  <select class="lang" id="lang" aria-label="Language"></select>
 </div></header>
 
@@ -67,7 +70,7 @@ button,input,select{font:inherit;color:inherit}a{color:inherit}
  <div class="eye" id="eye"></div>
  <h1 id="h1"></h1>
  <p class="sub" id="sub"></p>
- <form class="sbox" id="sform"><input id="q" autocomplete="off" aria-label="search"><button class="go" id="goBtn" type="submit"></button></form>
+ <form class="sbox" id="sform"><input id="q" maxlength="300" autocomplete="off" aria-label="search"><button class="go" id="goBtn" type="submit"></button></form>
  <div class="or"><b id="orpick"></b><button type="button" class="lnk" id="advBtn"></button></div>
  <div class="tiles" id="tiles"></div>
 </div></section>
@@ -277,6 +280,7 @@ function applyLang(){
  $('#foot').textContent=t('footer');$('#editBtn').textContent=t('edit');dnames=null;
  if(S){S.lang=L;renderPlan();}
 }
+$('.logo').addEventListener('click',e=>{if(document.body.classList.contains('inplan')){e.preventDefault();goHome();}});
 $('#lang').addEventListener('change',e=>{L=e.target.value;try{localStorage.setItem('flyvo-lang',L);}catch(x){}applyLang();});
 
 // ---------- התחלה

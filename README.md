@@ -41,3 +41,8 @@ Settings → Pages → Deploy from a branch → `main` / root.
 
 ## הכנסות: תוכניות שותפים
 Travelpayouts, Skyscanner (דרך Impact), Expedia Group Travel Creator Program, Booking.com (דרך CJ). אחרי האישור מכניסים את מזהי השותף לקישורים ב־`src/engine.js`.
+
+## אבטחה
+- `build.py` מוסיף ל-index.html מדיניות CSP עם חתימה לכל סקריפט. עורכים רק את `src/` ואז מריצים `python3 build.py`; עריכה ידנית של סקריפט ב-index.html תגרום לדפדפן לחסום אותו.
+- פרסום אוטומטי לאינסטגרם כבוי עד שמגדירים את משתנה המאגר `INSTAGRAM_ON=1` (Settings → Secrets and variables → Actions → Variables).
+- סודות נשמרים רק ב-GitHub Secrets, לעולם לא בקוד.
