@@ -659,7 +659,7 @@ function typePool(types,region){
 function mapsURL(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);}
 function bookingURL(c,q){var H=HOTELS[c];var d=dates(q);var kids=(q.kids||[]).concat(Array(q.infants||0).fill(0));
  var u='https://www.booking.com/searchresults.'+BKL[q.lang||'he']+'.html?ss='+encodeURIComponent(H?H.ss:DEST[c].en)+'&checkin='+d.dep+'&checkout='+(d.ret||iso(add(pd(d.dep),q.nights||7)))+'&group_adults='+(q.adults||2)+'&group_children='+kids.length+'&no_rooms=1&selected_currency='+((q.lang||'he')==='he'?'ILS':'USD');
- kids.forEach(function(a){u+='&age='+a;});return u;}
+ kids.forEach(function(a){u+='&age='+a;});return aff('booking',u);}
 // ---------- המלצות יעדים
 function suggest(q,n){
  var mo=q.month?+q.month.slice(5):q.dep?+q.dep.slice(5,7):0,fam=(q.kids&&q.kids.length)||q.infants;
@@ -740,11 +740,29 @@ var PROV=[
    var d=dates(q);function dm(s){return s.slice(8,10)+s.slice(5,7);}
    var k=(q.kids||[]),ch=k.filter(function(a){return a<12;}).length,ad=(q.adults||1)+k.length-ch;
    var s=q.from+dm(d.dep)+q.to+(d.ret?dm(d.ret):'')+((q.cabin==='business')?'c':'')+Math.min(ad,9)+(ch||q.infants?Math.min(ch,9)+''+(q.infants?Math.min(q.infants,9):''):'');
-   return 'https://www.aviasales.com/search/'+s+(TP_MARKER?'?marker='+TP_MARKER:'');
+   return 'https://www.aviasales.com/search/'+s;
   }}
 ];
-// מזהה שותף של Travelpayouts (marker). ריק = קישור רגיל בלי עמלה
-var TP_MARKER='';
+// ---------- שותפים (affiliate) – המקום היחיד שמגדירים בו מזהים
+// ריק = קישור רגיל בלי עמלה. המזהים האלה גלויים בקישור ולכן מותר שיהיו כאן; סיסמאות ו־API tokens אסור.
+// add  = פרמטר שמתווסף לסוף הקישור, למשל 'marker=123456' (Travelpayouts → Aviasales)
+// wrap = קישור מעקב של הרשת, עם {url} במקום כתובת היעד, למשל 'https://example.com/click?id=123&u={url}'
+// העמלות לא משפיעות על סדר האתרים: rank() לא קורא את הטבלה הזו.
+var AFF={
+ avia:{add:'',wrap:''},   // Travelpayouts
+ exp:{add:'',wrap:''},    // Travelpayouts (Expedia) או תוכנית ישירה
+ booking:{add:'',wrap:''},// Travelpayouts (Booking.com) או Stay22 – קישורי מלונות
+ kayak:{add:'',wrap:''},  // KAYAK Affiliate Network
+ momo:{add:'',wrap:''},   // KAYAK Affiliate Network (כולל Momondo)
+ sky:{add:'',wrap:''}     // Skyscanner Partners (Impact)
+ // Google Flights: אין תוכנית שותפים
+};
+function affOn(id){var a=AFF[id];return !!(a&&(a.add||a.wrap));}
+function aff(id,u){var a=AFF[id];if(!a)return u;
+ if(a.add)u+=(u.indexOf('?')<0?'?':'&')+a.add;
+ if(/^https:\/\/.*\{url\}/.test(a.wrap||''))u=a.wrap.split('{url}').join(encodeURIComponent(u));
+ return u;}
+PROV.forEach(function(p){var raw=p.url;p.url=function(q){return aff(p.id,raw(q));};});
 
 // Google Flights: פרמטר tfs (Protobuf ב-Base64), באותו מבנה שגוגל עצמה משתמשת בו
 var GAIR={MOW:'SVO',BJS:'PEK',SHA:'PVG',LON:'LHR',PAR:'CDG',ROM:'FCO',MIL:'MXP',NYC:'JFK',STO:'ARN',BUH:'OTP',TYO:'HND',SEL:'ICN',CHI:'ORD',WAS:'IAD',YTO:'YYZ',BUE:'EZE',RIO:'GIG',ORL:'MCO',BUS:'BUS'};
@@ -794,6 +812,6 @@ function validate(q){
  return e;
 }
 function plusMonths(n,now){var t=today(now),d=mk(t.getFullYear(),t.getMonth()+1+n,1);return d.getFullYear()+'-'+pad(d.getMonth()+1);}
-return {BIKE:BIKE,plusMonths:plusMonths,ORIG:ORIG,place:place,cname:cname,hours:hours,distKm:distKm,price:price,climate:climate,LANGS:LANGS,xlate:xlate,HOTELS:HOTELS,typePool:typePool,mapsURL:mapsURL,bookingURL:bookingURL,SKI:SKI,verdict:verdict,gTfs:gTfs,DEST:DEST,REG:REG,TYPES:TYPES,HOL:HOL,MN:MNAMES,parse:parse,suggest:suggest,PROV:PROV,rank:rank,dates:dates,validate:validate,iso:iso,pd:pd,add:add,diff:diff,today:today,norm:norm};
+return {AFF:AFF,aff:aff,affOn:affOn,BIKE:BIKE,plusMonths:plusMonths,ORIG:ORIG,place:place,cname:cname,hours:hours,distKm:distKm,price:price,climate:climate,LANGS:LANGS,xlate:xlate,HOTELS:HOTELS,typePool:typePool,mapsURL:mapsURL,bookingURL:bookingURL,SKI:SKI,verdict:verdict,gTfs:gTfs,DEST:DEST,REG:REG,TYPES:TYPES,HOL:HOL,MN:MNAMES,parse:parse,suggest:suggest,PROV:PROV,rank:rank,dates:dates,validate:validate,iso:iso,pd:pd,add:add,diff:diff,today:today,norm:norm};
 })();
 if(typeof module!=='undefined')module.exports=Maof;

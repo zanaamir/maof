@@ -276,7 +276,7 @@ function applyLang(){
  $('#tiles').innerHTML=TILES.map(x=>`<button type="button" class="tile" data-type="${x[0]}" style="background:${x[1]};--tc:${x[1]}"><svg viewBox="0 0 48 48" aria-hidden="true">${ICON[x[0]]}</svg><span><b>${esc(t('t_'+x[0]))}</b></span></button>`).join('');
  $('#howT').textContent=t('howT');
  $('#hw').innerHTML=`<div class="hw3">${[1,2,3].map(i=>`<div><i>${i}</i><b>${esc(t('how'+i))}</b><p>${esc(t('how'+i+'t'))}</p></div>`).join('')}</div>`;
- $('#faqT').textContent=t('faq');$('#faqs').innerHTML=[1,2,3].map(i=>`<details><summary>${esc(t('q'+i))}</summary><p>${esc(t('a'+i))}</p></details>`).join('');
+ $('#faqT').textContent=t('faq');$('#faqs').innerHTML=[1,2,3,4].map(i=>`<details><summary>${esc(t('q'+i))}</summary><p>${esc(t('a'+i))}</p></details>`).join('');
  $('#foot').textContent=t('footer');$('#editBtn').textContent=t('edit');dnames=null;
  if(S){S.lang=L;renderPlan();}
 }

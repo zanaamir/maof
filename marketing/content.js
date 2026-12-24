@@ -3,7 +3,7 @@ const fs=require('fs'),vm=require('vm'),path=require('path');
 const root=path.join(__dirname,'..');
 const ctx={console};vm.createContext(ctx);
 for(const f of ['data.js','engine.js','i18n.js'])vm.runInContext(fs.readFileSync(path.join(root,'src',f),'utf8').replace(/if\(typeof module[^\n]*\n?/g,''),ctx);
-const M=ctx.Maof,ORIGIN=process.env.ORIGIN||'TLV',SITE=process.env.SITE_URL||'https://zanaamir.github.io/maof/';
+const M=ctx.Maof,ORIGIN=process.env.ORIGIN||'TLV',SITE=process.env.SITE_URL||'https://flyvo.co.il/';
 const now=new Date(process.env.DATE||Date.now());
 const day=Math.floor(now/864e5);
 const ym=M.plusMonths(1,now);

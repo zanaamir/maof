@@ -23,7 +23,7 @@ jobs:
       - name: Pick today's campaign
         env:
           ORIGIN: ${{ vars.ORIGIN || 'TLV' }}
-          SITE_URL: ${{ vars.SITE_URL || 'https://zanaamir.github.io/maof/' }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://flyvo.co.il/' }}
         run: node marketing/content.js > /tmp/content.json && cat /tmp/content.json
       - name: Render image
         run: |

@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-g9WrntuWWmVNKSY1T+PnGZ9oXGmWjnv4uv6L0ZDBuik=' 'sha256-fkGhHzzSwXGaEU/xLN4rffpZ0YuFGdGCyxfE7e7ombs=' 'sha256-PJ9UPNG5kALdUErgOBaX3E6yEP/kLVlOkHizG83TQRQ='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-g9WrntuWWmVNKSY1T+PnGZ9oXGmWjnv4uv6L0ZDBuik=' 'sha256-8S/zdT+XdPzFhFpcq1/to29RJ7frp2Imbyfsk428VTQ=' 'sha256-f2T1OA6xbkBb+2LHIKxqq9clrKpEY9b2L47hOPRbFKE='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Flyvo — compare the flight comparison sites</title>
@@ -1129,7 +1129,7 @@ function typePool(types,region){
 function mapsURL(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);}
 function bookingURL(c,q){var H=HOTELS[c];var d=dates(q);var kids=(q.kids||[]).concat(Array(q.infants||0).fill(0));
  var u='https://www.booking.com/searchresults.'+BKL[q.lang||'he']+'.html?ss='+encodeURIComponent(H?H.ss:DEST[c].en)+'&checkin='+d.dep+'&checkout='+(d.ret||iso(add(pd(d.dep),q.nights||7)))+'&group_adults='+(q.adults||2)+'&group_children='+kids.length+'&no_rooms=1&selected_currency='+((q.lang||'he')==='he'?'ILS':'USD');
- kids.forEach(function(a){u+='&age='+a;});return u;}
+ kids.forEach(function(a){u+='&age='+a;});return aff('booking',u);}
 // ---------- המלצות יעדים
 function suggest(q,n){
  var mo=q.month?+q.month.slice(5):q.dep?+q.dep.slice(5,7):0,fam=(q.kids&&q.kids.length)||q.infants;
@@ -1210,11 +1210,29 @@ var PROV=[
    var d=dates(q);function dm(s){return s.slice(8,10)+s.slice(5,7);}
    var k=(q.kids||[]),ch=k.filter(function(a){return a<12;}).length,ad=(q.adults||1)+k.length-ch;
    var s=q.from+dm(d.dep)+q.to+(d.ret?dm(d.ret):'')+((q.cabin==='business')?'c':'')+Math.min(ad,9)+(ch||q.infants?Math.min(ch,9)+''+(q.infants?Math.min(q.infants,9):''):'');
-   return 'https://www.aviasales.com/search/'+s+(TP_MARKER?'?marker='+TP_MARKER:'');
+   return 'https://www.aviasales.com/search/'+s;
   }}
 ];
-// מזהה שותף של Travelpayouts (marker). ריק = קישור רגיל בלי עמלה
-var TP_MARKER='';
+// ---------- שותפים (affiliate) – המקום היחיד שמגדירים בו מזהים
+// ריק = קישור רגיל בלי עמלה. המזהים האלה גלויים בקישור ולכן מותר שיהיו כאן; סיסמאות ו־API tokens אסור.
+// add  = פרמטר שמתווסף לסוף הקישור, למשל 'marker=123456' (Travelpayouts → Aviasales)
+// wrap = קישור מעקב של הרשת, עם {url} במקום כתובת היעד, למשל 'https://example.com/click?id=123&u={url}'
+// העמלות לא משפיעות על סדר האתרים: rank() לא קורא את הטבלה הזו.
+var AFF={
+ avia:{add:'',wrap:''},   // Travelpayouts
+ exp:{add:'',wrap:''},    // Travelpayouts (Expedia) או תוכנית ישירה
+ booking:{add:'',wrap:''},// Travelpayouts (Booking.com) או Stay22 – קישורי מלונות
+ kayak:{add:'',wrap:''},  // KAYAK Affiliate Network
+ momo:{add:'',wrap:''},   // KAYAK Affiliate Network (כולל Momondo)
+ sky:{add:'',wrap:''}     // Skyscanner Partners (Impact)
+ // Google Flights: אין תוכנית שותפים
+};
+function affOn(id){var a=AFF[id];return !!(a&&(a.add||a.wrap));}
+function aff(id,u){var a=AFF[id];if(!a)return u;
+ if(a.add)u+=(u.indexOf('?')<0?'?':'&')+a.add;
+ if(/^https:\/\/.*\{url\}/.test(a.wrap||''))u=a.wrap.split('{url}').join(encodeURIComponent(u));
+ return u;}
+PROV.forEach(function(p){var raw=p.url;p.url=function(q){return aff(p.id,raw(q));};});
 
 // Google Flights: פרמטר tfs (Protobuf ב-Base64), באותו מבנה שגוגל עצמה משתמשת בו
 var GAIR={MOW:'SVO',BJS:'PEK',SHA:'PVG',LON:'LHR',PAR:'CDG',ROM:'FCO',MIL:'MXP',NYC:'JFK',STO:'ARN',BUH:'OTP',TYO:'HND',SEL:'ICN',CHI:'ORD',WAS:'IAD',YTO:'YYZ',BUE:'EZE',RIO:'GIG',ORL:'MCO',BUS:'BUS'};
@@ -1264,7 +1282,7 @@ function validate(q){
  return e;
 }
 function plusMonths(n,now){var t=today(now),d=mk(t.getFullYear(),t.getMonth()+1+n,1);return d.getFullYear()+'-'+pad(d.getMonth()+1);}
-return {BIKE:BIKE,plusMonths:plusMonths,ORIG:ORIG,place:place,cname:cname,hours:hours,distKm:distKm,price:price,climate:climate,LANGS:LANGS,xlate:xlate,HOTELS:HOTELS,typePool:typePool,mapsURL:mapsURL,bookingURL:bookingURL,SKI:SKI,verdict:verdict,gTfs:gTfs,DEST:DEST,REG:REG,TYPES:TYPES,HOL:HOL,MN:MNAMES,parse:parse,suggest:suggest,PROV:PROV,rank:rank,dates:dates,validate:validate,iso:iso,pd:pd,add:add,diff:diff,today:today,norm:norm};
+return {AFF:AFF,aff:aff,affOn:affOn,BIKE:BIKE,plusMonths:plusMonths,ORIG:ORIG,place:place,cname:cname,hours:hours,distKm:distKm,price:price,climate:climate,LANGS:LANGS,xlate:xlate,HOTELS:HOTELS,typePool:typePool,mapsURL:mapsURL,bookingURL:bookingURL,SKI:SKI,verdict:verdict,gTfs:gTfs,DEST:DEST,REG:REG,TYPES:TYPES,HOL:HOL,MN:MNAMES,parse:parse,suggest:suggest,PROV:PROV,rank:rank,dates:dates,validate:validate,iso:iso,pd:pd,add:add,diff:diff,today:today,norm:norm};
 })();
 if(typeof module!=='undefined')module.exports=Maof;
 
@@ -1458,7 +1476,9 @@ q2:['איך מחושב המחיר המשוער?','How is the price estimated?','
 a2:['לפי מרחק הטיסה, העונה, המחלקה והרכב הנוסעים, בדולרים. זה טווח ריאלי ולא מחיר חי; המחיר המדויק מופיע באתר ההשוואה.','From flight distance, season, cabin and travelers, in USD. It’s a realistic range, not a live fare; exact prices are on the comparison site.','Selon la distance, la saison, la classe et les voyageurs, en USD. Fourchette réaliste, pas un tarif en direct.','Según distancia, temporada, clase y viajeros, en USD. Rango realista, no tarifa en vivo.','По расстоянию, сезону, классу и составу, в USD. Это ориентир, а не живая цена.','حسب المسافة والموسم والدرجة والمسافرين، بالدولار. نطاق واقعي وليس سعراً مباشراً.','按距离、季节、舱位和乘客估算（美元），为参考区间，非实时价格。'],
 q3:['למה צריך את גילאי הילדים?','Why do you need children’s ages?','Pourquoi l’âge des enfants ?','¿Por qué la edad de los niños?','Зачем возраст детей?','لماذا أعمار الأطفال؟','为什么需要孩子年龄？'],
 a3:['מחיר כרטיס לילד ולתינוק תלוי בגיל ביום הטיסה, ולכן אנחנו מעבירים לאתרים את הגילאים המדויקים.','Child and infant fares depend on age on the day of travel, so we pass exact ages to each site.','Le tarif enfant dépend de l’âge le jour du vol ; nous transmettons l’âge exact.','La tarifa infantil depende de la edad el día del vuelo; enviamos la edad exacta.','Детский тариф зависит от возраста в день полёта, мы передаём точный возраст.','سعر تذكرة الطفل يعتمد على عمره يوم السفر، لذا نرسل الأعمار الدقيقة.','儿童票价取决于出行当天年龄，我们会传递准确年龄。'],
-footer:['Flyvo אינה סוכנות נסיעות. המחירים, הזמינות וההזמנה הם של אתרי ההשוואה וחברות התעופה. טמפרטורות ומחירים מוצגים בקירוב.','Flyvo is not a travel agency. Prices, availability and bookings belong to the comparison sites and airlines. Temperatures and prices are approximate.','Flyvo n’est pas une agence de voyages. Prix et réservations relèvent des comparateurs et compagnies. Températures et prix approximatifs.','Flyvo no es una agencia de viajes. Precios y reservas son de los comparadores y aerolíneas. Temperaturas y precios aproximados.','Flyvo — не турагентство. Цены и бронирование — на сайтах сравнения и авиакомпаний. Температуры и цены приблизительны.','Flyvo ليست وكالة سفر. الأسعار والحجز لدى مواقع المقارنة وشركات الطيران. الحرارة والأسعار تقريبية.','Flyvo 不是旅行社。价格与预订由比价网站和航空公司提供。气温与价格均为近似值。'],
+q4:['איך Flyvo מרוויחה?','How does Flyvo make money?','Comment Flyvo gagne-t-il de l’argent ?','¿Cómo gana dinero Flyvo?','Как Flyvo зарабатывает?','كيف تربح Flyvo؟','Flyvo 如何盈利？'],
+a4:['השימוש חינם. ייתכן שנקבל עמלה מחלק מהאתרים כשעוברים אליהם או מזמינים בהם דרכנו. אנחנו לא מוסיפים דבר למחיר, והעמלה לא משפיעה על סדר האתרים או על ההמלצות.','Flyvo is free. We may earn a commission from some sites when you visit or book through our links. We add nothing to the price, and commissions never affect the order of sites or our suggestions.','Flyvo est gratuit. Certains sites peuvent nous verser une commission quand vous les visitez ou réservez via nos liens. Nous n’ajoutons rien au prix, et cela n’influence ni l’ordre des sites ni nos suggestions.','Flyvo es gratis. Algunos sitios pueden pagarnos una comisión si los visitas o reservas con nuestros enlaces. No añadimos nada al precio y eso no influye en el orden de los sitios ni en las sugerencias.','Flyvo бесплатен. Некоторые сайты могут платить нам комиссию за переход или бронирование по нашим ссылкам. Мы ничего не добавляем к цене, и комиссия не влияет на порядок сайтов и рекомендации.','Flyvo مجانية. قد نحصل على عمولة من بعض المواقع عند زيارتها أو الحجز عبر روابطنا. لا نضيف شيئًا إلى السعر، ولا تؤثر العمولة في ترتيب المواقع أو الاقتراحات.','Flyvo 免费使用。您通过我们的链接访问或预订时，部分网站可能会向我们支付佣金。我们不会加价，佣金也不影响网站排序或推荐。'],
+footer:['Flyvo אינה סוכנות נסיעות. המחירים, הזמינות וההזמנה הם של אתרי ההשוואה וחברות התעופה. טמפרטורות ומחירים מוצגים בקירוב. ייתכן שנקבל עמלה על חלק מהקישורים, בלי תוספת למחיר.','Flyvo is not a travel agency. Prices, availability and bookings belong to the comparison sites and airlines. Temperatures and prices are approximate. We may earn a commission on some links; we add nothing to the price.','Flyvo n’est pas une agence de voyages. Prix et réservations relèvent des comparateurs et compagnies. Températures et prix approximatifs. Certains liens peuvent nous rapporter une commission, sans supplément de notre part.','Flyvo no es una agencia de viajes. Precios y reservas son de los comparadores y aerolíneas. Temperaturas y precios aproximados. Podemos recibir comisión por algunos enlaces, sin recargo de nuestra parte.','Flyvo — не турагентство. Цены и бронирование — на сайтах сравнения и авиакомпаний. Температуры и цены приблизительны. За некоторые ссылки мы можем получать комиссию, без наценки с нашей стороны.','Flyvo ليست وكالة سفر. الأسعار والحجز لدى مواقع المقارنة وشركات الطيران. الحرارة والأسعار تقريبية. قد نحصل على عمولة من بعض الروابط، دون أي زيادة منا على السعر.','Flyvo 不是旅行社。价格与预订由比价网站和航空公司提供。气温与价格均为近似值。部分链接可能为我们带来佣金，我们不会加价。'],
 howT:['איך זה עובד','How it works','Comment ça marche','Cómo funciona','Как это работает','كيف يعمل','如何使用']
 };
 var TAGS={
@@ -1529,7 +1549,7 @@ function applyLang(){
  $('#tiles').innerHTML=TILES.map(x=>`<button type="button" class="tile" data-type="${x[0]}" style="background:${x[1]};--tc:${x[1]}"><svg viewBox="0 0 48 48" aria-hidden="true">${ICON[x[0]]}</svg><span><b>${esc(t('t_'+x[0]))}</b></span></button>`).join('');
  $('#howT').textContent=t('howT');
  $('#hw').innerHTML=`<div class="hw3">${[1,2,3].map(i=>`<div><i>${i}</i><b>${esc(t('how'+i))}</b><p>${esc(t('how'+i+'t'))}</p></div>`).join('')}</div>`;
- $('#faqT').textContent=t('faq');$('#faqs').innerHTML=[1,2,3].map(i=>`<details><summary>${esc(t('q'+i))}</summary><p>${esc(t('a'+i))}</p></details>`).join('');
+ $('#faqT').textContent=t('faq');$('#faqs').innerHTML=[1,2,3,4].map(i=>`<details><summary>${esc(t('q'+i))}</summary><p>${esc(t('a'+i))}</p></details>`).join('');
  $('#foot').textContent=t('footer');$('#editBtn').textContent=t('edit');dnames=null;
  if(S){S.lang=L;renderPlan();}
 }
