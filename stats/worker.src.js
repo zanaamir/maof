@@ -9,7 +9,7 @@ const ALLOW={view:{all:1},search:{text:'חיפוש חופשי',tile:'בחירת 
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 const day=(n=0)=>new Date(Date.now()+n*864e5).toLocaleDateString('en-CA',{timeZone:'Asia/Jerusalem'});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const HEAD={'X-Frame-Options':'DENY','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex, nofollow','Cache-Control':'no-store','Strict-Transport-Security':'max-age=31536000','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"};
+const HEAD={'X-Frame-Options':'DENY','X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin','X-Robots-Tag':'noindex, nofollow','Cache-Control':'no-store','Strict-Transport-Security':'max-age=31536000','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"};
 const html=(b,st=200,h={})=>new Response(b,{status:st,headers:{'Content-Type':'text/html; charset=utf-8',...HEAD,...h}});
 let ready=false,B='/'; // B = נתיב הדשבורד. עם סוד ADMIN_PATH הוא נסתר, ובכתובת הראשית מוצג 404
 async function init(db){if(ready)return;await db.batch([db.prepare('CREATE TABLE IF NOT EXISTS n(d TEXT,k TEXT,v TEXT,c INTEGER NOT NULL,PRIMARY KEY(d,k,v)) WITHOUT ROWID'),db.prepare('CREATE TABLE IF NOT EXISTS fail(t TEXT PRIMARY KEY,c INTEGER NOT NULL)')]);ready=true;}
