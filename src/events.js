@@ -1,9 +1,11 @@
 // אירועים לטיסה: ספורט (s), הופעות (m), פסטיבלים ומסיבות (f).
-// כל תאריך נבדק מול האתר הרשמי או מול שני מקורות לפחות. נבדק לאחרונה: 24.12.2026
+// כל תאריך נבדק מול האתר הרשמי או מול שני מקורות לפחות. נבדק לאחרונה: 27.12.2026
 // [סוג, קטגוריה, יעד, תאריכים (כמה מופעים) או [התחלה,'~',סיום], שם בעברית, שם באנגלית, מקום, זמן נסיעה מהשדה, קישור רשמי ('' = חיפוש כרטיסים בגוגל), מילות זיהוי, דגלים]
 // דגלים: t = היום המדויק עוד עשוי לזוז · x = הכרטיסים הרשמיים אזלו
 var _B='https://www.nba.com/blazers/schedule',_C='https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase-fixtures-a/',_F='https://www.formula1.com/en/racing/2027';
 var _BM='https://www.brunomars.com/tour',_U2='https://www.u2.com/tours',_HS='https://www.hstyles.co.uk/tour',_OA='https://oasisinet.com/',_GA='https://shop.gracieabrams.com/pages/tour',_CX='https://www.charlixcx.com/tour';
+// תאריך העדכון האחרון של הרשימה. מוצג בעמודי האירועים
+var EVUPD='27.12.2026';
 var EVRAW=[
 // NBA – דני אבדיה (פורטלנד). המשחקים בניו יורק העונה (21.11, 21.12) כבר שוחקו
 ['s','nba','MIA',['2027-01-19'],'דני אבדיה במיאמי: פורטלנד נגד מיאמי היט','Deni Avdija: Portland at Miami Heat','Kaseya Center','0:20',_B,'avdija blazers'],
@@ -104,6 +106,14 @@ var EVRAW=[
 ['m','skz','BCN',['2027-07-24'],'סטריי קידס','Stray Kids','Estadi Olímpic Lluís Companys','0:20','','straykids'],
 ['m','skz','MIL',['2027-07-31'],'סטריי קידס','Stray Kids','San Siro','0:45','','straykids'],
 // ---- פסטיבלים ומסיבות
+// טראנס
+['f','trance','AMS',['2027-02-26','~','2027-02-27'],'A State of Trance רוטרדם','A State of Trance Rotterdam','Rotterdam Ahoy','0:50','https://festival.astateoftrance.com/rotterdam/','asot'],
+['f','trance','LAX',['2027-06-11','~','2027-06-12'],'A State of Trance לוס אנג׳לס','A State of Trance Los Angeles','ACE*MISSION Studios','0:35','https://festival.astateoftrance.com/losangeles/','asot'],
+['f','trance','AMS',['2027-06-24','~','2027-06-27'],'לומינוסיטי, פסטיבל החוף','Luminosity Beach Festival','Zandvoort beach','0:35','https://luminosity-events.nl/','luminosity'],
+['f','trance','LIS',['2027-07-18','~','2027-07-25'],'בום פסטיבל','Boom Festival','Idanha-a-Nova','2:45','https://www.boomfestival.org/','boomfest psy','x'],
+['f','trance','BUD',['2027-07-23','~','2027-08-03'],'אוזורה','O.Z.O.R.A. Festival','Dádpuszta, Ozora','1:40','https://ozorafestival.eu/','ozora psy'],
+['f','trance','BER',['2027-08-25','~','2027-08-30'],'אינדיאן ספיריט','Indian Spirit Festival','Eldena, Mecklenburg','2:15','https://www.indian-spirit.de/','indianspirit psy'],
+// שאר הפסטיבלים
 ['f','street','RIO',['2027-02-05','~','2027-02-10'],'קרנבל ריו','Rio Carnival','Sambadrome','0:25','','carnival'],
 ['f','edm','MIA',['2027-03-26','~','2027-03-28'],'אולטרה מיאמי','Ultra Music Festival Miami','Bayfront Park','0:20','https://ultramusicfestival.com/','ultra'],
 ['f','techno','FRA',['2027-04-03'],'טיים וורפ מנהיים','Time Warp Mannheim','Maimarkthalle Mannheim','0:45','https://www.time-warp.de/','timewarp'],
@@ -140,10 +150,16 @@ var EVKEYS={
   euro:['יורוליג','פיינל פור','euroleague','final four'],f1:['פורמולה 1','פורמולה אחת','פורמולה אחד','פורמולה','גרנד פרי','formula 1','formula one','formule 1','fórmula 1','формула 1','формулу 1','فورمولا 1','grand prix','f1','一级方程式'],monza:['מונזה','monza'],silverstone:['סילברסטון','silverstone'],spa:['ספא פרנקורשאן','spa francorchamps'],
   ten:['טניס','tennis','tenis','теннис','تنس','网球'],garros:['רולאן גארוס','רולן גארוס','roland garros'],wimbledon:['ווימבלדון','וימבלדון','wimbledon'],usopen:['us open','יו אס אופן']},
  m:{u2:['u2','יוטו'],bruno:['ברונו מארס','ברונו מרס','bruno mars'],harry:['הארי סטיילס','harry styles'],oasis:['אואזיס','oasis'],celine:['סלין דיון','celine dion','céline dion'],gracie:['גרייסי אברמס','gracie abrams'],charli:['צארלי xcx','charli xcx'],straykids:['סטריי קידס','stray kids']},
- f:{tomorrowland:['טומורולנד','טומורואולנד','tomorrowland'],ultra:['אולטרה מיאמי','אולטרה אירופה','ultra music festival','ultra europe','ultra miami'],coachella:['קואצלה','coachella'],oktoberfest:['אוקטוברפסט','oktoberfest','октоберфест'],sziget:['סיגט','sziget'],primavera:['פרימוורה','primavera sound'],sonar:['סונאר','sónar','sonar'],exitfest:['פסטיבל אקזיט','exit festival'],edc:['edc'],ade:['amsterdam dance event'],kingsday:['יום המלך','kings day'],songkran:['סונגקראן','סונקראן','songkran'],carnival:['קרנבל','carnival','carnaval','карнавал'],nottinghill:['נוטינג היל','notting hill'],awakenings:['אוויקנינגס','awakenings'],mysteryland:['מיסטרילנד','mysteryland'],timewarp:['טיים וורפ','time warp'],roskilde:['רוסקילדה','roskilde'],montreux:['מונטרה','montreux'],madcool:['מאד קול','mad cool'],nosalive:['נוס אלייב','nos alive'],werchter:['rock werchter','werchter'],kappa:['kappa futur','קאפה פיוצר'],techno:['טכנו','techno','техно']}
+ f:{tomorrowland:['טומורולנד','טומורואולנד','tomorrowland'],ultra:['אולטרה מיאמי','אולטרה אירופה','ultra music festival','ultra europe','ultra miami'],coachella:['קואצלה','coachella'],oktoberfest:['אוקטוברפסט','oktoberfest','октоберфест'],sziget:['סיגט','sziget'],primavera:['פרימוורה','primavera sound'],sonar:['סונאר','sónar','sonar'],exitfest:['פסטיבל אקזיט','exit festival'],edc:['edc'],ade:['amsterdam dance event'],kingsday:['יום המלך','kings day'],songkran:['סונגקראן','סונקראן','songkran'],carnival:['קרנבל','carnival','carnaval','карнавал'],nottinghill:['נוטינג היל','notting hill'],awakenings:['אוויקנינגס','awakenings'],mysteryland:['מיסטרילנד','mysteryland'],timewarp:['טיים וורפ','time warp'],roskilde:['רוסקילדה','roskilde'],montreux:['מונטרה','montreux'],madcool:['מאד קול','mad cool'],nosalive:['נוס אלייב','nos alive'],werchter:['rock werchter','werchter'],kappa:['kappa futur','קאפה פיוצר'],techno:['טכנו','techno','техно'],asot:['a state of trance','asot','סטייט אוף טראנס'],luminosity:['לומינוסיטי','luminosity'],boomfest:['בום פסטיבל','פסטיבל בום','boom festival'],ozora:['אוזורה','ozora'],indianspirit:['אינדיאן ספיריט','indian spirit'],psy:['פסיטראנס','psytrance','psy trance','goa trance'],trance:['טראנס','trance','транс','ترانس']}
 };
 // הסבר ייחודי לאירוע [עברית, אנגלית]. בשאר השפות מוצג ההסבר הכללי של הקטגוריה
 var EVNOTE={
+'AMS-2027-02-26-trance':['הפסטיבל של ארמין ואן ביורן: שני לילות בתוך אולם ענק, אז מזג האוויר של פברואר לא משנה.','Armin van Buuren’s festival: two indoor nights in a huge arena, so February weather doesn’t matter.'],
+'LAX-2027-06-11-trance':['בפעם הראשונה A State of Trance מגיע ללוס אנג׳לס כפסטיבל של יומיים.','The first time A State of Trance comes to Los Angeles as a two-day festival.'],
+'AMS-2027-06-24-trance':['טראנס על החוף, חצי שעה מאמסטרדם. ב־2027 הפסטיבל חוגג 20 שנה, עם אירועים נוספים כבר מ־21/06.','Trance on the beach, half an hour from Amsterdam. 2027 is the 20th anniversary, with extra events from 21 June.'],
+'LIS-2027-07-18-trance':['פסטיבל הפסיטראנס הגדול בפורטוגל, על שפת אגם, פעם בשנתיים. ב־2027 הוא חוגג 30 שנה. דווח שהכרטיסים אזלו.','Portugal’s big psytrance gathering by a lake, held every two years. 2027 marks 30 years. Reported sold out.'],
+'BUD-2027-07-23-trance':['פסיטראנס בעמק ירוק בהונגריה, כמעט שבועיים עם מחנה אוהלים. תכננו סביב הימים הראשונים.','Psytrance in a green Hungarian valley: almost two weeks with camping. We planned around the first days.'],
+'BER-2027-08-25-trance':['פסטיבל הפסיטראנס הגדול בגרמניה, שישה ימים עם קמפינג, בין ברלין להמבורג.','Germany’s biggest psytrance festival: six days with camping, between Berlin and Hamburg.'],
 'PAR-2027-01-14-nba':['משחק ליגה רגיל של ה־NBA באירופה, קרוב ובלי טיסה ארוכה, עם ויקטור ומבניאמה מול הקהל הצרפתי.','A real NBA regular-season game in Europe, with Victor Wembanyama in front of his home crowd.'],
 'MIL-2027-01-20-ucl':['קומו משחקת באצטדיון קטן על שפת האגם. אפשר לשלב יום באגם קומו ולינה במילאנו.','Como play in a small stadium right on the lake: combine Lake Como with a stay in Milan.'],
 'MIL-2027-01-19-ucl':['אינטר מול ליברפול בסן סירו, מהמפגשים הבולטים של המחזור. יום אחרי משחקת גם קומו נגד פריז, 50 דקות משם.','Inter host Liverpool at San Siro. The next day Como play PSG less than an hour away.'],
@@ -182,4 +198,4 @@ var EVNOTE={
 'AUH-2027-12-10-f1':['המירוץ האחרון של העונה, במזג אוויר נעים של דצמבר.','The season finale, in pleasant December weather.'],
 'MIL-2027-09-03-f1':['הבית של פרארי: אחד המסלולים המהירים והאוהדים הכי רועשים.','Ferrari’s home crowd at one of the fastest tracks.']
 };
-if(typeof module!=='undefined'&&module.exports)module.exports={EVRAW:EVRAW,EVKEYS:EVKEYS,EVNOTE:EVNOTE};
+if(typeof module!=='undefined'&&module.exports)module.exports={EVUPD:EVUPD,EVRAW:EVRAW,EVKEYS:EVKEYS,EVNOTE:EVNOTE};

@@ -22,8 +22,10 @@ for(const e of M.EVENTS){ids.add(e.id);
 ok(ids.size===M.EVENTS.length,'duplicate ids');
 // חיפושי טקסט: אמן/קבוצה/פסטיבל, עם או בלי עיר, חודש ונוסעים
 const EK=require('../src/events.js').EVKEYS,KN={s:'sport',m:'music',f:'fest'};
+// מילות זיהוי של אירועים שכבר עברו לא נבדקות
+const live=k=>Object.keys(EK[k]).filter(key=>M.EVENTS.some(e=>e.k===KN[k]&&(e.cat===key||e.kw.includes(key))&&e.days.some(d=>d>=min))),LV={s:live('s'),m:live('m'),f:live('f')},KS=['s','m','f'].filter(k=>LV[k].length);
 const pax=[['זוג',2],['4 חברים',4],['אני לבד',1],['אני ואשתי',2],['3 מבוגרים',3]],mon=M.MN;
-for(let i=0;i<N;i++){const k=pick(['s','m','f']),key=pick(Object.keys(EK[k])),w=pick(EK[k][key]),p=pick(pax),m=R()<.3?1+Math.floor(R()*12):0;
+for(let i=0;i<N&&KS.length;i++){const k=pick(KS),key=pick(LV[k]),w=pick(EK[k][key]),p=pick(pax),m=R()<.3?1+Math.floor(R()*12):0;
  const ci=R()<.3?pick(Object.values(M.DEST).filter(d=>d.c!=='ETM')):null;
  const txt=[pick(['לראות את ','','טיסה ל','בא לי '])+w,ci?'ב'+ci.he:'',m?'ב'+mon[m-1]:'',p[0]].filter(Boolean).join(' ');
  let r;try{r=M.parse(txt);}catch(e){ok(false,'crash '+txt+' '+e.message);continue;}

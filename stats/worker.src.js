@@ -6,6 +6,8 @@ const STYLE={ski:'סקי',beach:'בטן גב',city:'ערים באירופה',saf
 const OUT={sky:'Skyscanner',gf:'Google Flights',kayak:'Kayak',momo:'Momondo',exp:'Expedia',avia:'Aviasales',booking:'Booking (מלונות)',tickets:'כרטיסים לאירוע',maps:'Google Maps'};
 const LANG={he:'עברית',en:'אנגלית',fr:'צרפתית',es:'ספרדית',ru:'רוסית',ar:'ערבית',zh:'סינית'};
 const ALLOW={view:{all:1},search:{text:'חיפוש חופשי',tile:'בחירת סגנון',guide:'מעמודי המדריכים'},style:STYLE,dest:DEST,outdest:DEST,event:EVENTS,out:OUT,lang:LANG,device:{phone:'טלפון',computer:'מחשב'}};
+// שמות אירועים חדשים נטענים מהאתר פעם בשעה, כך שאין צורך להדביק את הקוד מחדש
+let evAt=0;async function syncEv(){if(Date.now()-evAt<36e5)return;evAt=Date.now();try{const r=await fetch(SITE[0]+'/stats/events.json',{cf:{cacheTtl:3600}});if(!r.ok)return;const j=await r.json();Object.keys(j).slice(0,1000).forEach(k=>{if(/^[A-Z]{3}-\d{4}-\d\d-\d\d-[a-z0-9]{1,12}$/.test(k)&&typeof j[k]==='string')EVENTS[k]=j[k].slice(0,120);});}catch(e){}}
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 const day=(n=0)=>new Date(Date.now()+n*864e5).toLocaleDateString('en-CA',{timeZone:'Asia/Jerusalem'});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -22,6 +24,7 @@ async function count(req,env){
  if(!SITE.includes(o)||/bot|crawl|spider|headless|lighthouse|preview/i.test(req.headers.get('User-Agent')||''))return new Response(null,{status:204,headers:cors});
  let a;try{const t=await req.text();if(t.length>600)throw 0;a=JSON.parse(t);}catch(e){return new Response(null,{status:400,headers:cors});}
  if(!Array.isArray(a))return new Response(null,{status:400,headers:cors});
+ if(a.some(x=>x&&x[0]==='event'))await syncEv();
  // רק ערכים שמופיעים ברשימות הידועות נספרים
  const ok=a.slice(0,5).filter(x=>Array.isArray(x)&&own(ALLOW,x[0])&&typeof x[1]==='string'&&own(ALLOW[x[0]],x[1])).map(x=>[x[0],x[1]]);
  if(ok.some(x=>x[0]==='view')){const c=req.cf&&req.cf.country;if(/^[A-Z]{2}$/.test(c||''))ok.push(['country',c]);}
@@ -38,7 +41,7 @@ async function login(req,env){
 const CSS=`*{box-sizing:border-box}body{margin:0;background:#f4f8fd;color:#0d1b2e;font:16px/1.45 Rubik,'Segoe UI',Arial,sans-serif}main{max-width:1180px;margin:0 auto;padding:16px}header{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:14px}h1{font-size:28px;margin:0;font-weight:800;color:#0d2b4e}h2{font-size:19px;margin:0 0 10px;color:#0d2b4e}.r{display:flex;gap:6px;flex-wrap:wrap}.r a,.r button{border:1px solid #cfdaea;background:#fff;color:#0957b6;border-radius:999px;padding:8px 14px;text-decoration:none;font:inherit;font-weight:600;cursor:pointer}.r a.on{background:#0b6bde;border-color:#0b6bde;color:#fff}.g{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.k{grid-template-columns:repeat(auto-fit,minmax(165px,1fr));margin-bottom:12px}.c{background:#fff;border:1px solid #e1e7ef;border-radius:16px;padding:15px}.k b{display:block;font-size:34px;line-height:1.15;font-weight:800}.k span{color:#5a6779;font-weight:500}.k small{display:block;font-weight:600}.up{color:#157347}.dn{color:#b3341f}.eq{color:#5a6779}.in{background:#0d2b4e;color:#fff;margin-bottom:12px}.in h2{color:#fff}.in ul{margin:0;padding-inline-start:20px;font-size:17px;line-height:1.7}.w{margin-bottom:12px}.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;margin:8px 0}.row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row b{font-variant-numeric:tabular-nums}.bar{grid-column:1/-1;height:8px;border-radius:99px;background:#eaf1fb;overflow:hidden}.bar i{display:block;height:100%;background:#0b6bde;border-radius:99px}.n{color:#5a6779;font-size:14px}.sv{overflow-x:auto}svg{width:100%;min-width:640px;height:auto;display:block}.lo{max-width:380px;margin:12vh auto;padding:24px}.lo input{width:100%;padding:13px;border:1px solid #8fa3bd;border-radius:12px;font:inherit;margin:6px 0 12px}.lo button{width:100%;padding:13px;border:0;border-radius:999px;background:#0b6bde;color:#fff;font:inherit;font-weight:700;cursor:pointer}.er{color:#b3341f;font-weight:600}:focus-visible{outline:3px solid #ffc233;outline-offset:2px}`;
 const wrap=(t,b)=>`<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${t}</title><style>${CSS}</style></head><body>${b}</body></html>`;
 function loginPage(e=''){return wrap('כניסה',`<form class="c lo" method="post" action="${B}login"><h1>כניסה</h1><p class="er" role="alert">${esc(e)}</p><label>סיסמה<input type="password" name="p" autocomplete="current-password" required autofocus></label><button>כניסה</button></form>`);}
-async function dash(url,env){
+async function dash(url,env){await syncEv();
  await init(env.DB);await env.DB.prepare('DELETE FROM n WHERE d<?').bind(day(-760)).run(); // שומרים עד 25 חודשים
  const R=[1,7,30,90,365].includes(+url.searchParams.get('r'))?+url.searchParams.get('r'):30;
  const from=day(-(R-1)),prev=day(-(2*R-1)),to=day();

@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-g9WrntuWWmVNKSY1T+PnGZ9oXGmWjnv4uv6L0ZDBuik=' 'sha256-27OHxnMG8Ot7yVk+Wwe+Jno6i6xXoOxpg8xx05A4UTw=' 'sha256-wLEcIykDBZkASL0CBSq8oBzM1w1A6S6xdGmeFKuKoGw='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://flyvo-count.flyvo-app.workers.dev; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-g9WrntuWWmVNKSY1T+PnGZ9oXGmWjnv4uv6L0ZDBuik=' 'sha256-Pe72kLVfmacs9zjTgKzJjvfl0fpAsMjdz0PSrpmNIKU=' 'sha256-wLEcIykDBZkASL0CBSq8oBzM1w1A6S6xdGmeFKuKoGw='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://flyvo-count.flyvo-app.workers.dev; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Flyvo: השוואת טיסות ב־6 אתרים בחיפוש אחד</title>
@@ -479,11 +479,13 @@ MNL:[['views','villas'],['beach','luxury']],RIO:[['iconic','beach'],['luxury','v
 if(typeof module!=='undefined')module.exports={CITY:CITY,ORIGINS:ORIGINS,CLIM:CLIM,SKITAG:SKITAG,HOTTAG:HOTTAG};
 
 // אירועים לטיסה: ספורט (s), הופעות (m), פסטיבלים ומסיבות (f).
-// כל תאריך נבדק מול האתר הרשמי או מול שני מקורות לפחות. נבדק לאחרונה: 24.12.2026
+// כל תאריך נבדק מול האתר הרשמי או מול שני מקורות לפחות. נבדק לאחרונה: 27.12.2026
 // [סוג, קטגוריה, יעד, תאריכים (כמה מופעים) או [התחלה,'~',סיום], שם בעברית, שם באנגלית, מקום, זמן נסיעה מהשדה, קישור רשמי ('' = חיפוש כרטיסים בגוגל), מילות זיהוי, דגלים]
 // דגלים: t = היום המדויק עוד עשוי לזוז · x = הכרטיסים הרשמיים אזלו
 var _B='https://www.nba.com/blazers/schedule',_C='https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase-fixtures-a/',_F='https://www.formula1.com/en/racing/2027';
 var _BM='https://www.brunomars.com/tour',_U2='https://www.u2.com/tours',_HS='https://www.hstyles.co.uk/tour',_OA='https://oasisinet.com/',_GA='https://shop.gracieabrams.com/pages/tour',_CX='https://www.charlixcx.com/tour';
+// תאריך העדכון האחרון של הרשימה. מוצג בעמודי האירועים
+var EVUPD='27.12.2026';
 var EVRAW=[
 // NBA – דני אבדיה (פורטלנד). המשחקים בניו יורק העונה (21.11, 21.12) כבר שוחקו
 ['s','nba','MIA',['2027-01-19'],'דני אבדיה במיאמי: פורטלנד נגד מיאמי היט','Deni Avdija: Portland at Miami Heat','Kaseya Center','0:20',_B,'avdija blazers'],
@@ -584,6 +586,14 @@ var EVRAW=[
 ['m','skz','BCN',['2027-07-24'],'סטריי קידס','Stray Kids','Estadi Olímpic Lluís Companys','0:20','','straykids'],
 ['m','skz','MIL',['2027-07-31'],'סטריי קידס','Stray Kids','San Siro','0:45','','straykids'],
 // ---- פסטיבלים ומסיבות
+// טראנס
+['f','trance','AMS',['2027-02-26','~','2027-02-27'],'A State of Trance רוטרדם','A State of Trance Rotterdam','Rotterdam Ahoy','0:50','https://festival.astateoftrance.com/rotterdam/','asot'],
+['f','trance','LAX',['2027-06-11','~','2027-06-12'],'A State of Trance לוס אנג׳לס','A State of Trance Los Angeles','ACE*MISSION Studios','0:35','https://festival.astateoftrance.com/losangeles/','asot'],
+['f','trance','AMS',['2027-06-24','~','2027-06-27'],'לומינוסיטי, פסטיבל החוף','Luminosity Beach Festival','Zandvoort beach','0:35','https://luminosity-events.nl/','luminosity'],
+['f','trance','LIS',['2027-07-18','~','2027-07-25'],'בום פסטיבל','Boom Festival','Idanha-a-Nova','2:45','https://www.boomfestival.org/','boomfest psy','x'],
+['f','trance','BUD',['2027-07-23','~','2027-08-03'],'אוזורה','O.Z.O.R.A. Festival','Dádpuszta, Ozora','1:40','https://ozorafestival.eu/','ozora psy'],
+['f','trance','BER',['2027-08-25','~','2027-08-30'],'אינדיאן ספיריט','Indian Spirit Festival','Eldena, Mecklenburg','2:15','https://www.indian-spirit.de/','indianspirit psy'],
+// שאר הפסטיבלים
 ['f','street','RIO',['2027-02-05','~','2027-02-10'],'קרנבל ריו','Rio Carnival','Sambadrome','0:25','','carnival'],
 ['f','edm','MIA',['2027-03-26','~','2027-03-28'],'אולטרה מיאמי','Ultra Music Festival Miami','Bayfront Park','0:20','https://ultramusicfestival.com/','ultra'],
 ['f','techno','FRA',['2027-04-03'],'טיים וורפ מנהיים','Time Warp Mannheim','Maimarkthalle Mannheim','0:45','https://www.time-warp.de/','timewarp'],
@@ -620,10 +630,16 @@ var EVKEYS={
   euro:['יורוליג','פיינל פור','euroleague','final four'],f1:['פורמולה 1','פורמולה אחת','פורמולה אחד','פורמולה','גרנד פרי','formula 1','formula one','formule 1','fórmula 1','формула 1','формулу 1','فورمولا 1','grand prix','f1','一级方程式'],monza:['מונזה','monza'],silverstone:['סילברסטון','silverstone'],spa:['ספא פרנקורשאן','spa francorchamps'],
   ten:['טניס','tennis','tenis','теннис','تنس','网球'],garros:['רולאן גארוס','רולן גארוס','roland garros'],wimbledon:['ווימבלדון','וימבלדון','wimbledon'],usopen:['us open','יו אס אופן']},
  m:{u2:['u2','יוטו'],bruno:['ברונו מארס','ברונו מרס','bruno mars'],harry:['הארי סטיילס','harry styles'],oasis:['אואזיס','oasis'],celine:['סלין דיון','celine dion','céline dion'],gracie:['גרייסי אברמס','gracie abrams'],charli:['צארלי xcx','charli xcx'],straykids:['סטריי קידס','stray kids']},
- f:{tomorrowland:['טומורולנד','טומורואולנד','tomorrowland'],ultra:['אולטרה מיאמי','אולטרה אירופה','ultra music festival','ultra europe','ultra miami'],coachella:['קואצלה','coachella'],oktoberfest:['אוקטוברפסט','oktoberfest','октоберфест'],sziget:['סיגט','sziget'],primavera:['פרימוורה','primavera sound'],sonar:['סונאר','sónar','sonar'],exitfest:['פסטיבל אקזיט','exit festival'],edc:['edc'],ade:['amsterdam dance event'],kingsday:['יום המלך','kings day'],songkran:['סונגקראן','סונקראן','songkran'],carnival:['קרנבל','carnival','carnaval','карнавал'],nottinghill:['נוטינג היל','notting hill'],awakenings:['אוויקנינגס','awakenings'],mysteryland:['מיסטרילנד','mysteryland'],timewarp:['טיים וורפ','time warp'],roskilde:['רוסקילדה','roskilde'],montreux:['מונטרה','montreux'],madcool:['מאד קול','mad cool'],nosalive:['נוס אלייב','nos alive'],werchter:['rock werchter','werchter'],kappa:['kappa futur','קאפה פיוצר'],techno:['טכנו','techno','техно']}
+ f:{tomorrowland:['טומורולנד','טומורואולנד','tomorrowland'],ultra:['אולטרה מיאמי','אולטרה אירופה','ultra music festival','ultra europe','ultra miami'],coachella:['קואצלה','coachella'],oktoberfest:['אוקטוברפסט','oktoberfest','октоберфест'],sziget:['סיגט','sziget'],primavera:['פרימוורה','primavera sound'],sonar:['סונאר','sónar','sonar'],exitfest:['פסטיבל אקזיט','exit festival'],edc:['edc'],ade:['amsterdam dance event'],kingsday:['יום המלך','kings day'],songkran:['סונגקראן','סונקראן','songkran'],carnival:['קרנבל','carnival','carnaval','карнавал'],nottinghill:['נוטינג היל','notting hill'],awakenings:['אוויקנינגס','awakenings'],mysteryland:['מיסטרילנד','mysteryland'],timewarp:['טיים וורפ','time warp'],roskilde:['רוסקילדה','roskilde'],montreux:['מונטרה','montreux'],madcool:['מאד קול','mad cool'],nosalive:['נוס אלייב','nos alive'],werchter:['rock werchter','werchter'],kappa:['kappa futur','קאפה פיוצר'],techno:['טכנו','techno','техно'],asot:['a state of trance','asot','סטייט אוף טראנס'],luminosity:['לומינוסיטי','luminosity'],boomfest:['בום פסטיבל','פסטיבל בום','boom festival'],ozora:['אוזורה','ozora'],indianspirit:['אינדיאן ספיריט','indian spirit'],psy:['פסיטראנס','psytrance','psy trance','goa trance'],trance:['טראנס','trance','транс','ترانس']}
 };
 // הסבר ייחודי לאירוע [עברית, אנגלית]. בשאר השפות מוצג ההסבר הכללי של הקטגוריה
 var EVNOTE={
+'AMS-2027-02-26-trance':['הפסטיבל של ארמין ואן ביורן: שני לילות בתוך אולם ענק, אז מזג האוויר של פברואר לא משנה.','Armin van Buuren’s festival: two indoor nights in a huge arena, so February weather doesn’t matter.'],
+'LAX-2027-06-11-trance':['בפעם הראשונה A State of Trance מגיע ללוס אנג׳לס כפסטיבל של יומיים.','The first time A State of Trance comes to Los Angeles as a two-day festival.'],
+'AMS-2027-06-24-trance':['טראנס על החוף, חצי שעה מאמסטרדם. ב־2027 הפסטיבל חוגג 20 שנה, עם אירועים נוספים כבר מ־21/06.','Trance on the beach, half an hour from Amsterdam. 2027 is the 20th anniversary, with extra events from 21 June.'],
+'LIS-2027-07-18-trance':['פסטיבל הפסיטראנס הגדול בפורטוגל, על שפת אגם, פעם בשנתיים. ב־2027 הוא חוגג 30 שנה. דווח שהכרטיסים אזלו.','Portugal’s big psytrance gathering by a lake, held every two years. 2027 marks 30 years. Reported sold out.'],
+'BUD-2027-07-23-trance':['פסיטראנס בעמק ירוק בהונגריה, כמעט שבועיים עם מחנה אוהלים. תכננו סביב הימים הראשונים.','Psytrance in a green Hungarian valley: almost two weeks with camping. We planned around the first days.'],
+'BER-2027-08-25-trance':['פסטיבל הפסיטראנס הגדול בגרמניה, שישה ימים עם קמפינג, בין ברלין להמבורג.','Germany’s biggest psytrance festival: six days with camping, between Berlin and Hamburg.'],
 'PAR-2027-01-14-nba':['משחק ליגה רגיל של ה־NBA באירופה, קרוב ובלי טיסה ארוכה, עם ויקטור ומבניאמה מול הקהל הצרפתי.','A real NBA regular-season game in Europe, with Victor Wembanyama in front of his home crowd.'],
 'MIL-2027-01-20-ucl':['קומו משחקת באצטדיון קטן על שפת האגם. אפשר לשלב יום באגם קומו ולינה במילאנו.','Como play in a small stadium right on the lake: combine Lake Como with a stay in Milan.'],
 'MIL-2027-01-19-ucl':['אינטר מול ליברפול בסן סירו, מהמפגשים הבולטים של המחזור. יום אחרי משחקת גם קומו נגד פריז, 50 דקות משם.','Inter host Liverpool at San Siro. The next day Como play PSG less than an hour away.'],
@@ -662,7 +678,7 @@ var EVNOTE={
 'AUH-2027-12-10-f1':['המירוץ האחרון של העונה, במזג אוויר נעים של דצמבר.','The season finale, in pleasant December weather.'],
 'MIL-2027-09-03-f1':['הבית של פרארי: אחד המסלולים המהירים והאוהדים הכי רועשים.','Ferrari’s home crowd at one of the fastest tracks.']
 };
-if(typeof module!=='undefined'&&module.exports)module.exports={EVRAW:EVRAW,EVKEYS:EVKEYS,EVNOTE:EVNOTE};
+if(typeof module!=='undefined'&&module.exports)module.exports={EVUPD:EVUPD,EVRAW:EVRAW,EVKEYS:EVKEYS,EVNOTE:EVNOTE};
 
 /* מעוף — מנוע הבנת שפה, יעדים ובניית קישורים */
 var Maof=(function(){
@@ -1781,6 +1797,7 @@ ec_f1:['פורמולה 1','Formula 1','Formule 1','Fórmula 1','Формула 1
 ec_ten:['טניס','Tennis','Tennis','Tenis','Теннис','تنس','网球'],
 ec_edm:['אלקטרוני','EDM','Électro','Electrónica','Электроника','إلكترونية','电音'],
 ec_techno:['טכנו','Techno','Techno','Techno','Техно','تكنو','Techno'],
+ec_trance:['טראנס','Trance','Trance','Trance','Транс','ترانس','Trance'],
 ec_pop:['רוק ופופ','Rock & pop','Rock et pop','Rock y pop','Рок и поп','روك وبوب','摇滚与流行'],
 ec_street:['קרנבלים ורחוב','Carnivals & street','Carnavals et rue','Carnavales y calle','Карнавалы','كرنفالات','狂欢节'],
 ew_nba:['משחק ליגה רגילה באולם מלא. מגיעים, רואים NBA מקרוב וממשיכים לטייל בעיר.','A regular-season game in a packed arena: see the NBA up close, then enjoy the city.','Un match de saison régulière dans une salle pleine, puis la ville à découvrir.','Un partido de temporada regular en un pabellón lleno, y luego la ciudad.','Матч регулярного чемпионата в полном зале, а потом прогулки по городу.','مباراة في الموسم المنتظم وسط قاعة ممتلئة، ثم الاستمتاع بالمدينة.','常规赛现场观战，看完再逛城市。'],
@@ -1794,6 +1811,7 @@ ew_ten:['טורניר גראנד סלאם: השחקנים הטובים בעול�
 ew_music:['הופעה גדולה בסיבוב ההופעות של 2027, בעיר שקל לבנות סביבה סוף שבוע.','A big show on the 2027 tour, in a city that makes an easy long weekend.','Un grand concert de la tournée 2027, dans une ville idéale pour un long week-end.','Un gran concierto de la gira 2027, en una ciudad ideal para una escapada.','Большой концерт тура 2027 года в городе, удобном для поездки на выходные.','حفل كبير ضمن جولة 2027 في مدينة مناسبة لعطلة قصيرة.','2027巡演重磅一站，城市也适合周末小假期。'],
 ew_edm:['מהאירועים הגדולים בעולם במוזיקה אלקטרונית: במות ענק והדיג׳יים המובילים.','One of the world’s big electronic events: giant stages and leading DJs.','L’un des grands rendez-vous électro au monde : scènes géantes et DJ de premier plan.','Uno de los grandes eventos de electrónica: escenarios gigantes y DJ de primera.','Одно из главных электронных событий мира: гигантские сцены и ведущие диджеи.','من أكبر فعاليات الموسيقى الإلكترونية: مسارح ضخمة وأشهر الدي جي.','全球顶级电音盛会：巨型舞台与一线DJ。'],
 ew_techno:['יעד קבוע לחובבי טכנו והאוס, עם שמות חזקים וסאונד רציני.','A fixture for techno and house fans, with strong names and serious sound.','Un rendez-vous pour les amateurs de techno et house.','Cita fija para los amantes del techno y el house.','Место притяжения для любителей техно и хауса.','موعد ثابت لعشاق التكنو والهاوس.','Techno与House乐迷的必到之选，阵容强、音响好。'],
+ew_trance:['מפגש של חובבי טראנס מכל העולם, עם הדיג׳יים המובילים בז׳אנר.','A gathering of trance fans from all over the world, with the genre’s leading DJs.','Le rendez-vous des fans de trance du monde entier, avec les grands DJ du genre.','Cita de los fans del trance de todo el mundo, con los mejores DJ del género.','Встреча любителей транса со всего мира с ведущими диджеями жанра.','ملتقى عشاق الترانس من كل العالم مع أبرز الدي جي.','全球Trance乐迷的聚会，汇集该曲风顶尖DJ。'],
 ew_pop:['כמה ימים של הופעות על במות רבות, במחיר של כרטיס אחד.','Several days of live acts on many stages, all on one ticket.','Plusieurs jours de concerts sur de nombreuses scènes avec un seul billet.','Varios días de conciertos en muchos escenarios con una sola entrada.','Несколько дней выступлений на многих сценах по одному билету.','عدة أيام من العروض على مسارح كثيرة بتذكرة واحدة.','一张门票，多天多舞台现场演出。'],
 ew_street:['כל העיר חוגגת בחוץ. רוב האירועים ברחוב, אז הדבר הדחוף להזמין הוא מלון.','The whole city celebrates outdoors. Most of it is on the street, so book the hotel first.','Toute la ville fait la fête dehors. Réservez surtout l’hôtel.','Toda la ciudad celebra en la calle. Lo urgente es reservar el hotel.','Весь город празднует на улицах. Главное: заранее забронировать отель.','المدينة كلها تحتفل في الخارج، والأهم حجز الفندق مبكرًا.','全城户外狂欢，最要紧的是先订好酒店。'],
 lgNav:['מידע משפטי','Legal information','Informations légales','Información legal','Правовая информация','معلومات قانونية','法律信息'],
