@@ -698,21 +698,37 @@ function quick(code,q,m){var d=DEST[code],c=climate(code,m),types=q.types||[];
  var beachy=types.indexOf('beach')>=0||(types.indexOf('romantic')>=0&&d.t.indexOf('beach')>=0)||(!types.length&&d.t[0]==='beach');
  if(beachy)return !c.rain&&c.hi>=26&&c.hi<=36?'good':'x';
  return !c.rain&&c.hi>=16&&c.hi<32?'good':'x';}
-// הערכת טווח מחיר בדולרים לכל הנוסעים (לא מחיר חי)
+// ---------- הערכת מחיר בדולרים לכל הנוסעים (לא מחיר חי)
+// מתל אביב: מחיר שנתי טיפוסי במסלול (src/prices.js) × עונתיות. ליעד בלי נתון: קו מגמה שכויל על המסלולים שיש להם נתון.
+var _FR=(typeof FARES!=='undefined')?{FARES:FARES,FAREG:FAREG}:require('./prices.js');
+// עונתיות מול הממוצע השנתי, ינואר–דצמבר. בלי השפעת החגים, שמתווספת לפי התאריך
+var SEAS={eu:[.70,.67,.84,.97,.97,1.18,1.22,1.36,1.12,1.0,.72,.90],usa:[.76,.72,.88,.98,1.0,1.15,1.24,1.20,1.08,.97,.85,1.05],fe:[.86,.92,1.08,1.0,.90,.96,1.08,1.14,1.05,1.0,.92,1.08],me:[.74,.68,.88,1.0,.96,1.05,1.2,1.42,1.15,1.05,.85,1.0],af:[.95,.88,.92,1.0,.88,1.05,1.18,1.25,1.05,1.0,.88,1.15]};
+SEAS.med=SEAS.eu;SEAS.sa=SEAS.usa;SEAS.oc=SEAS.fe;SEAS.il=SEAS.eu;
+var RUSH=[['2027-04-15','2027-04-24'],['2027-06-08','2027-06-11'],['2027-09-27','2027-10-18'],['2026-12-20','2026-12-31'],['2027-12-19','2027-12-31']];
+function fareBase(code,noOwn){var d=DEST[code],f=_FR.FARES[code];if(!noOwn){if(f)return f.a;if(_FR.FAREG[code])return _FR.FAREG[code];}
+ var k=distKm('TLV',code);if(d.r==='usa')return 677+.0525*k;if(d.r==='sa')return 760+.056*k;if(d.r==='fe')return k<5500?300+.105*k:-370+.194*k;if(d.r==='oc')return 700+.075*k;if(d.r==='af')return 260+.115*k;if(d.r==='me')return 530;
+ return k<2300?150+.105*k:60+.135*k;}
+function fareSeason(code,mo,dep){var d=DEST[code],f=_FR.FARES[code],c=SEAS[d.r]||SEAS.eu,s=mo?c[mo-1]:1;
+ // חודש שיש לו נתון אמיתי במסלול גובר. ספטמבר 2026 כלל את חגי תשרי, ולכן הוא לא מועתק ל־2027
+ if(f&&mo&&mo!==9&&f.m[mo])s=f.m[mo]/f.a;
+ else if(f&&mo){var r=0,n=0;Object.keys(f.m).forEach(function(m){if(m!=='9'){r+=f.m[m]/f.a/c[m-1];n++;}});if(n)s*=1+(r/n-1)*.5;}
+ if(dep&&RUSH.some(function(w){return dep>=w[0]&&dep<=w[1];}))s*=(mo===12?1.15:1.28);
+ return s;}
 function price(q,code){
- code=code||q.to;if(!code)return null;var from=q.from||'TLV';
- var dk=distKm(from,code),lo,hi;
- var p1=place(from),p2=place(code);
- if(p1&&p2&&p1.iso===p2.iso&&p1.iso==='IL'){lo=50;hi=150;}else{lo=60+0.085*dk;hi=140+0.15*dk;}
- if(ISL.indexOf(code)>=0){lo*=1.2;hi*=1.2;}
- var mo=qMonth(q),dd=q.dep||'';
- if(q.holiday||mo===7||mo===8||/-12-(2[0-9]|3[01])$|-01-0[1-3]$/.test(dd)){lo*=1.25;hi*=1.35;}
- else if(mo&&DEST[code]&&DEST[code].m.indexOf(mo)<0){lo*=0.85;hi*=0.9;}
+ code=code||q.to;if(!code)return null;var from=q.from||'TLV',dk=distKm(from,code),lo,hi,mo=qMonth(q),dd=q.dep||'',p1=place(from),p2=place(code);
+ if(p1&&p2&&p1.iso===p2.iso&&p1.iso==='IL'){lo=50;hi=150;}
+ else if((from==='TLV'||from==='HFA')&&DEST[code]){var mid=fareBase(code)*fareSeason(code,mo,dd);if(q.holiday&&!dd)mid*=1.2;lo=mid*.78;hi=mid*1.28;}
+ else{lo=70+0.095*dk;hi=170+0.165*dk;if(ISL.indexOf(code)>=0){lo*=1.2;hi*=1.2;}
+  if(q.holiday||mo===7||mo===8||/-12-(2[0-9]|3[01])$|-01-0[1-3]$/.test(dd)){lo*=1.25;hi*=1.35;}
+  else if(mo&&DEST[code]&&DEST[code].m.indexOf(mo)<0){lo*=0.85;hi*=0.9;}}
+ // הזמנה ברגע האחרון
+ if(dd){var left=diff(iso(today()),dd);if(left<=14){lo*=1.12;hi*=1.3;}}
  var cab={economy:1,premiumeconomy:1.8,business:dk<4000?2.5:3.4,first:5}[q.cabin||'economy'];lo*=cab;hi*=cab;
- if(q.oneway){lo*=0.6;hi*=0.6;}
- var a=q.adults||1,k=(q.kids||[]).length,inf=q.infants||0,pax=a+k*0.8+inf*0.12;
+ if(q.oneway){lo*=0.55;hi*=0.6;}
+ var a=q.adults||1,k=(q.kids||[]).length,inf=q.infants||0,pax=a+k*(dk<5000?.92:.78)+inf*0.12;
  lo*=pax;hi*=pax;
- if(q.bags&&dk<4500){lo+=30*(a+k);hi+=70*(a+k);}
+ // מזוודה 23 ק״ג בטיסות קצרות: 30–65 דולר לכל כיוון
+ if(q.bags&&dk<4500){var w=q.oneway?1:2;lo+=30*w*(a+k);hi+=65*w*(a+k);}
  function r10(x){return Math.round(x/10)*10;}
  return {lo:r10(lo),hi:r10(hi),cur:'USD'};
 }
@@ -885,6 +901,6 @@ function validate(q){
  return e;
 }
 function plusMonths(n,now){var t=today(now),d=mk(t.getFullYear(),t.getMonth()+1+n,1);return d.getFullYear()+'-'+pad(d.getMonth()+1);}
-return {EVENTS:EVENTS,events:events,eventsFor:eventsFor,eventsIn:eventsIn,evTrip:evTrip,evById:evById,evURL:evURL,isEvType:isEvType,AFF:AFF,aff:aff,affOn:affOn,BIKE:BIKE,plusMonths:plusMonths,ORIG:ORIG,place:place,cname:cname,hours:hours,distKm:distKm,price:price,climate:climate,LANGS:LANGS,xlate:xlate,HOTELS:HOTELS,typePool:typePool,mapsURL:mapsURL,bookingURL:bookingURL,SKI:SKI,verdict:verdict,gTfs:gTfs,DEST:DEST,REG:REG,TYPES:TYPES,HOL:HOL,MN:MNAMES,parse:parse,suggest:suggest,PROV:PROV,rank:rank,dates:dates,validate:validate,iso:iso,pd:pd,add:add,diff:diff,today:today,norm:norm};
+return {EVENTS:EVENTS,events:events,eventsFor:eventsFor,eventsIn:eventsIn,evTrip:evTrip,evById:evById,evURL:evURL,isEvType:isEvType,AFF:AFF,aff:aff,affOn:affOn,BIKE:BIKE,plusMonths:plusMonths,ORIG:ORIG,place:place,cname:cname,hours:hours,distKm:distKm,price:price,fareBase:fareBase,FARES:_FR.FARES,climate:climate,LANGS:LANGS,xlate:xlate,HOTELS:HOTELS,typePool:typePool,mapsURL:mapsURL,bookingURL:bookingURL,SKI:SKI,verdict:verdict,gTfs:gTfs,DEST:DEST,REG:REG,TYPES:TYPES,HOL:HOL,MN:MNAMES,parse:parse,suggest:suggest,PROV:PROV,rank:rank,dates:dates,validate:validate,iso:iso,pd:pd,add:add,diff:diff,today:today,norm:norm};
 })();
 if(typeof module!=='undefined')module.exports=Maof;

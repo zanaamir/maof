@@ -1,0 +1,36 @@
+[
+{
+"date": "2026-12-28",
+"slug": "luminosity-beach-trance",
+"title": "טראנס על החוף, חצי שעה מאמסטרדם",
+"events": [
+"AMS-2027-06-24-trance"
+],
+"hook": "seaparty",
+"types": [
+"hook",
+"events",
+"route",
+"days",
+"six",
+"end"
+]
+},
+{
+"date": "2026-12-27",
+"slug": "luminosity-beach-trance",
+"title": "טראנס על החוף, חצי שעה מאמסטרדם",
+"events": [
+"AMS-2027-06-24-trance"
+],
+"hook": "seaparty",
+"types": [
+"hook",
+"events",
+"route",
+"days",
+"six",
+"end"
+]
+}
+]

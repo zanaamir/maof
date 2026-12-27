@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-g9WrntuWWmVNKSY1T+PnGZ9oXGmWjnv4uv6L0ZDBuik=' 'sha256-Pe72kLVfmacs9zjTgKzJjvfl0fpAsMjdz0PSrpmNIKU=' 'sha256-wLEcIykDBZkASL0CBSq8oBzM1w1A6S6xdGmeFKuKoGw='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://flyvo-count.flyvo-app.workers.dev; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-g9WrntuWWmVNKSY1T+PnGZ9oXGmWjnv4uv6L0ZDBuik=' 'sha256-nDm+te6SNwRT3zwlKAniAs4UVJqhydoqKanXU0Kz7f8=' 'sha256-wLEcIykDBZkASL0CBSq8oBzM1w1A6S6xdGmeFKuKoGw='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://flyvo-count.flyvo-app.workers.dev; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Flyvo: השוואת טיסות ב־6 אתרים בחיפוש אחד</title>
@@ -495,7 +495,7 @@ var EVRAW=[
 ['s','nba','YTO',['2027-03-05'],'דני אבדיה בטורונטו: פורטלנד נגד הראפטורס','Deni Avdija: Portland at Toronto Raptors','Scotiabank Arena','0:30',_B,'avdija blazers'],
 ['s','nba','CHI',['2027-03-07'],'דני אבדיה בשיקגו: פורטלנד נגד הבולס','Deni Avdija: Portland at Chicago Bulls','United Center','0:30',_B,'avdija blazers'],
 ['s','nba','SFO',['2027-03-09','2027-03-19'],'דני אבדיה בסן פרנסיסקו: פורטלנד נגד גולדן סטייט','Deni Avdija: Portland at Golden State Warriors','Chase Center','0:25',_B,'avdija blazers'],
-['s','nba','PAR',['2027-01-14'],'NBA בפריז: סן אנטוניו (ומבניאמה) נגד ניו אורלינס','NBA Paris Game: Spurs (Wembanyama) vs Pelicans','Accor Arena','0:40','https://www.nba.com/news/spurs-pelicans-nba-paris-nba-manchester-2027','wemby spurs'],
+['s','nba','PAR',['2027-01-14'],'NBA בפריז: סן אנטוניו (ומבניאמה) נגד ניו אורלינס','NBA Paris Game: Spurs (Wembanyama) vs Pelicans','Accor Arena','0:40','https://www.nba.com/news/spurs-pelicans-nba-paris-nba-manchester-2027','wemby spurs','x'],
 // ליגת האלופות
 ['s','ucl','MIL',['2027-01-19'],'אינטר נגד ליברפול','Inter vs Liverpool','San Siro','0:45',_C,'inter liverpool'],
 ['s','ucl','MAD',['2027-01-19'],'ריאל מדריד נגד לאסק','Real Madrid vs LASK','Santiago Bernabéu','0:20',_C,'real'],
@@ -679,6 +679,29 @@ var EVNOTE={
 'MIL-2027-09-03-f1':['הבית של פרארי: אחד המסלולים המהירים והאוהדים הכי רועשים.','Ferrari’s home crowd at one of the fastest tracks.']
 };
 if(typeof module!=='undefined'&&module.exports)module.exports={EVUPD:EVUPD,EVRAW:EVRAW,EVKEYS:EVKEYS,EVNOTE:EVNOTE};
+
+// מחירי הלוך־חזור טיפוסיים מתל אביב, לאדם, בדולרים. מקור: דפי המסלולים של KAYAK (חציון חיפושים ב־12 החודשים האחרונים).
+// a = ממוצע שנתי, m = {חודש: מחיר} לחודשים שהמקור מפרסם, at = תאריך הנתון. המשימה היומית מרעננת ומוסיפה יעדים.
+// https://www.kayak.com/flight-routes/Tel-Aviv-Ben-Gurion-Intl-TLV/London-LON
+var FARES={
+ATH:{a:258,m:{2:169,8:379,9:347},at:'2026-12-24'},
+LON:{a:525,m:{2:326,7:596,8:685},at:'2026-10-20'},
+PAR:{a:499,m:{1:333,6:659,8:680},at:'2026-10-19'},
+ROM:{a:295,m:{2:195,8:401,9:400},at:'2026-10-23'},
+BUD:{a:335,m:{2:196,7:430,8:480},at:'2026-12-23'},
+BCN:{a:471,m:{2:349,8:610,9:582},at:'2026-12-24'},
+AMS:{a:561,m:{2:420,7:660,8:714},at:'2026-12-23'},
+BER:{a:479,m:{1:334,7:541,8:590},at:'2026-12-24'},
+TBS:{a:341,m:{7:458,8:483,11:226},at:'2026-12-24'},
+DXB:{a:530,m:{2:353,8:766,9:714},at:'2026-12-24'},
+NYC:{a:1156,m:{1:882,8:1391,9:1405},at:'2026-10-19'},
+BKK:{a:975,m:{5:862,8:1109,9:1177},at:'2026-12-20'},
+TYO:{a:1408,m:{1:1050,3:1700,9:1655},at:'2026-10-23'},
+LAX:{a:1316,m:{2:919,6:1501,7:1652},at:'2026-10-23'}
+};
+// יעדי לואו־קוסט שעוד אין להם דף נתונים: הערכה שנתית לפי המחיר הזול בפועל מול רומא, אתונה ובודפשט (בדיקה מ־23.12.2026)
+var FAREG={LCA:175,PFO:220,NAP:255,MIL:280,VCE:300,TRN:320,VRN:320,KRK:310,WAW:340,VAR:300,BOJ:300,BUH:300,SOF:280,SKG:270,RHO:290,HER:290,PRG:420,VIE:370};
+if(typeof module!=='undefined'&&module.exports)module.exports={FARES:FARES,FAREG:FAREG};
 
 /* מעוף — מנוע הבנת שפה, יעדים ובניית קישורים */
 var Maof=(function(){
@@ -1380,21 +1403,37 @@ function quick(code,q,m){var d=DEST[code],c=climate(code,m),types=q.types||[];
  var beachy=types.indexOf('beach')>=0||(types.indexOf('romantic')>=0&&d.t.indexOf('beach')>=0)||(!types.length&&d.t[0]==='beach');
  if(beachy)return !c.rain&&c.hi>=26&&c.hi<=36?'good':'x';
  return !c.rain&&c.hi>=16&&c.hi<32?'good':'x';}
-// הערכת טווח מחיר בדולרים לכל הנוסעים (לא מחיר חי)
+// ---------- הערכת מחיר בדולרים לכל הנוסעים (לא מחיר חי)
+// מתל אביב: מחיר שנתי טיפוסי במסלול (src/prices.js) × עונתיות. ליעד בלי נתון: קו מגמה שכויל על המסלולים שיש להם נתון.
+var _FR=(typeof FARES!=='undefined')?{FARES:FARES,FAREG:FAREG}:require('./prices.js');
+// עונתיות מול הממוצע השנתי, ינואר–דצמבר. בלי השפעת החגים, שמתווספת לפי התאריך
+var SEAS={eu:[.70,.67,.84,.97,.97,1.18,1.22,1.36,1.12,1.0,.72,.90],usa:[.76,.72,.88,.98,1.0,1.15,1.24,1.20,1.08,.97,.85,1.05],fe:[.86,.92,1.08,1.0,.90,.96,1.08,1.14,1.05,1.0,.92,1.08],me:[.74,.68,.88,1.0,.96,1.05,1.2,1.42,1.15,1.05,.85,1.0],af:[.95,.88,.92,1.0,.88,1.05,1.18,1.25,1.05,1.0,.88,1.15]};
+SEAS.med=SEAS.eu;SEAS.sa=SEAS.usa;SEAS.oc=SEAS.fe;SEAS.il=SEAS.eu;
+var RUSH=[['2027-04-15','2027-04-24'],['2027-06-08','2027-06-11'],['2027-09-27','2027-10-18'],['2026-12-20','2026-12-31'],['2027-12-19','2027-12-31']];
+function fareBase(code,noOwn){var d=DEST[code],f=_FR.FARES[code];if(!noOwn){if(f)return f.a;if(_FR.FAREG[code])return _FR.FAREG[code];}
+ var k=distKm('TLV',code);if(d.r==='usa')return 677+.0525*k;if(d.r==='sa')return 760+.056*k;if(d.r==='fe')return k<5500?300+.105*k:-370+.194*k;if(d.r==='oc')return 700+.075*k;if(d.r==='af')return 260+.115*k;if(d.r==='me')return 530;
+ return k<2300?150+.105*k:60+.135*k;}
+function fareSeason(code,mo,dep){var d=DEST[code],f=_FR.FARES[code],c=SEAS[d.r]||SEAS.eu,s=mo?c[mo-1]:1;
+ // חודש שיש לו נתון אמיתי במסלול גובר. ספטמבר 2026 כלל את חגי תשרי, ולכן הוא לא מועתק ל־2027
+ if(f&&mo&&mo!==9&&f.m[mo])s=f.m[mo]/f.a;
+ else if(f&&mo){var r=0,n=0;Object.keys(f.m).forEach(function(m){if(m!=='9'){r+=f.m[m]/f.a/c[m-1];n++;}});if(n)s*=1+(r/n-1)*.5;}
+ if(dep&&RUSH.some(function(w){return dep>=w[0]&&dep<=w[1];}))s*=(mo===12?1.15:1.28);
+ return s;}
 function price(q,code){
- code=code||q.to;if(!code)return null;var from=q.from||'TLV';
- var dk=distKm(from,code),lo,hi;
- var p1=place(from),p2=place(code);
- if(p1&&p2&&p1.iso===p2.iso&&p1.iso==='IL'){lo=50;hi=150;}else{lo=60+0.085*dk;hi=140+0.15*dk;}
- if(ISL.indexOf(code)>=0){lo*=1.2;hi*=1.2;}
- var mo=qMonth(q),dd=q.dep||'';
- if(q.holiday||mo===7||mo===8||/-12-(2[0-9]|3[01])$|-01-0[1-3]$/.test(dd)){lo*=1.25;hi*=1.35;}
- else if(mo&&DEST[code]&&DEST[code].m.indexOf(mo)<0){lo*=0.85;hi*=0.9;}
+ code=code||q.to;if(!code)return null;var from=q.from||'TLV',dk=distKm(from,code),lo,hi,mo=qMonth(q),dd=q.dep||'',p1=place(from),p2=place(code);
+ if(p1&&p2&&p1.iso===p2.iso&&p1.iso==='IL'){lo=50;hi=150;}
+ else if((from==='TLV'||from==='HFA')&&DEST[code]){var mid=fareBase(code)*fareSeason(code,mo,dd);if(q.holiday&&!dd)mid*=1.2;lo=mid*.78;hi=mid*1.28;}
+ else{lo=70+0.095*dk;hi=170+0.165*dk;if(ISL.indexOf(code)>=0){lo*=1.2;hi*=1.2;}
+  if(q.holiday||mo===7||mo===8||/-12-(2[0-9]|3[01])$|-01-0[1-3]$/.test(dd)){lo*=1.25;hi*=1.35;}
+  else if(mo&&DEST[code]&&DEST[code].m.indexOf(mo)<0){lo*=0.85;hi*=0.9;}}
+ // הזמנה ברגע האחרון
+ if(dd){var left=diff(iso(today()),dd);if(left<=14){lo*=1.12;hi*=1.3;}}
  var cab={economy:1,premiumeconomy:1.8,business:dk<4000?2.5:3.4,first:5}[q.cabin||'economy'];lo*=cab;hi*=cab;
- if(q.oneway){lo*=0.6;hi*=0.6;}
- var a=q.adults||1,k=(q.kids||[]).length,inf=q.infants||0,pax=a+k*0.8+inf*0.12;
+ if(q.oneway){lo*=0.55;hi*=0.6;}
+ var a=q.adults||1,k=(q.kids||[]).length,inf=q.infants||0,pax=a+k*(dk<5000?.92:.78)+inf*0.12;
  lo*=pax;hi*=pax;
- if(q.bags&&dk<4500){lo+=30*(a+k);hi+=70*(a+k);}
+ // מזוודה 23 ק״ג בטיסות קצרות: 30–65 דולר לכל כיוון
+ if(q.bags&&dk<4500){var w=q.oneway?1:2;lo+=30*w*(a+k);hi+=65*w*(a+k);}
  function r10(x){return Math.round(x/10)*10;}
  return {lo:r10(lo),hi:r10(hi),cur:'USD'};
 }
@@ -1567,7 +1606,7 @@ function validate(q){
  return e;
 }
 function plusMonths(n,now){var t=today(now),d=mk(t.getFullYear(),t.getMonth()+1+n,1);return d.getFullYear()+'-'+pad(d.getMonth()+1);}
-return {EVENTS:EVENTS,events:events,eventsFor:eventsFor,eventsIn:eventsIn,evTrip:evTrip,evById:evById,evURL:evURL,isEvType:isEvType,AFF:AFF,aff:aff,affOn:affOn,BIKE:BIKE,plusMonths:plusMonths,ORIG:ORIG,place:place,cname:cname,hours:hours,distKm:distKm,price:price,climate:climate,LANGS:LANGS,xlate:xlate,HOTELS:HOTELS,typePool:typePool,mapsURL:mapsURL,bookingURL:bookingURL,SKI:SKI,verdict:verdict,gTfs:gTfs,DEST:DEST,REG:REG,TYPES:TYPES,HOL:HOL,MN:MNAMES,parse:parse,suggest:suggest,PROV:PROV,rank:rank,dates:dates,validate:validate,iso:iso,pd:pd,add:add,diff:diff,today:today,norm:norm};
+return {EVENTS:EVENTS,events:events,eventsFor:eventsFor,eventsIn:eventsIn,evTrip:evTrip,evById:evById,evURL:evURL,isEvType:isEvType,AFF:AFF,aff:aff,affOn:affOn,BIKE:BIKE,plusMonths:plusMonths,ORIG:ORIG,place:place,cname:cname,hours:hours,distKm:distKm,price:price,fareBase:fareBase,FARES:_FR.FARES,climate:climate,LANGS:LANGS,xlate:xlate,HOTELS:HOTELS,typePool:typePool,mapsURL:mapsURL,bookingURL:bookingURL,SKI:SKI,verdict:verdict,gTfs:gTfs,DEST:DEST,REG:REG,TYPES:TYPES,HOL:HOL,MN:MNAMES,parse:parse,suggest:suggest,PROV:PROV,rank:rank,dates:dates,validate:validate,iso:iso,pd:pd,add:add,diff:diff,today:today,norm:norm};
 })();
 if(typeof module!=='undefined')module.exports=Maof;
 
@@ -1721,7 +1760,7 @@ n_eu_ski_holidays:['פברואר הוא גם עונת חופשות הסקי בא
 bestM:['החודשים הכי טובים: {m}','Best months: {m}','Meilleurs mois : {m}','Mejores meses: {m}','Лучшие месяцы: {m}','أفضل الأشهر: {m}','最佳月份：{m}'],
 priceT:['מחיר משוער לכל הנוסעים','Estimated price, all travelers','Prix estimé, tous voyageurs','Precio estimado, todos los viajeros','Оценка цены на всех','السعر التقديري لجميع المسافرين','预估总价（全部乘客）'],
 priceRT:['הלוך־חזור','round trip','aller-retour','ida y vuelta','туда-обратно','ذهاباً وإياباً','往返'],
-priceN:['הערכה לפי מרחק, עונה ומחלקה. המחיר החי מופיע באתר ההשוואה.','Estimate based on distance, season and cabin. Live prices are on the comparison site.','Estimation selon distance, saison et classe. Le prix réel est sur le comparateur.','Estimación según distancia, temporada y clase. El precio real está en el comparador.','Оценка по расстоянию, сезону и классу. Точная цена — на сайте сравнения.','تقدير حسب المسافة والموسم والدرجة. السعر الفعلي في موقع المقارنة.','根据距离、季节和舱位估算，实时价格请见比价网站。'],
+priceN:['הערכה לפי מחירים טיפוסיים, עונה ומחלקה. המחיר החי מופיע באתר ההשוואה.','Estimate based on typical fares, season and cabin. Live prices are on the comparison site.','Estimation selon les tarifs habituels, la saison et la classe. Le prix réel est sur le comparateur.','Estimación según tarifas habituales, temporada y clase. El precio real está en el comparador.','Оценка по типичным ценам, сезону и классу. Точная цена — на сайте сравнения.','تقدير حسب الأسعار المعتادة والموسم والدرجة. السعر الفعلي في موقع المقارنة.','根据常见票价、季节和舱位估算，实时价格请见比价网站。'],
 priceBag:['כולל הערכה למזוודה','incl. estimated bag fees','bagage estimé inclus','incluye maleta estimada','с учётом багажа','يشمل تقدير الحقيبة','含预估行李费'],
 mainBtn:['השוו ב־{p}','Compare on {p}','Comparer sur {p}','Comparar en {p}','Сравнить на {p}','قارن على {p}','在{p}比较'],
 alsoOn:['או השוו גם ב:','Also compare on:','Comparez aussi sur :','Compara también en:','Также сравните на:','قارن أيضاً على:','也可在以下网站比较：'],
@@ -1824,7 +1863,7 @@ lg_contact:['יצירת קשר','Contact','Contact','Contacto','Контакты
 q1:['האם Flyvo מוכרת כרטיסים?','Does Flyvo sell tickets?','Flyvo vend-il des billets ?','¿Flyvo vende billetes?','Flyvo продаёт билеты?','هل تبيع Flyvo التذاكر؟','Flyvo 卖机票吗？'],
 a1:['לא. אנחנו מבינים מה אתם מחפשים ופותחים חיפוש מוכן באתרי ההשוואה. ההזמנה והתשלום נעשים שם.','No. We understand what you want and open a ready search on comparison sites; you book and pay there.','Non. Nous ouvrons une recherche prête sur les comparateurs ; vous réservez là-bas.','No. Abrimos una búsqueda lista en los comparadores; reservas allí.','Нет. Мы открываем готовый поиск на сайтах сравнения, бронирование — там.','لا. نفتح بحثاً جاهزاً في مواقع المقارنة والحجز يتم هناك.','不卖。我们在比价网站打开现成搜索，你在那里预订付款。'],
 q2:['איך מחושב המחיר המשוער?','How is the price estimated?','Comment le prix est-il estimé ?','¿Cómo se estima el precio?','Как считается оценка цены?','كيف يُقدّر السعر؟','预估价格怎么算？'],
-a2:['לפי מרחק הטיסה, העונה, המחלקה והרכב הנוסעים, בדולרים. זה טווח ריאלי ולא מחיר חי; המחיר המדויק מופיע באתר ההשוואה.','From flight distance, season, cabin and travelers, in USD. It’s a realistic range, not a live fare; exact prices are on the comparison site.','Selon la distance, la saison, la classe et les voyageurs, en USD. Fourchette réaliste, pas un tarif en direct.','Según distancia, temporada, clase y viajeros, en USD. Rango realista, no tarifa en vivo.','По расстоянию, сезону, классу и составу, в USD. Это ориентир, а не живая цена.','حسب المسافة والموسم والدرجة والمسافرين، بالدولار. نطاق واقعي وليس سعراً مباشراً.','按距离、季节、舱位和乘客估算（美元），为参考区间，非实时价格。'],
+a2:['לפי מחירים טיפוסיים, העונה, המחלקה והרכב הנוסעים, בדולרים. זה טווח ריאלי ולא מחיר חי; המחיר המדויק מופיע באתר ההשוואה.','From typical fares, season, cabin and travelers, in USD. It’s a realistic range, not a live fare; exact prices are on the comparison site.','Selon les tarifs habituels, la saison, la classe et les voyageurs, en USD. Fourchette réaliste, pas un tarif en direct.','Según tarifas habituales, temporada, clase y viajeros, en USD. Rango realista, no tarifa en vivo.','По типичным ценам, сезону, классу и составу, в USD. Это ориентир, а не живая цена.','حسب الأسعار المعتادة والموسم والدرجة والمسافرين، بالدولار. نطاق واقعي وليس سعراً مباشراً.','按常见票价、季节、舱位和乘客估算（美元），为参考区间，非实时价格。'],
 q3:['למה צריך את גילאי הילדים?','Why do you need children’s ages?','Pourquoi l’âge des enfants ?','¿Por qué la edad de los niños?','Зачем возраст детей?','لماذا أعمار الأطفال؟','为什么需要孩子年龄？'],
 a3:['מחיר כרטיס לילד ולתינוק תלוי בגיל ביום הטיסה, ולכן אנחנו מעבירים לאתרים את הגילאים המדויקים.','Child and infant fares depend on age on the day of travel, so we pass exact ages to each site.','Le tarif enfant dépend de l’âge le jour du vol ; nous transmettons l’âge exact.','La tarifa infantil depende de la edad el día del vuelo; enviamos la edad exacta.','Детский тариф зависит от возраста в день полёта, мы передаём точный возраст.','سعر تذكرة الطفل يعتمد على عمره يوم السفر، لذا نرسل الأعمار الدقيقة.','儿童票价取决于出行当天年龄，我们会传递准确年龄。'],
 q4:['איך Flyvo מרוויחה?','How does Flyvo make money?','Comment Flyvo gagne-t-il de l’argent ?','¿Cómo gana dinero Flyvo?','Как Flyvo зарабатывает?','كيف تربح Flyvo؟','Flyvo 如何盈利？'],

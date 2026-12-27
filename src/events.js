@@ -15,7 +15,7 @@ var EVRAW=[
 ['s','nba','YTO',['2027-03-05'],'דני אבדיה בטורונטו: פורטלנד נגד הראפטורס','Deni Avdija: Portland at Toronto Raptors','Scotiabank Arena','0:30',_B,'avdija blazers'],
 ['s','nba','CHI',['2027-03-07'],'דני אבדיה בשיקגו: פורטלנד נגד הבולס','Deni Avdija: Portland at Chicago Bulls','United Center','0:30',_B,'avdija blazers'],
 ['s','nba','SFO',['2027-03-09','2027-03-19'],'דני אבדיה בסן פרנסיסקו: פורטלנד נגד גולדן סטייט','Deni Avdija: Portland at Golden State Warriors','Chase Center','0:25',_B,'avdija blazers'],
-['s','nba','PAR',['2027-01-14'],'NBA בפריז: סן אנטוניו (ומבניאמה) נגד ניו אורלינס','NBA Paris Game: Spurs (Wembanyama) vs Pelicans','Accor Arena','0:40','https://www.nba.com/news/spurs-pelicans-nba-paris-nba-manchester-2027','wemby spurs'],
+['s','nba','PAR',['2027-01-14'],'NBA בפריז: סן אנטוניו (ומבניאמה) נגד ניו אורלינס','NBA Paris Game: Spurs (Wembanyama) vs Pelicans','Accor Arena','0:40','https://www.nba.com/news/spurs-pelicans-nba-paris-nba-manchester-2027','wemby spurs','x'],
 // ליגת האלופות
 ['s','ucl','MIL',['2027-01-19'],'אינטר נגד ליברפול','Inter vs Liverpool','San Siro','0:45',_C,'inter liverpool'],
 ['s','ucl','MAD',['2027-01-19'],'ריאל מדריד נגד לאסק','Real Madrid vs LASK','Santiago Bernabéu','0:20',_C,'real'],

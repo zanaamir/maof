@@ -46,3 +46,6 @@ Travelpayouts, Skyscanner (דרך Impact), Expedia Group Travel Creator Program,
 - `build.py` מוסיף ל-index.html מדיניות CSP עם חתימה לכל סקריפט. עורכים רק את `src/` ואז מריצים `python3 build.py`; עריכה ידנית של סקריפט ב-index.html תגרום לדפדפן לחסום אותו.
 - פרסום אוטומטי לאינסטגרם כבוי עד שמגדירים את משתנה המאגר `INSTAGRAM_ON=1` (Settings → Secrets and variables → Actions → Variables).
 - סודות נשמרים רק ב-GitHub Secrets, לעולם לא בקוד.
+
+## עדכון יומי
+משימה מתוזמנת מעדכנת אירועים ומחירים ומכינה סרטון לעמוד `/daily/`. ההוראות המלאות: `studio/DAILY.md`.
