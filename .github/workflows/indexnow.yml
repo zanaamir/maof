@@ -1,0 +1,22 @@
+name: IndexNow
+# מודיע ל־Bing ולמנועים נוספים על עמודים שהשתנו. המפתח ציבורי לפי התקן, זה לא סוד
+on:
+  push:
+    branches: [main]
+    paths: [sitemap.xml]
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 2
+      - run: |
+          sleep 180
+          git diff -U0 HEAD~1 -- sitemap.xml | grep '^+' | grep -o '<loc>[^<]*' | sed 's/<loc>//' | head -500 > urls.txt
+          test -s urls.txt || exit 0
+          jq -Rn --arg k "a684c4475f2639be677d90b1e085648a" '{host:"flyvo.co.il",key:$k,keyLocation:("https://flyvo.co.il/"+$k+".txt"),urlList:[inputs]}' < urls.txt > body.json
+          curl -sS -o /dev/null -w 'IndexNow: %{http_code}\n' -H 'Content-Type: application/json; charset=utf-8' --data @body.json https://api.indexnow.org/indexnow

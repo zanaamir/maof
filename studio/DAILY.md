@@ -20,9 +20,9 @@
 ## 3. בנייה ובדיקות (חובה לפני העלאה)
 ```
 sh stats/build.sh && python3 build.py && node seo/build.js
-node tests/price.js && node tests/events.js 1 && node tests/run.js 1 10000
+node tests/price.js && node tests/events.js 1 && node tests/run.js 1 10000 && python3 tests/seo.py
 ```
-כישלון בבדיקה: מתקנים. לא הצליח? מחזירים את הקבצים לקדמותם (`git checkout -- .`), ממשיכים לסרטון, ומדווחים. לא עורכים ידנית `index.html`, `events/`, `flights/`, `trips/`.
+כישלון בבדיקה: מתקנים. לא הצליח? מחזירים את הקבצים לקדמותם (`git checkout -- .`), ממשיכים לסרטון, ומדווחים. לא עורכים ידנית `index.html`, `events/`, `flights/`, `trips/`, `when/`, `guides/`: הם נבנים מהנתונים, וכל אירוע חדש מקבל עמוד משלו אוטומטית.
 
 ## 4. הסרטון: `studio/day.json`
 אם `daily/today.json` כבר נושא את התאריך של היום, מדלגים על הסרטון.

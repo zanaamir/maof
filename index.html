@@ -2,18 +2,18 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-g9WrntuWWmVNKSY1T+PnGZ9oXGmWjnv4uv6L0ZDBuik=' 'sha256-nDm+te6SNwRT3zwlKAniAs4UVJqhydoqKanXU0Kz7f8=' 'sha256-wLEcIykDBZkASL0CBSq8oBzM1w1A6S6xdGmeFKuKoGw='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://flyvo-count.flyvo-app.workers.dev; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-g9WrntuWWmVNKSY1T+PnGZ9oXGmWjnv4uv6L0ZDBuik=' 'sha256-GAUBCfFZNZZzp5qCjgGYjnVi1qYKGvFixSCtY+k4HNw=' 'sha256-wLEcIykDBZkASL0CBSq8oBzM1w1A6S6xdGmeFKuKoGw='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://flyvo-count.flyvo-app.workers.dev; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Flyvo: השוואת טיסות ב־6 אתרים בחיפוש אחד</title>
+<title>השוואת טיסות ב־Skyscanner, Google ו־KAYAK בחיפוש אחד | Flyvo</title>
 
 <meta name="claude:search" content="Flyvo, a multilingual flight search and comparison site in 7 languages. Describe a trip in your own words or tap a vacation style such as beach, ski, Europe or safari; it shows real seasonal temperatures, a good-time verdict and an estimated USD price range, then opens ready-filled searches on Skyscanner, Google Flights, Kayak, Momondo and Expedia. Warm plum, terracotta and sand design with a paper-plane A logo.">
 <meta name="description" content="כותבים פעם אחת לאן, מתי ומי טס, ו־Flyvo פותחת חיפוש מוכן ב־Skyscanner, Google Flights, Kayak, Momondo, Expedia ו־Aviasales. חינם ובלי הרשמה.">
 <link rel="canonical" href="https://flyvo.co.il/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Flyvo"><meta property="og:locale" content="he_IL"><meta property="og:url" content="https://flyvo.co.il/">
 <meta property="og:title" content="Flyvo: השוואת טיסות ב־6 אתרים בחיפוש אחד"><meta property="og:description" content="כותבים פעם אחת לאן, מתי ומי טס, ומקבלים חיפוש מוכן בכל אתרי הטיסות."><meta property="og:image" content="https://flyvo.co.il/assets/og.png"><meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Flyvo","url":"https://flyvo.co.il/","inLanguage":["he","en","fr","es","ru","ar","zh"]}</script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%230b6bde'/%3E%3Cpath d='M16 37V13H31M16 25H27' stroke='%23FFF8F2' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cg fill='%23F2A541'%3E%3Ccircle cx='33' cy='25' r='2'/%3E%3Ccircle cx='38.5' cy='25' r='2'/%3E%3C/g%3E%3Cpath d='M24 3 28.4 12.2 24 10.2 19.6 12.2Z' fill='%23E06C4F' transform='translate%2814 4%29 rotate%2890 24 9%29'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://flyvo.co.il/#site","name":"Flyvo","alternateName":["פלייבו","flyvo.co.il"],"url":"https://flyvo.co.il/","inLanguage":["he","en","fr","es","ru","ar","zh"],"publisher":{"@id":"https://flyvo.co.il/#org"}},{"@type":"Organization","@id":"https://flyvo.co.il/#org","name":"Flyvo","url":"https://flyvo.co.il/","logo":"https://flyvo.co.il/assets/icon-192.png"},{"@type":"WebApplication","name":"Flyvo","url":"https://flyvo.co.il/","applicationCategory":"TravelApplication","operatingSystem":"Any","browserRequirements":"JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"ILS"}}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/icon-192.png">
 <script>/* עיצוב בהיר קבוע */document.documentElement.dataset.theme='light';
 /* הגנה מהטמעה באתר זר (clickjacking) */if(self!==top&&/(^|\.)(github\.io|flyvo\.[a-z.]+|getflyvo\.com)$/.test(location.hostname))document.documentElement.style.display='none';</script>
 <style>
@@ -76,11 +76,11 @@ button,input,select{font:inherit;color:inherit}a{color:inherit}
 .tile span{font-size:0}.tile span b{font-size:16.5px}
 </style>
 <section class="hero" id="top"><div class="wrap">
- <div class="eye" id="eye"></div>
- <h1 id="h1"></h1>
- <p class="sub" id="sub"></p>
- <form class="sbox" id="sform"><input id="q" maxlength="300" autocomplete="off" aria-label="search"><button class="go" id="goBtn" type="submit"></button></form>
- <div class="or"><b id="orpick"></b><button type="button" class="lnk" id="advBtn"></button></div>
+ <div class="eye" id="eye">משווה בין משווי הטיסות</div>
+ <h1 id="h1">חיפוש אחד. כל אתרי הטיסות.</h1>
+ <p class="sub" id="sub">כותבים פעם אחת לאן, מתי ומי טס. Flyvo פותחת לכם את החיפוש מוכן ב־6 אתרי הטיסות המובילים.</p>
+ <form class="sbox" id="sform"><input id="q" placeholder="כתבו לאן, מתי ומי טס" maxlength="300" autocomplete="off" aria-label="כתבו לאן, מתי ומי טס"><button class="go" id="goBtn" type="submit">חפשו</button></form>
+ <div class="or"><b id="orpick">או בחרו סגנון</b><button type="button" class="lnk" id="advBtn"></button></div>
  <div class="tiles" id="tiles"></div>
 </div></section>
 
@@ -235,10 +235,10 @@ footer{background:var(--plum);color:#e9dfe9;padding:18px 0 90px;font-size:14.5px
 footer .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 footer b{font:800 22px Outfit,Rubik,sans-serif;color:#fff;direction:ltr}
 </style>
-<section class="how wrap"><h2 id="howT"></h2><div class="hw" id="hw"></div></section>
-<section class="faqs wrap"><h2 id="faqT"></h2><div id="faqs"></div></section>
-<nav class="wrap seo" id="seo" aria-label="מדריכי טיסות"><h2>מדריכים לפני שטסים</h2><div class="chips"><a href="/flights/">כל היעדים</a><a href="/events/">אירועים ב־2027</a><a href="/events/champions-league/">ליגת האלופות</a><a href="/events/nba/">דני אבדיה ו־NBA</a><a href="/events/formula-1/">פורמולה 1</a><a href="/events/concerts/">הופעות</a><a href="/events/festivals/">פסטיבלים</a><a href="/trips/ski/">סקי</a><a href="/trips/beach/">בטן גב לפי חודש</a><a href="/trips/cycling/">אופניים</a><a href="/flights/london/">לונדון</a><a href="/flights/paris/">פריז</a><a href="/flights/rome/">רומא</a><a href="/flights/athens/">אתונה</a><a href="/flights/bangkok/">בנגקוק</a><a href="/flights/new-york/">ניו יורק</a></div></nav>
-<footer><div class="wrap"><b>flyvo</b><span id="foot"></span><nav id="legal"></nav></div></footer>
+<section class="how wrap"><h2 id="howT">איך זה עובד</h2><div class="hw" id="hw"><div class="hw3"><div><i>1</i><b>מתארים פעם אחת</b><p>במילים שלכם או בלחיצה על סגנון: לאן, מתי, מי טס ומה חשוב לכם.</p></div><div><i>2</i><b>Flyvo ממלאת הכול</b><p>יעד, תאריכים, מבוגרים, גילאי ילדים ומחלקה, בכל אחד מ־6 האתרים ובפורמט של כל אתר.</p></div><div><i>3</i><b>לוחצים ומשווים</b><p>כל קישור נפתח ישר בתוצאות. משווים מחירים בין האתרים ובוחרים את הטוב ביותר.</p></div></div></div></section>
+<section class="faqs wrap"><h2 id="faqT">שאלות נפוצות</h2><div id="faqs"><details><summary>האם Flyvo מוכרת כרטיסים?</summary><p>לא. אנחנו מבינים מה אתם מחפשים ופותחים חיפוש מוכן באתרי ההשוואה. ההזמנה והתשלום נעשים שם.</p></details><details><summary>איך מחושב המחיר המשוער?</summary><p>לפי מחירים טיפוסיים, העונה, המחלקה והרכב הנוסעים, בדולרים. זה טווח ריאלי ולא מחיר חי; המחיר המדויק מופיע באתר ההשוואה.</p></details><details><summary>למה צריך את גילאי הילדים?</summary><p>מחיר כרטיס לילד ולתינוק תלוי בגיל ביום הטיסה, ולכן אנחנו מעבירים לאתרים את הגילאים המדויקים.</p></details><details><summary>איך Flyvo מרוויחה?</summary><p>השימוש חינם. ייתכן שנקבל עמלה מחלק מהאתרים כשעוברים אליהם או מזמינים בהם דרכנו. אנחנו לא מוסיפים דבר למחיר, והעמלה לא משפיעה על סדר האתרים או על ההמלצות.</p></details></div></section>
+<nav class="wrap seo" id="seo" aria-label="מדריכי טיסות"><h2>מדריכים לפני שטסים</h2><div class="chips"><a href="/guides/flight-comparison-sites/">סקייסקנר, גוגל או קיאק?</a><a href="/guides/flight-prices/">כמה עולה טיסה</a><a href="/when/">לאן לטוס בכל חודש</a><a href="/flights/">כל היעדים</a><a href="/events/">אירועים ב־2027</a><a href="/events/sport/">ספורט בחו״ל</a><a href="/events/trance/">טראנס בחו״ל</a><a href="/events/champions-league/">ליגת האלופות</a><a href="/events/nba/">דני אבדיה ו־NBA</a><a href="/events/formula-1/">פורמולה 1</a><a href="/events/concerts/">הופעות</a><a href="/events/festivals/">פסטיבלים</a><a href="/trips/ski/">סקי</a><a href="/trips/beach/">בטן גב לפי חודש</a><a href="/trips/cycling/">אופניים</a><a href="/flights/london/">לונדון</a><a href="/flights/paris/">פריז</a><a href="/flights/rome/">רומא</a><a href="/flights/athens/">אתונה</a><a href="/flights/bangkok/">בנגקוק</a><a href="/flights/new-york/">ניו יורק</a></div></nav>
+<footer><div class="wrap"><b>flyvo</b><span id="foot">Flyvo אינה סוכנות נסיעות. המחירים, הזמינות וההזמנה הם של אתרי ההשוואה וחברות התעופה. טמפרטורות ומחירים מוצגים בקירוב. ייתכן שנקבל עמלה על חלק מהקישורים, בלי תוספת למחיר.</span><nav id="legal"></nav></div></footer>
 
 <script>
 /* נתונים: שמות ב־7 שפות, קואורדינטות, מדינה, אקלים */
@@ -1613,7 +1613,7 @@ if(typeof module!=='undefined')module.exports=Maof;
 /* מחרוזות ממשק: [he, en, fr, es, ru, ar, zh] */
 var I18N={
 lname:['עברית','English','Français','Español','Русский','العربية','中文'],
-title:['Flyvo: השוואת טיסות ב־6 אתרים בחיפוש אחד','Flyvo — smart flight search','Flyvo — recherche de vols intelligente','Flyvo — búsqueda de vuelos inteligente','Flyvo — умный поиск авиабилетов','Flyvo — بحث ذكي عن الرحلات','Flyvo — 智能机票搜索'],
+title:['השוואת טיסות ב־Skyscanner, Google ו־KAYAK בחיפוש אחד | Flyvo','Flyvo — smart flight search','Flyvo — recherche de vols intelligente','Flyvo — búsqueda de vuelos inteligente','Flyvo — умный поиск авиабилетов','Flyvo — بحث ذكي عن الرحلات','Flyvo — 智能机票搜索'],
 tagline:['ספרו לנו על הטיול. אנחנו נמצא את הטיסה.','Tell us the trip. We’ll find the flight.','Racontez-nous le voyage. On trouve le vol.','Cuéntanos el viaje. Nosotros encontramos el vuelo.','Расскажите о поездке — мы найдём рейс.','أخبرنا عن رحلتك، ونحن نجد الطيران.','说出你的旅程，我们帮你找航班。'],
 h1:['חיפוש אחד. כל אתרי הטיסות.','One search. Every flight site.','Une recherche. Tous les sites de vols.','Una búsqueda. Todos los sitios de vuelos.','Один поиск. Все сайты авиабилетов.','بحث واحد. كل مواقع الطيران.','一次搜索，覆盖所有机票网站'],
 sub:['כותבים פעם אחת לאן, מתי ומי טס. Flyvo פותחת לכם את החיפוש מוכן ב־6 אתרי הטיסות המובילים.','Describe your trip once. Flyvo opens a ready-made search on the 6 leading flight sites.','Décrivez votre voyage une fois. Flyvo ouvre une recherche prête sur les 6 meilleurs sites de vols.','Describe tu viaje una vez. Flyvo abre la búsqueda lista en los 6 mejores sitios de vuelos.','Опишите поездку один раз. Flyvo откроет готовый поиск на 6 ведущих сайтах авиабилетов.','صِف رحلتك مرة واحدة. يفتح لك Flyvo بحثًا جاهزًا في أفضل 6 مواقع رحلات.','描述一次行程，Flyvo 即在 6 大机票网站为你打开现成的搜索。'],
