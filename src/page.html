@@ -375,7 +375,7 @@ function destCard(x){const d=x.d,h=M.hours(S.from,d.c);
 function results(o){
   if(S.ev){const e=M.evById(S.ev),inR=e.end?(S.dep<=e.end&&(!S.ret||S.ret>=S.evDay)):(S.dep<=S.evDay&&(!S.ret||S.ret>=S.evDay));
   if(!inR)o.push(`<div class="warn">${esc(t('evOut',{e:evN(e)}))}</div>`);
-  o.push(`<div class="tz evt"><small>${esc(t('evYours'))}</small><h3>${esc(evN(e))}</h3>${evBadges(e,S.evDay,e.days)}<p>${esc(evWhy(e))}</p><p class="n">${esc(t('evCheck'))}</p><button type="button" class="sec" data-ev="${esc(e.id)}">${esc(t('evDet'))} ${arrow()}</button> ${shBtn(e,S.evDay,'big')}</div>`);}
+  o.push(`<div class="tz evt"><small>${esc(t('evYours'))}</small><h3>${esc(evN(e))}</h3>${evBadges(e,S.evDay,e.days)}<p>${esc(evWhy(e))}</p><p class="n">${esc(t('evCheck'))}</p><button type="button" class="sec" data-ev="${esc(e.id)}">${esc(t('evDet'))} ${arrow()}</button> ${shBtn(e,'big')}</div>`);}
  if(S.dep||S.month){
  const list=M.rank(S),top=list[0];
  const sum=[S.to?cn(S.from)+' '+arrow()+' '+cn(S.to):t('anywhere'),whenTxt(),whoTxt()].filter(Boolean).join(' · ');
@@ -395,7 +395,7 @@ function results(o){
   o.push(`<div class="vcard">${vh||''}${pc}</div>`);
   if(!S.ev)o.push(teaser());
   const dd=M.dates(S),also=dd.dep?M.eventsIn(S.to,dd.dep,dd.ret||M.iso(M.add(M.pd(dd.dep),S.nights||7)),S.ev).slice(0,4):[];
-  if(also.length)o.push(`<div class="tz"><h3>${esc(t('evAlso',{c:cn(S.to)}))}</h3>${also.map(x=>`<div class="al"><span><b>${esc(evN(x.e))}</b><small>${esc(evDates(x.e,x.day))}</small></span>${shBtn(x.e,x.day,'ic')}<button type="button" class="lk" data-ev="${esc(x.e.id)}">${esc(t('evDet'))}</button></div>`).join('')}</div>`);
+  if(also.length)o.push(`<div class="tz"><h3>${esc(t('evAlso',{c:cn(S.to)}))}</h3>${also.map(x=>`<div class="al"><span><b>${esc(evN(x.e))}</b><small>${esc(evDates(x.e,x.day))}</small></span>${shBtn(x.e,'ic')}<button type="button" class="lk" data-ev="${esc(x.e.id)}">${esc(t('evDet'))}</button></div>`).join('')}</div>`);
  }
  o.push(`<div class="tools">${S.to?`<button type="button" class="sec" data-change="1">${esc(t('changeDest'))}</button>`:''}<button type="button" class="sec" data-copy="1">${esc(t('copyAll'))}</button></div>`);
 }
@@ -420,12 +420,11 @@ function evBadges(e,day,days){const n=days.filter(d=>d>=day).length-1;
  return `<div class="bdg"><span class="b good">${isoT(esc(evDates(e,day)))}</span>${n>0?`<span class="b">${esc(t('evMore',{n:String(n)}))}</span>`:''}<span class="b">${esc(t('evDrive',{t:e.dr}))}</span>${e.tbc?`<span class="b ok">${esc(t('evTbcB'))}</span>`:''}${e.sold?`<span class="b bad">${esc(t('evSoldB'))}</span>`:''}</div>`;}
 // ---------- שיתוף אירוע
 const shI='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
-function shBtn(e,day,cls){const from=S&&S.from||'TLV',tr=M.evTrip(e,day||e.days[0],{from}),p=e.c===from?null:M.price({from,to:e.c,adults:1,kids:[],dep:tr.dep,ret:tr.ret},e.c),u=Share.link(e,L);
- return `<a class="shb${cls?' '+cls:''}" data-sh data-u="${esc(u)}" data-i="${esc(Share.img(e))}" href="${esc(Share.wa(Share.text(e,day,L,p,cn(from),u)))}" target="_blank" rel="noopener" aria-label="${esc(t('share')+': '+evN(e))}">${shI}<span>${esc(t('share'))}</span></a>`;}
+const shBtn=(e,cls)=>`<button type="button" class="shb${cls?' '+cls:''}" data-sh="${esc(Share.link(e,L))}" aria-label="${esc(t('share')+': '+evN(e))}">${shI}<span>${esc(t('share'))}</span></button>`;
 function evCard(x){const e=x.e,tr=M.evTrip(e,x.day,S),p=M.price(Object.assign({},S,{adults:1,kids:[],infants:0,bags:false,dep:tr.dep,ret:tr.ret,month:null}),e.c);
  return `<div class="dc" data-pev="${esc(e.id+'|'+x.day)}"><h3>${esc(evN(e))}</h3><div class="meta">${esc(cn(e.c))}, ${esc(country(M.DEST[e.c].iso))} · ${esc(e.v)} · ${esc(t('hrs',{h:String(M.hours(S.from,e.c))}))}</div>
  ${evBadges(e,x.day,x.days)}<div class="meta">${esc(evWhy(e))}</div>
- <div class="pp">${esc(t('fromPP',{p:usd(p.lo)}))} <small>(${esc(t('estimate'))})</small></div><div class="lkr"><button type="button" class="lk" data-ev="${esc(e.id)}">${esc(t('evBtn'))}</button>${shBtn(e,x.day)}</div>
+ <div class="pp">${esc(t('fromPP',{p:usd(p.lo)}))} <small>(${esc(t('estimate'))})</small></div><div class="lkr"><button type="button" class="lk" data-ev="${esc(e.id)}">${esc(t('evBtn'))}</button>${shBtn(e)}</div>
  <button type="button" class="pick" data-pev="${esc(e.id+'|'+x.day)}">${esc(t('evPick'))} ${arrow()}</button></div>`;}
 function evPicker(o){const k=evKind(),r=M.eventsFor(S);
  // רשימת המסננים תמיד מכל האירועים מהסוג הזה
@@ -447,7 +446,7 @@ function openEv(id){const e=M.evById(id);if(!e)return;const min=M.iso(M.add(M.to
  infoOpen(`<h3>${esc(evN(e))}</h3><div class="s2">${esc(cn(e.c))}, ${esc(country(M.DEST[e.c].iso))}</div><p class="ew">${esc(evWhy(e))}</p>
  ${row(t('evWhen'),isoT(esc(evDates(e,day))))}${row(t('evWhere'),'<bdi>'+esc(e.v)+'</bdi><em>'+esc(t('evDrive',{t:e.dr}))+'</em>')}
  <p class="ef">✈ ${esc(t('evFly',{d:isoT(fmt(tr.dep)+(tr.ret?' – '+fmt(tr.ret):''))}))}</p>${e.tbc?`<p class="n">${esc(t('evTbc'))}</p>`:''}${e.sold?`<p class="n">${esc(t('evSold'))}</p>`:''}
- <div class="evl"><a href="${esc(M.evURL(e))}" target="_blank" rel="noopener">${esc(t(e.u?'evTkt':'evTktG'))} ${arrow()}</a><a href="${esc(M.mapsURL(e.v+(e.v.includes(M.DEST[e.c].en)?'':', '+(e.v.includes(',')?'':M.DEST[e.c].en))))}" target="_blank" rel="noopener">${esc(t('evMap'))} ${arrow()}</a>${shBtn(e,day,'big')}</div>
+ <div class="evl"><a href="${esc(M.evURL(e))}" target="_blank" rel="noopener">${esc(t(e.u?'evTkt':'evTktG'))} ${arrow()}</a><a href="${esc(M.mapsURL(e.v+(e.v.includes(M.DEST[e.c].en)?'':', '+(e.v.includes(',')?'':M.DEST[e.c].en))))}" target="_blank" rel="noopener">${esc(t('evMap'))} ${arrow()}</a>${shBtn(e,'big')}</div>
  ${others.length?`<p class="n">${esc(t('evOther'))}</p><div class="chips">${others.map(d=>`<button type="button" data-pev="${esc(id+'|'+d)}">${isoT(esc(fmt(d)))}</button>`).join('')}</div>`:''}
  ${near.length?`<p class="n">${esc(t('evAlso',{c:cn(e.c)}))}</p>${near.map(x=>`<div class="er"><span>${isoT(esc(evDates(x.e,x.day)))}</span><b>${esc(evN(x.e))}</b></div>`).join('')}`:''}
  <p class="n">${esc(t('evCheck'))}</p>${S.ev===id?'':`<button type="button" class="pick" data-pev="${esc(id+'|'+day)}">${esc(t('evPick'))} ${arrow()}</button>`}`);}
@@ -554,7 +553,7 @@ function loadStars(){if(!GKEY)return;
  }).catch(()=>{});}
 
 applyLang();
-function fromHash(){const ev=/^#e=([A-Za-z0-9-]{8,40})$/.exec(location.hash);if(ev){history.replaceState(null,'',location.pathname);const e=M.evById(ev[1]),d=e&&e.days.find(x=>x>=M.iso(M.add(M.today(),2)));const r=M.parse('');if(e)r.types=[e.k];if(e&&!d)r.evCat=e.cat;start(r);if(d){evAttach(e.id,d);renderPlan();}hits([['search','guide']]);return;}const m=/^#q=(.{1,900})$/.exec(location.hash);if(!m)return;let v='';try{v=decodeURIComponent(m[1]).slice(0,300).trim();}catch(e){}history.replaceState(null,'',location.pathname);if(!v)return;const r=M.parse(v);r._raw=v;start(r);hits([['search','guide']]);}
+function fromHash(){const hc=/^#c=([a-z0-9]{2,20})$/.exec(location.hash),ce=hc&&M.EVENTS.find(e=>e.cat===hc[1]);if(hc){history.replaceState(null,'',location.pathname);const r=M.parse('');if(ce){r.types=[ce.k];r.evCat=ce.cat;}start(r);hits([['search','guide']]);return;}const ev=/^#e=([A-Za-z0-9-]{8,40})$/.exec(location.hash);if(ev){history.replaceState(null,'',location.pathname);const e=M.evById(ev[1]),d=e&&e.days.find(x=>x>=M.iso(M.add(M.today(),2)));const r=M.parse('');if(e)r.types=[e.k];if(e&&!d)r.evCat=e.cat;start(r);if(d){evAttach(e.id,d);renderPlan();}hits([['search','guide']]);return;}const m=/^#q=(.{1,900})$/.exec(location.hash);if(!m)return;let v='';try{v=decodeURIComponent(m[1]).slice(0,300).trim();}catch(e){}history.replaceState(null,'',location.pathname);if(!v)return;const r=M.parse(v);r._raw=v;start(r);hits([['search','guide']]);}
 fromHash();window.addEventListener('hashchange',fromHash);
 hits([['view','all'],['lang',L],['device',innerWidth<760?'phone':'computer']]);
 }
@@ -648,7 +647,7 @@ footer b{font-family:Rubik,sans-serif}
 .evl{display:flex;flex-wrap:wrap;gap:8px}.evl a{flex:1 1 150px;text-align:center;border:1px solid #0b6bde;color:#0a57b5;border-radius:999px;padding:10px 8px;font-weight:600;text-decoration:none;white-space:nowrap;font-size:15px}
 #infoBox .pick{width:100%;margin-top:6px}
 .al{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--line)}.al small{display:block;color:var(--mute);font-size:14px}
-.shb{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;color:#0b6b3e;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer}.shb.big{border:1px solid #0b7a45;border-radius:999px;padding:0 18px;background:#eefaf3}.evl .shb.big{flex:1 1 100%;color:#0b6b3e;border-color:#0b7a45}.shb.ic{width:44px;flex:none;margin-inline-start:auto}.shb.ic span{display:none}.lkr{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.shb{border:0;background:none;font-family:inherit;padding:0 4px;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;color:#0b6b3e;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer}.shb.big{border:1px solid #0b7a45;border-radius:999px;padding:0 18px;background:#eefaf3}.evl .shb.big{flex:1 1 100%;color:#0b6b3e;border-color:#0b7a45}.shb.ic{width:44px;flex:none;margin-inline-start:auto}.shb.ic span{display:none}.lkr{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .al .lk{border:0;background:none;color:#0a57b5;font-weight:600;font-size:14.5px;cursor:pointer;min-height:40px;flex:none}
 </style>
 </body>
