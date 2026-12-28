@@ -1,6 +1,6 @@
 [
 {
-"date": "2026-12-28",
+"date": "2026-12-27",
 "slug": "luminosity-beach-trance",
 "title": "טראנס על החוף, חצי שעה מאמסטרדם",
 "events": [
@@ -17,18 +17,19 @@
 ]
 },
 {
-"date": "2026-12-27",
-"slug": "luminosity-beach-trance",
-"title": "טראנס על החוף, חצי שעה מאמסטרדם",
+"date": "2026-12-28",
+"slug": "frankfurt-marathon-indoor-finish",
+"title": "המרתון שנגמר בתוך אולם",
 "events": [
-"AMS-2027-06-24-trance"
+"FRA-2027-10-31-mar"
 ],
-"hook": "seaparty",
+"hook": "run",
 "types": [
 "hook",
+"big",
 "events",
+"facts",
 "route",
-"days",
 "six",
 "end"
 ]

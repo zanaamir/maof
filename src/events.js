@@ -1,5 +1,5 @@
 // אירועים לטיסה: ספורט (s), הופעות (m), פסטיבלים ומסיבות (f).
-// כל תאריך נבדק מול האתר הרשמי או מול שני מקורות לפחות. נבדק לאחרונה: 27.12.2026
+// כל תאריך נבדק מול האתר הרשמי או מול שני מקורות לפחות. נבדק לאחרונה: 28.12.2026
 // [סוג, קטגוריה, יעד, תאריכים (כמה מופעים) או [התחלה,'~',סיום], שם בעברית, שם באנגלית, מקום, זמן נסיעה מהשדה, קישור רשמי ('' = חיפוש כרטיסים בגוגל), מילות זיהוי, דגלים]
 // דגלים: t = היום המדויק עוד עשוי לזוז · x = הכרטיסים הרשמיים אזלו
 var _B='https://www.nba.com/blazers/schedule',_C='https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase-fixtures-a/',_F='https://www.formula1.com/en/racing/2027';
@@ -31,9 +31,12 @@ var EVRAW=[
 ['s','ucl','MAD',['2027-06-05'],'גמר ליגת האלופות 2027','Champions League Final 2027','Metropolitano','0:15','https://www.uefa.com/uefachampionsleague/news/02a6-20d57cfcd03e-407c22a7f465-1000--2026-27-champions-league-teams-dates-draws-format-final/','final'],
 // כדורגל – ליגות
 ['s','foot','MAD',['2027-05-09'],'הקלאסיקו: ריאל מדריד נגד ברצלונה','El Clásico: Real Madrid vs Barcelona','Santiago Bernabéu','0:20','https://www.realmadrid.com/en-US/tickets','clasico real barca','t'],
-['s','foot','LON',['2027-02-06'],'ארסנל נגד ליברפול','Arsenal vs Liverpool','Emirates Stadium','1:00','','arsenal liverpool premier','t'],
-['s','foot','LON',['2027-02-27'],'טוטנהאם נגד ליברפול','Tottenham vs Liverpool','Tottenham Hotspur Stadium','1:10','','tottenham liverpool premier','t'],
+['s','foot','LON',['2027-02-07'],'ארסנל נגד ליברפול','Arsenal vs Liverpool','Emirates Stadium','1:00','','arsenal liverpool premier'],
+['s','foot','LON',['2027-02-27'],'טוטנהאם נגד ליברפול','Tottenham vs Liverpool','Tottenham Hotspur Stadium','1:10','','tottenham liverpool premier'],
 ['s','foot','LON',['2027-05-01'],'דרבי צפון לונדון: ארסנל נגד טוטנהאם','North London derby: Arsenal vs Tottenham','Emirates Stadium','1:00','','arsenal tottenham premier','t'],
+['s','foot','MIL',['2027-02-14'],'הדרבי של מילאנו: אינטר נגד מילאן','Milan derby: Inter vs AC Milan','San Siro','0:45','https://www.inter.it/it/biglietti/intermilan','milanderby inter','t'],
+['s','foot','FRA',['2027-05-26'],'גמר הליגה האירופית 2027','Europa League Final 2027','Stadion Frankfurt','0:10','https://www.uefa.com/uefaeuropaleague/final/','europafinal'],
+['s','foot','AMS',['2027-08-11'],'הסופרקאפ האירופי 2027','UEFA Super Cup 2027','Johan Cruijff ArenA','0:20','https://www.uefa.com/uefaeuropaleague/news/02ac-225ba8d42cdc-cf6fed58f858-1000--2027-european-football-calendar-dates-for-all-uefa-competiti/','supercup'],
 // יורוליג
 ['s','euro','AUH',['2027-05-28','~','2027-05-30'],'פיינל פור יורוליג 2027','EuroLeague Final Four 2027','Etihad Arena','0:15','https://www.euroleaguebasketball.com/en/news/final-four-2027-abu-dhabi-dates-tickets-schedule',''],
 // פורמולה 1
@@ -146,6 +149,7 @@ var EVRAW=[
 var EVKEYS={
  s:{avdija:['דני אבדיה','אבדיה','deni avdija','avdija','авдия','أفديا'],blazers:['פורטלנד טרייל בלייזרס','טרייל בלייזרס','בלייזרס','trail blazers','blazers'],wemby:['ומבניאמה','wembanyama'],nba:['nba','אן בי איי','אנ בי איי'],
   final:['גמר ליגת האלופות','גמר ליגת אלופות','גמר הצמפיונס','champions league final'],ucl:['ליגת האלופות','ליגת אלופות','הצמפיונס','צמפיונס ליג','צמפיונס','champions league','ligue des champions','liga de campeones','лига чемпионов','лигу чемпионов','دوري أبطال أوروبا','欧冠'],
+  milanderby:['דרבי מילאנו','הדרבי של מילאנו','milan derby','derby della madonnina'],europafinal:['גמר הליגה האירופית','הליגה האירופית','europa league'],supercup:['סופרקאפ','סופר קאפ','super cup'],
   clasico:['קלאסיקו','אל קלאסיקו','el clasico','clásico','clasico'],real:['ריאל מדריד','real madrid'],barca:['בארסה','barca','barça','fc barcelona'],atletico:['אתלטיקו מדריד','אתלטיקו'],psg:['פסז','פריז סן זרמן','psg'],bayern:['באיירן מינכן','באיירן','bayern'],arsenal:['ארסנל','arsenal'],tottenham:['טוטנהאם','tottenham'],liverpool:['ליברפול','liverpool'],inter:['אינטר מילאנו','אינטר','inter milan'],napoli:['napoli fc'],premier:['פרמייר ליג','ליגה האנגלית','premier league'],
   euro:['יורוליג','פיינל פור','euroleague','final four'],f1:['פורמולה 1','פורמולה אחת','פורמולה אחד','פורמולה','גרנד פרי','formula 1','formula one','formule 1','fórmula 1','формула 1','формулу 1','فورمولا 1','grand prix','f1','一级方程式'],monza:['מונזה','monza'],silverstone:['סילברסטון','silverstone'],spa:['ספא פרנקורשאן','spa francorchamps'],
   ten:['טניס','tennis','tenis','теннис','تنس','网球'],garros:['רולאן גארוס','רולן גארוס','roland garros'],wimbledon:['ווימבלדון','וימבלדון','wimbledon'],usopen:['us open','יו אס אופן']},
@@ -160,6 +164,9 @@ var EVNOTE={
 'LIS-2027-07-18-trance':['פסטיבל הפסיטראנס הגדול בפורטוגל, על שפת אגם, פעם בשנתיים. ב־2027 הוא חוגג 30 שנה. דווח שהכרטיסים אזלו.','Portugal’s big psytrance gathering by a lake, held every two years. 2027 marks 30 years. Reported sold out.'],
 'BUD-2027-07-23-trance':['פסיטראנס בעמק ירוק בהונגריה, כמעט שבועיים עם מחנה אוהלים. תכננו סביב הימים הראשונים.','Psytrance in a green Hungarian valley: almost two weeks with camping. We planned around the first days.'],
 'BER-2027-08-25-trance':['פסטיבל הפסיטראנס הגדול בגרמניה, שישה ימים עם קמפינג, בין ברלין להמבורג.','Germany’s biggest psytrance festival: six days with camping, between Berlin and Hamburg.'],
+'MIL-2027-02-14-foot':['אינטר ומילאן חולקות את אותו אצטדיון, ופעמיים בעונה נפגשות בו. המועד עוד ממתין לאישור סופי.','Inter and AC Milan share one stadium and meet there twice a season. The kick-off is still to be confirmed.'],
+'FRA-2027-05-26-foot':['גמר אירופי באצטדיון שנמצא דקות נסיעה משדה התעופה.','A European final in a stadium minutes from the airport.'],
+'AMS-2027-08-11-foot':['אלופת ליגת האלופות מול זוכת הליגה האירופית, משחק אחד על גביע.','The Champions League winners against the Europa League winners: one match, one trophy.'],
 'PAR-2027-01-14-nba':['משחק ליגה רגיל של ה־NBA באירופה, קרוב ובלי טיסה ארוכה, עם ויקטור ומבניאמה מול הקהל הצרפתי.','A real NBA regular-season game in Europe, with Victor Wembanyama in front of his home crowd.'],
 'MIL-2027-01-20-ucl':['קומו משחקת באצטדיון קטן על שפת האגם. אפשר לשלב יום באגם קומו ולינה במילאנו.','Como play in a small stadium right on the lake: combine Lake Como with a stay in Milan.'],
 'MIL-2027-01-19-ucl':['אינטר מול ליברפול בסן סירו, מהמפגשים הבולטים של המחזור. יום אחרי משחקת גם קומו נגד פריז, 50 דקות משם.','Inter host Liverpool at San Siro. The next day Como play PSG less than an hour away.'],

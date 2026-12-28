@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-g9WrntuWWmVNKSY1T+PnGZ9oXGmWjnv4uv6L0ZDBuik=' 'sha256-yiQiVKBSpgO7nRc0TkM22lSpJWE+BNz++eV0Q8PxPHY=' 'sha256-Gmh6c6b86ZDfl4iU4zi8dHT912WoHZBkmmB4tSoOLnk='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://flyvo-count.flyvo-app.workers.dev; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-g9WrntuWWmVNKSY1T+PnGZ9oXGmWjnv4uv6L0ZDBuik=' 'sha256-zrkbzqV+Lrt05uCkgy7d+h6uRDIs4beGDjxgoMsNklA=' 'sha256-Gmh6c6b86ZDfl4iU4zi8dHT912WoHZBkmmB4tSoOLnk='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://flyvo-count.flyvo-app.workers.dev; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>השוואת טיסות ב־Skyscanner, Google ו־KAYAK בחיפוש אחד | Flyvo</title>
@@ -479,7 +479,7 @@ MNL:[['views','villas'],['beach','luxury']],RIO:[['iconic','beach'],['luxury','v
 if(typeof module!=='undefined')module.exports={CITY:CITY,ORIGINS:ORIGINS,CLIM:CLIM,SKITAG:SKITAG,HOTTAG:HOTTAG};
 
 // אירועים לטיסה: ספורט (s), הופעות (m), פסטיבלים ומסיבות (f).
-// כל תאריך נבדק מול האתר הרשמי או מול שני מקורות לפחות. נבדק לאחרונה: 27.12.2026
+// כל תאריך נבדק מול האתר הרשמי או מול שני מקורות לפחות. נבדק לאחרונה: 28.12.2026
 // [סוג, קטגוריה, יעד, תאריכים (כמה מופעים) או [התחלה,'~',סיום], שם בעברית, שם באנגלית, מקום, זמן נסיעה מהשדה, קישור רשמי ('' = חיפוש כרטיסים בגוגל), מילות זיהוי, דגלים]
 // דגלים: t = היום המדויק עוד עשוי לזוז · x = הכרטיסים הרשמיים אזלו
 var _B='https://www.nba.com/blazers/schedule',_C='https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase-fixtures-a/',_F='https://www.formula1.com/en/racing/2027';
@@ -511,9 +511,12 @@ var EVRAW=[
 ['s','ucl','MAD',['2027-06-05'],'גמר ליגת האלופות 2027','Champions League Final 2027','Metropolitano','0:15','https://www.uefa.com/uefachampionsleague/news/02a6-20d57cfcd03e-407c22a7f465-1000--2026-27-champions-league-teams-dates-draws-format-final/','final'],
 // כדורגל – ליגות
 ['s','foot','MAD',['2027-05-09'],'הקלאסיקו: ריאל מדריד נגד ברצלונה','El Clásico: Real Madrid vs Barcelona','Santiago Bernabéu','0:20','https://www.realmadrid.com/en-US/tickets','clasico real barca','t'],
-['s','foot','LON',['2027-02-06'],'ארסנל נגד ליברפול','Arsenal vs Liverpool','Emirates Stadium','1:00','','arsenal liverpool premier','t'],
-['s','foot','LON',['2027-02-27'],'טוטנהאם נגד ליברפול','Tottenham vs Liverpool','Tottenham Hotspur Stadium','1:10','','tottenham liverpool premier','t'],
+['s','foot','LON',['2027-02-07'],'ארסנל נגד ליברפול','Arsenal vs Liverpool','Emirates Stadium','1:00','','arsenal liverpool premier'],
+['s','foot','LON',['2027-02-27'],'טוטנהאם נגד ליברפול','Tottenham vs Liverpool','Tottenham Hotspur Stadium','1:10','','tottenham liverpool premier'],
 ['s','foot','LON',['2027-05-01'],'דרבי צפון לונדון: ארסנל נגד טוטנהאם','North London derby: Arsenal vs Tottenham','Emirates Stadium','1:00','','arsenal tottenham premier','t'],
+['s','foot','MIL',['2027-02-14'],'הדרבי של מילאנו: אינטר נגד מילאן','Milan derby: Inter vs AC Milan','San Siro','0:45','https://www.inter.it/it/biglietti/intermilan','milanderby inter','t'],
+['s','foot','FRA',['2027-05-26'],'גמר הליגה האירופית 2027','Europa League Final 2027','Stadion Frankfurt','0:10','https://www.uefa.com/uefaeuropaleague/final/','europafinal'],
+['s','foot','AMS',['2027-08-11'],'הסופרקאפ האירופי 2027','UEFA Super Cup 2027','Johan Cruijff ArenA','0:20','https://www.uefa.com/uefaeuropaleague/news/02ac-225ba8d42cdc-cf6fed58f858-1000--2027-european-football-calendar-dates-for-all-uefa-competiti/','supercup'],
 // יורוליג
 ['s','euro','AUH',['2027-05-28','~','2027-05-30'],'פיינל פור יורוליג 2027','EuroLeague Final Four 2027','Etihad Arena','0:15','https://www.euroleaguebasketball.com/en/news/final-four-2027-abu-dhabi-dates-tickets-schedule',''],
 // פורמולה 1
@@ -626,6 +629,7 @@ var EVRAW=[
 var EVKEYS={
  s:{avdija:['דני אבדיה','אבדיה','deni avdija','avdija','авдия','أفديا'],blazers:['פורטלנד טרייל בלייזרס','טרייל בלייזרס','בלייזרס','trail blazers','blazers'],wemby:['ומבניאמה','wembanyama'],nba:['nba','אן בי איי','אנ בי איי'],
   final:['גמר ליגת האלופות','גמר ליגת אלופות','גמר הצמפיונס','champions league final'],ucl:['ליגת האלופות','ליגת אלופות','הצמפיונס','צמפיונס ליג','צמפיונס','champions league','ligue des champions','liga de campeones','лига чемпионов','лигу чемпионов','دوري أبطال أوروبا','欧冠'],
+  milanderby:['דרבי מילאנו','הדרבי של מילאנו','milan derby','derby della madonnina'],europafinal:['גמר הליגה האירופית','הליגה האירופית','europa league'],supercup:['סופרקאפ','סופר קאפ','super cup'],
   clasico:['קלאסיקו','אל קלאסיקו','el clasico','clásico','clasico'],real:['ריאל מדריד','real madrid'],barca:['בארסה','barca','barça','fc barcelona'],atletico:['אתלטיקו מדריד','אתלטיקו'],psg:['פסז','פריז סן זרמן','psg'],bayern:['באיירן מינכן','באיירן','bayern'],arsenal:['ארסנל','arsenal'],tottenham:['טוטנהאם','tottenham'],liverpool:['ליברפול','liverpool'],inter:['אינטר מילאנו','אינטר','inter milan'],napoli:['napoli fc'],premier:['פרמייר ליג','ליגה האנגלית','premier league'],
   euro:['יורוליג','פיינל פור','euroleague','final four'],f1:['פורמולה 1','פורמולה אחת','פורמולה אחד','פורמולה','גרנד פרי','formula 1','formula one','formule 1','fórmula 1','формула 1','формулу 1','فورمولا 1','grand prix','f1','一级方程式'],monza:['מונזה','monza'],silverstone:['סילברסטון','silverstone'],spa:['ספא פרנקורשאן','spa francorchamps'],
   ten:['טניס','tennis','tenis','теннис','تنس','网球'],garros:['רולאן גארוס','רולן גארוס','roland garros'],wimbledon:['ווימבלדון','וימבלדון','wimbledon'],usopen:['us open','יו אס אופן']},
@@ -640,6 +644,9 @@ var EVNOTE={
 'LIS-2027-07-18-trance':['פסטיבל הפסיטראנס הגדול בפורטוגל, על שפת אגם, פעם בשנתיים. ב־2027 הוא חוגג 30 שנה. דווח שהכרטיסים אזלו.','Portugal’s big psytrance gathering by a lake, held every two years. 2027 marks 30 years. Reported sold out.'],
 'BUD-2027-07-23-trance':['פסיטראנס בעמק ירוק בהונגריה, כמעט שבועיים עם מחנה אוהלים. תכננו סביב הימים הראשונים.','Psytrance in a green Hungarian valley: almost two weeks with camping. We planned around the first days.'],
 'BER-2027-08-25-trance':['פסטיבל הפסיטראנס הגדול בגרמניה, שישה ימים עם קמפינג, בין ברלין להמבורג.','Germany’s biggest psytrance festival: six days with camping, between Berlin and Hamburg.'],
+'MIL-2027-02-14-foot':['אינטר ומילאן חולקות את אותו אצטדיון, ופעמיים בעונה נפגשות בו. המועד עוד ממתין לאישור סופי.','Inter and AC Milan share one stadium and meet there twice a season. The kick-off is still to be confirmed.'],
+'FRA-2027-05-26-foot':['גמר אירופי באצטדיון שנמצא דקות נסיעה משדה התעופה.','A European final in a stadium minutes from the airport.'],
+'AMS-2027-08-11-foot':['אלופת ליגת האלופות מול זוכת הליגה האירופית, משחק אחד על גביע.','The Champions League winners against the Europa League winners: one match, one trophy.'],
 'PAR-2027-01-14-nba':['משחק ליגה רגיל של ה־NBA באירופה, קרוב ובלי טיסה ארוכה, עם ויקטור ומבניאמה מול הקהל הצרפתי.','A real NBA regular-season game in Europe, with Victor Wembanyama in front of his home crowd.'],
 'MIL-2027-01-20-ucl':['קומו משחקת באצטדיון קטן על שפת האגם. אפשר לשלב יום באגם קומו ולינה במילאנו.','Como play in a small stadium right on the lake: combine Lake Como with a stay in Milan.'],
 'MIL-2027-01-19-ucl':['אינטר מול ליברפול בסן סירו, מהמפגשים הבולטים של המחזור. יום אחרי משחקת גם קומו נגד פריז, 50 דקות משם.','Inter host Liverpool at San Siro. The next day Como play PSG less than an hour away.'],
@@ -687,8 +694,8 @@ if(typeof module!=='undefined'&&module.exports)module.exports={EVUPD:EVUPD,EVRAW
 //  st=[מצב, תאריך, תאריך]: o פתוח (עד תאריך) · f ייפתח בתאריך · b הגרלה (מתאריך, עד תאריך) · r ההרשמה הרגילה נסגרה · c לבדוק באתר הרשמי
 //  t=1 התאריך עוד עשוי לזוז, at=מתי נבדק, n=[הסבר בעברית, באנגלית]
 var RUNS=[
-{c:'LCA',d:['2027-01-24'],cat:'half',he:'מרתון ניקוסיה',en:'Nicosia Marathon',v:'Nicosia',dr:'0:45',u:'',km:[42.2,21.1,10,5],fee:[35,60],est:'s',st:['c'],at:'2026-12-28',n:['ריצה חורפית בבירת קפריסין, פחות משעה טיסה מהבית. יש מרחקים לכולם.','A winter race in Cyprus’s capital, with a distance for everyone.']},
-{c:'PFO',d:['2027-02-27','2027-02-28'],cat:'mar',he:'מרתון קפריסין בפאפוס',en:'Cyprus Marathon Paphos',v:'Paphos',dr:'0:25',u:'',km:[42.2,21.1,10],fee:[35,85],est:'s',st:['c'],at:'2026-12-28',n:['סוף שבוע של ריצה ליד הים בפאפוס, בסוף החורף ובטיסה קצרה.','A running weekend by the sea in Paphos, at the end of winter.']},
+{c:'LCA',d:['2027-01-24'],cat:'half',he:'מרתון ניקוסיה',en:'Nicosia Marathon',v:'Nicosia',dr:'0:45',u:'https://nicosiamarathon.com',km:[42.2,21.1,10,5,1],fee:[35,60],est:'s',st:['c'],at:'2026-12-28',n:['ריצה חורפית בבירת קפריסין, פחות משעה טיסה מהבית. יש מרחקים לכולם.','A winter race in Cyprus’s capital, with a distance for everyone.']},
+{c:'PFO',d:['2027-02-27','2027-02-28'],cat:'mar',he:'מרתון קפריסין בפאפוס',en:'Cyprus Marathon Paphos',v:'Paphos',dr:'0:25',u:'https://www.cyprusmarathon.com/',km:[42.2,21.1,10,5],fee:[35,85],est:'s',st:['c'],at:'2026-12-28',n:['סוף שבוע של ריצה ליד הים בפאפוס, בסוף החורף ובטיסה קצרה.','A running weekend by the sea in Paphos, at the end of winter.']},
 {c:'MLA',d:['2027-02-28'],cat:'half',he:'מרתון מלטה',en:'Malta Marathon',v:'Mdina – Sliema',dr:'0:25',u:'https://www.maltamarathon.com',km:[42.2,21.1,5],fee:[30,80],est:'',st:['o','2027-01-15'],at:'2026-12-28',n:['מהעיר העתיקה מדינה ועד הים בסליימה, ברובו בירידה. אפשר גם ללכת את חצי המרתון.','From the old city of Mdina down to the sea in Sliema, mostly downhill. You can also walk the half.']},
 {c:'LIS',d:['2027-03-07'],cat:'half',he:'חצי מרתון ליסבון',en:'Lisbon Half Marathon',v:'25 de Abril Bridge',dr:'0:25',u:'https://www.superhalfs.com/en/',km:[21.1],fee:[50,95],est:'',st:['r'],at:'2026-12-28',n:['חצי מרתון מהיר ונופי שמתחיל על הגשר מעל נהר הטז׳ו.','A fast, scenic half that starts on the bridge over the Tagus.']},
 {c:'BCN',d:['2027-03-14'],cat:'mar',he:'מרתון ברצלונה',en:'Barcelona Marathon',v:'Passeig de Gràcia',dr:'0:25',u:'',km:[42.2],fee:[95],est:'',st:['r'],at:'2026-12-28',n:['ריצה בין האתרים הגדולים של ברצלונה, במזג אוויר נוח של מרץ.','A run past Barcelona’s landmarks in comfortable March weather.']},
@@ -699,8 +706,8 @@ var RUNS=[
 {c:'PAR',d:['2027-04-04'],cat:'mar',he:'מרתון פריז',en:'Paris Marathon',v:'Champs-Élysées',dr:'0:50',u:'',km:[42.2],fee:[195],est:'',st:['r'],at:'2026-12-28',n:['המהדורה ה־50 של המרתון, עם זינוק בשאנז אליזה.','The 50th edition, starting on the Champs-Élysées.']},
 {c:'MAD',d:['2027-04-04'],cat:'half',he:'חצי מרתון מדריד',en:'Madrid Half Marathon',v:'Madrid',dr:'0:25',u:'',km:[21.1],fee:[40,70],est:'s',st:['o','2027-03-21'],at:'2026-12-28',n:['חצי מרתון אביבי בבירת ספרד, קל לשלב עם סוף שבוע בעיר.','A spring half in Spain’s capital, easy to combine with a city weekend.']},
 {c:'BER',d:['2027-04-04'],cat:'half',he:'חצי מרתון ברלין',en:'Berlin Half Marathon',v:'Berlin',dr:'0:35',u:'https://www.superhalfs.com/en/',km:[21.1],fee:[105],est:'',st:['r'],at:'2026-12-28',n:['מסלול שטוח שעובר דרך האתרים הגדולים של ברלין.','A flat course past Berlin’s big sights.']},
-{c:'SKG',d:['2027-04-04'],cat:'mar',he:'מרתון אלכסנדר הגדול בסלוניקי',en:'Alexander the Great Marathon',v:'Thessaloniki',dr:'0:30',u:'',km:[42.2,10],fee:[25,65],est:'s',st:['c'],at:'2026-12-28',n:['ריצה באביב בסלוניקי, שעתיים וחצי טיסה, עם טברנות וטיילת בסוף.','A spring run in Thessaloniki, with tavernas and the seafront at the end.']},
-{c:'TFS',d:['2027-04-08','2027-04-10'],cat:'trail',he:'טנריף בלוטרייל, ריצת שטח',en:'Tenerife Bluetrail',v:'Tenerife',dr:'0:45',u:'https://utmb.world/utmb-world-series-events',km:[],fee:[45,220],est:'s',st:['c'],at:'2026-12-28',n:['ריצת שטח על אי געשי, בין הים להר הטיידה.','Trail running on a volcanic island, between the sea and Mount Teide.']},
+{c:'SKG',d:['2027-04-04'],cat:'mar',he:'מרתון אלכסנדר הגדול בסלוניקי',en:'Alexander the Great Marathon',v:'Thessaloniki',dr:'0:30',u:'https://atgm.gr/?lang=en',km:[42.2,10,5],fee:[25,65],est:'s',st:['c'],at:'2026-12-28',n:['ריצה באביב בסלוניקי, שעתיים וחצי טיסה, עם טברנות וטיילת בסוף.','A spring run in Thessaloniki, with tavernas and the seafront at the end.']},
+{c:'TFS',d:['2027-04-08','2027-04-10'],cat:'trail',he:'טנריף בלוטרייל, ריצת שטח',en:'Tenerife Bluetrail',v:'Tenerife',dr:'0:45',u:'https://tenerife.utmb.world/',km:[24,47,68],fee:[45,220],est:'s',st:['o','2027-03-10'],at:'2026-12-28',n:['ריצת שטח על אי געשי, בין הים להר הטיידה. המרחקים הארוכים, 82 ו־110 ק״מ, כבר אזלו.','Trail running on a volcanic island, between the sea and Mount Teide. The longest distances, 82K and 110K, are sold out.']},
 {c:'HER',d:['2027-04-11'],cat:'mar',he:'מרתון כרתים',en:'Crete Marathon',v:'Chania',dr:'2:15',u:'',km:[42.2,10],fee:[25,65],est:'s',st:['c'],at:'2026-12-28',n:['ריצה באביב באי, לפני עונת התיירים. חאניה נמצאת בצד השני של האי, אז שוכרים רכב.','A spring run before the tourist season. Chania is across the island, so rent a car.']},
 {c:'BEG',d:['2027-04-17','2027-04-18'],cat:'mar',he:'מרתון בלגרד',en:'Belgrade Marathon',v:'Belgrade',dr:'0:30',u:'',km:[42.2,21.1],fee:[45],est:'',st:['o','2027-03-31'],at:'2026-12-28',n:['אחד המרתונים הזולים באירופה. חצי המרתון ביום שבת והמרתון ביום ראשון.','One of Europe’s cheaper marathons: the half on Saturday, the marathon on Sunday.']},
 {c:'RHO',d:['2027-04-18'],cat:'mar',he:'מרתון רודוס',en:'Rhodes Marathon',v:'Rhodes Town',dr:'0:25',u:'',km:[42.2,10],fee:[30,75],est:'s',st:['c'],at:'2026-12-28',n:['ריצה על שפת הים ברודוס, כשהאי עוד שקט ונעים.','A seaside run in Rhodes while the island is still quiet.']},
@@ -728,7 +735,7 @@ var RUNS=[
 {c:'LIS',d:['2027-10-09','2027-10-10'],cat:'mar',he:'מרתון ליסבון',en:'Lisbon Marathon',v:'Cascais – Praça do Comércio',dr:'0:35',u:'',km:[42.2,21.1],fee:[155],est:'y',st:['c'],at:'2026-12-28',n:['מקשקאיש ועד מרכז ליסבון, לאורך האוקיינוס והנהר.','From Cascais to central Lisbon, along the ocean and the river.']},
 {c:'PMI',d:['2027-10-17'],cat:'half',he:'מרתון פלמה דה מיורקה',en:'Palma Marathon Mallorca',v:'Palma',dr:'0:15',u:'',km:[42.2,21.1,10],fee:[40,110],est:'s',st:['c'],at:'2026-12-28',n:['ריצה ליד הקתדרלה והים, כשעוד אפשר להיכנס למים.','A run by the cathedral and the sea, while the water is still warm enough.']},
 {c:'AMS',d:['2027-10-30','2027-10-31'],cat:'mar',he:'מרתון אמסטרדם',en:'Amsterdam Marathon',v:'Olympic Stadium',dr:'0:20',u:'https://www.tcsamsterdammarathon.eu/registration',km:[42.2,21.1,7.5],fee:[30,175],est:'',st:['o','2027-10-18'],at:'2026-12-28',n:['שטוח ומהיר, עם סיום באצטדיון האולימפי. ב־2026 כל המקומות נגמרו, אז לא מחכים.','Flat and fast, finishing in the Olympic Stadium. The 2026 race sold out, so don’t wait.']},
-{c:'FRA',d:['2027-10-31'],cat:'mar',he:'מרתון פרנקפורט',en:'Frankfurt Marathon',v:'Festhalle',dr:'0:20',u:'',km:[42.2],fee:[130,205],est:'',st:['o'],at:'2026-12-28',n:['מסלול שטוח וסיום על שטיח אדום בתוך אולם. המחיר עולה ככל שנרשמים יותר רצים.','A flat course with an indoor finish. The fee rises as places fill.']},
+{c:'FRA',d:['2027-10-31'],cat:'mar',he:'מרתון פרנקפורט',en:'Frankfurt Marathon',v:'Festhalle',dr:'0:20',u:'https://www.frankfurt-marathon.com/en/yourrun/marathon/information/',km:[42.2],fee:[130,205],est:'',st:['o'],at:'2026-12-28',n:['מסלול שטוח וסיום על שטיח אדום בתוך אולם. המחיר עולה ככל שנרשמים יותר רצים.','A flat course with an indoor finish. The fee rises as places fill.']},
 {c:'NCE',d:['2027-11-07'],cat:'mar',he:'מרתון הריביירה: ניס עד קאן',en:'Nice–Cannes Marathon',v:'Promenade des Anglais',dr:'0:15',u:'',km:[42.2],fee:[75,110],est:'',st:['o'],at:'2026-12-28',n:['רצים מניס לקאן לאורך הים, דרך אנטיב. ב־2026 המקומות נגמרו כבר באפריל.','Run from Nice to Cannes along the sea, through Antibes. The 2026 race was full by April.']},
 {c:'NYC',d:['2027-11-07'],cat:'mar',he:'מרתון ניו יורק',en:'New York City Marathon',v:'Staten Island – Central Park',dr:'1:00',u:'',km:[42.2],fee:[300,400],est:'s',st:['b','2027-02-03','2027-02-24'],at:'2026-12-28',n:['חמישה רובעים, חמישה גשרים וסיום בסנטרל פארק. נכנסים בהגרלה.','Five boroughs, five bridges and a Central Park finish. Entry is by drawing.']},
 {c:'ATH',d:['2027-11-13','2027-11-14'],cat:'mar',he:'מרתון אתונה, המסלול המקורי',en:'Athens Authentic Marathon',v:'Marathon – Panathenaic Stadium',dr:'0:40',u:'',km:[42.2],fee:[85,190],est:'y',st:['c'],t:1,at:'2026-12-28',n:['המסלול ההיסטורי מהעיירה מרתון אל אצטדיון השיש. יש עלייה ארוכה באמצע.','The historic route from Marathon to the marble stadium, with a long climb in the middle.']},
@@ -756,10 +763,15 @@ DXB:{a:530,m:{2:353,8:766,9:714},at:'2026-12-24'},
 NYC:{a:1156,m:{1:882,8:1391,9:1405},at:'2026-10-19'},
 BKK:{a:975,m:{5:862,8:1109,9:1177},at:'2026-12-20'},
 TYO:{a:1408,m:{1:1050,3:1700,9:1655},at:'2026-10-23'},
-LAX:{a:1316,m:{2:919,6:1501,7:1652},at:'2026-10-23'}
+LAX:{a:1316,m:{2:919,6:1501,7:1652},at:'2026-10-23'},
+MIL:{a:327,m:{2:175,8:521,9:430},at:'2026-10-26'},
+VIE:{a:387,m:{1:219,2:219,8:546,9:531},at:'2026-10-26'},
+MAD:{a:412,m:{1:346,2:346,8:538,9:528},at:'2026-10-25'},
+LIS:{a:548,m:{2:375,7:732,9:743},at:'2026-10-27'},
+SOF:{a:269,m:{1:202,8:402,9:387},at:'2026-10-25'}
 };
 // יעדי לואו־קוסט שעוד אין להם דף נתונים: הערכה שנתית לפי המחיר הזול בפועל מול רומא, אתונה ובודפשט (בדיקה מ־23.12.2026)
-var FAREG={LCA:175,PFO:220,NAP:255,MIL:280,VCE:300,TRN:320,VRN:320,KRK:310,WAW:340,VAR:300,BOJ:300,BUH:300,SOF:280,SKG:270,RHO:290,HER:290,PRG:420,VIE:370};
+var FAREG={LCA:175,PFO:220,NAP:255,VCE:300,TRN:320,VRN:320,KRK:310,WAW:340,VAR:300,BOJ:300,BUH:300,SKG:270,RHO:290,HER:290,PRG:420};
 if(typeof module!=='undefined'&&module.exports)module.exports={FARES:FARES,FAREG:FAREG};
 
 /* מעוף — מנוע הבנת שפה, יעדים ובניית קישורים */
