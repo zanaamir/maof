@@ -856,7 +856,10 @@ var AFF={
  booking:{add:'',wrap:''},// Travelpayouts (Booking.com) או Stay22 – קישורי מלונות
  kayak:{add:'',wrap:''},  // KAYAK Affiliate Network
  momo:{add:'',wrap:''},   // KAYAK Affiliate Network (כולל Momondo)
- sky:{add:'',wrap:''}     // Skyscanner Partners (Impact)
+ sky:{add:'',wrap:''},    // Skyscanner Partners (Impact)
+ // שותפי כרטיסים. כל עוד ריק, הכפתור "עוד כרטיסים" לא מופיע באתר
+ p1:{add:'',wrap:''},     // P1 Travel (Partnerize), משווק רשמי של מועדונים
+ ftn:{add:'',wrap:''}     // Football Ticket Net, שוק יד שנייה
  // Google Flights: אין תוכנית שותפים
 };
 function affOn(id){var a=AFF[id];return !!(a&&(a.add||a.wrap));}
@@ -864,6 +867,10 @@ function aff(id,u){var a=AFF[id];if(!a)return u;
  if(a.add)u+=(u.indexOf('?')<0?'?':'&')+a.add;
  if(/^https:\/\/.*\{url\}/.test(a.wrap||''))u=a.wrap.split('{url}').join(encodeURIComponent(u));
  return u;}
+// כפתור כרטיסים נוסף לאירוע: השותף הראשון שמחובר ומתאים לקטגוריה. null = אין כפתור
+// resale = מכירה חוזרת, מוצגת אזהרת מחיר
+var TIX=[{id:'p1',cats:['foot','ucl'],url:'https://www.p1travel.com/en',resale:false},{id:'ftn',cats:['foot','ucl'],url:'https://www.footballticketnet.com/',resale:true}];
+function evTix(e){for(var i=0;i<TIX.length;i++){var p=TIX[i];if(affOn(p.id)&&p.cats.indexOf(e.cat)>=0)return {url:aff(p.id,p.url),resale:p.resale,id:p.id};}return null;}
 PROV.forEach(function(p){var raw=p.url;p.url=function(q){return aff(p.id,raw(q));};});
 
 // Google Flights: פרמטר tfs (Protobuf ב-Base64), באותו מבנה שגוגל עצמה משתמשת בו
@@ -914,6 +921,6 @@ function validate(q){
  return e;
 }
 function plusMonths(n,now){var t=today(now),d=mk(t.getFullYear(),t.getMonth()+1+n,1);return d.getFullYear()+'-'+pad(d.getMonth()+1);}
-return {runStat:runStat,EVENTS:EVENTS,events:events,eventsFor:eventsFor,eventsIn:eventsIn,evTrip:evTrip,evById:evById,evURL:evURL,isEvType:isEvType,AFF:AFF,aff:aff,affOn:affOn,BIKE:BIKE,plusMonths:plusMonths,ORIG:ORIG,place:place,cname:cname,hours:hours,distKm:distKm,price:price,fareBase:fareBase,FARES:_FR.FARES,climate:climate,LANGS:LANGS,xlate:xlate,HOTELS:HOTELS,typePool:typePool,mapsURL:mapsURL,bookingURL:bookingURL,SKI:SKI,verdict:verdict,gTfs:gTfs,DEST:DEST,REG:REG,TYPES:TYPES,HOL:HOL,MN:MNAMES,parse:parse,suggest:suggest,PROV:PROV,rank:rank,dates:dates,validate:validate,iso:iso,pd:pd,add:add,diff:diff,today:today,norm:norm};
+return {runStat:runStat,EVENTS:EVENTS,events:events,eventsFor:eventsFor,eventsIn:eventsIn,evTrip:evTrip,evById:evById,evURL:evURL,evTix:evTix,isEvType:isEvType,AFF:AFF,aff:aff,affOn:affOn,BIKE:BIKE,plusMonths:plusMonths,ORIG:ORIG,place:place,cname:cname,hours:hours,distKm:distKm,price:price,fareBase:fareBase,FARES:_FR.FARES,climate:climate,LANGS:LANGS,xlate:xlate,HOTELS:HOTELS,typePool:typePool,mapsURL:mapsURL,bookingURL:bookingURL,SKI:SKI,verdict:verdict,gTfs:gTfs,DEST:DEST,REG:REG,TYPES:TYPES,HOL:HOL,MN:MNAMES,parse:parse,suggest:suggest,PROV:PROV,rank:rank,dates:dates,validate:validate,iso:iso,pd:pd,add:add,diff:diff,today:today,norm:norm};
 })();
 if(typeof module!=='undefined')module.exports=Maof;

@@ -450,12 +450,12 @@ function evPicker(o){const k=evKind(),r=M.eventsFor(S);
  if(tl.length)o.push(`<div class="tools">${tl.join('')}</div>`);}
 function openEv(id){const e=M.evById(id);if(!e)return;const min=M.iso(M.add(M.today(),2)),ds=e.days.filter(d=>d>=min),day=S.ev===id&&S.evDay?S.evDay:(M.events(Object.assign({},S,{types:[e.k],to:null,evk:[],evCat:null})).find(x=>x.e.id===id)||{day:ds[0]||e.days[0]}).day;
  const tr=S.ev===id?{dep:S.dep,ret:S.ret}:M.evTrip(e,day,S),others=ds.filter(d=>d!==day);
- const near=M.eventsIn(e.c,tr.dep,tr.ret||tr.dep,id).slice(0,3);
+ const tx=M.evTix(e),near=M.eventsIn(e.c,tr.dep,tr.ret||tr.dep,id).slice(0,3);
  const row=(a,b)=>`<div class="er"><span>${esc(a)}</span><b>${b}</b></div>`;
  infoOpen(`<h3>${esc(evN(e))}</h3><div class="s2">${esc(cn(e.c))}, ${esc(country(M.DEST[e.c].iso))}</div><p class="ew">${esc(evWhy(e))}</p>
  ${row(t('evWhen'),isoT(esc(evDates(e,day))))}${row(t('evWhere'),'<bdi>'+esc(e.v)+'</bdi><em>'+esc(t('evDrive',{t:e.dr}))+'</em>')}${e.run?rnRows(e,row):''}
  <p class="ef">✈ ${esc(t('evFly',{d:isoT(fmt(tr.dep)+(tr.ret?' – '+fmt(tr.ret):''))}))}</p>${e.tbc?`<p class="n">${esc(t('evTbc'))}</p>`:''}${e.sold?`<p class="n">${esc(t(e.run?'rnClosedT':'evSold'))}</p>`:''}
- <div class="evl"><a href="${esc(M.evURL(e))}" target="_blank" rel="noopener">${esc(t(e.run?(e.u?'rnTkt':'rnTktG'):e.u?'evTkt':'evTktG'))} ${arrow()}</a><a href="${esc(M.mapsURL(e.v+(e.v.includes(M.DEST[e.c].en)?'':', '+(e.v.includes(',')?'':M.DEST[e.c].en))))}" target="_blank" rel="noopener">${esc(t('evMap'))} ${arrow()}</a>${shBtn(e,'big')}</div>
+ <div class="evl"><a href="${esc(M.evURL(e))}" target="_blank" rel="noopener">${esc(t(e.run?(e.u?'rnTkt':'rnTktG'):e.u?'evTkt':'evTktG'))} ${arrow()}</a><a href="${esc(M.mapsURL(e.v+(e.v.includes(M.DEST[e.c].en)?'':', '+(e.v.includes(',')?'':M.DEST[e.c].en))))}" target="_blank" rel="noopener">${esc(t('evMap'))} ${arrow()}</a>${tx?`<a href="${esc(tx.url)}" target="_blank" rel="noopener sponsored">${esc(t('evTixB'))} ${arrow()}</a>`:''}${shBtn(e,'big')}</div>${tx&&tx.resale?`<p class="n">${esc(t('evResale'))}</p>`:''}
  ${others.length?`<p class="n">${esc(t('evOther'))}</p><div class="chips">${others.map(d=>`<button type="button" data-pev="${esc(id+'|'+d)}">${isoT(esc(fmt(d)))}</button>`).join('')}</div>`:''}
  ${near.length?`<p class="n">${esc(t('evAlso',{c:cn(e.c)}))}</p>${near.map(x=>`<div class="er"><span>${isoT(esc(evDates(x.e,x.day)))}</span><b>${esc(evN(x.e))}</b></div>`).join('')}`:''}
  ${e.run?rnTips(e):''}<p class="n">${esc(t(e.run?'rnMust':'evCheck'))}</p>${S.ev===id?'':`<button type="button" class="pick" data-pev="${esc(id+'|'+day)}">${esc(t('evPick'))} ${arrow()}</button>`}`);}

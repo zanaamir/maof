@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-g9WrntuWWmVNKSY1T+PnGZ9oXGmWjnv4uv6L0ZDBuik=' 'sha256-zrkbzqV+Lrt05uCkgy7d+h6uRDIs4beGDjxgoMsNklA=' 'sha256-Gmh6c6b86ZDfl4iU4zi8dHT912WoHZBkmmB4tSoOLnk='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://flyvo-count.flyvo-app.workers.dev; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-g9WrntuWWmVNKSY1T+PnGZ9oXGmWjnv4uv6L0ZDBuik=' 'sha256-0KWaSjLtF1njIk62kh5HC80HU7YaFgV9rqom5ny0OCg=' 'sha256-TbFuNA1h9XcsaJv/Du64AxzjMnd4qbXKkOYVfHpHuJo='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://flyvo-count.flyvo-app.workers.dev; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>השוואת טיסות ב־Skyscanner, Google ו־KAYAK בחיפוש אחד | Flyvo</title>
@@ -1632,7 +1632,10 @@ var AFF={
  booking:{add:'',wrap:''},// Travelpayouts (Booking.com) או Stay22 – קישורי מלונות
  kayak:{add:'',wrap:''},  // KAYAK Affiliate Network
  momo:{add:'',wrap:''},   // KAYAK Affiliate Network (כולל Momondo)
- sky:{add:'',wrap:''}     // Skyscanner Partners (Impact)
+ sky:{add:'',wrap:''},    // Skyscanner Partners (Impact)
+ // שותפי כרטיסים. כל עוד ריק, הכפתור "עוד כרטיסים" לא מופיע באתר
+ p1:{add:'',wrap:''},     // P1 Travel (Partnerize), משווק רשמי של מועדונים
+ ftn:{add:'',wrap:''}     // Football Ticket Net, שוק יד שנייה
  // Google Flights: אין תוכנית שותפים
 };
 function affOn(id){var a=AFF[id];return !!(a&&(a.add||a.wrap));}
@@ -1640,6 +1643,10 @@ function aff(id,u){var a=AFF[id];if(!a)return u;
  if(a.add)u+=(u.indexOf('?')<0?'?':'&')+a.add;
  if(/^https:\/\/.*\{url\}/.test(a.wrap||''))u=a.wrap.split('{url}').join(encodeURIComponent(u));
  return u;}
+// כפתור כרטיסים נוסף לאירוע: השותף הראשון שמחובר ומתאים לקטגוריה. null = אין כפתור
+// resale = מכירה חוזרת, מוצגת אזהרת מחיר
+var TIX=[{id:'p1',cats:['foot','ucl'],url:'https://www.p1travel.com/en',resale:false},{id:'ftn',cats:['foot','ucl'],url:'https://www.footballticketnet.com/',resale:true}];
+function evTix(e){for(var i=0;i<TIX.length;i++){var p=TIX[i];if(affOn(p.id)&&p.cats.indexOf(e.cat)>=0)return {url:aff(p.id,p.url),resale:p.resale,id:p.id};}return null;}
 PROV.forEach(function(p){var raw=p.url;p.url=function(q){return aff(p.id,raw(q));};});
 
 // Google Flights: פרמטר tfs (Protobuf ב-Base64), באותו מבנה שגוגל עצמה משתמשת בו
@@ -1690,7 +1697,7 @@ function validate(q){
  return e;
 }
 function plusMonths(n,now){var t=today(now),d=mk(t.getFullYear(),t.getMonth()+1+n,1);return d.getFullYear()+'-'+pad(d.getMonth()+1);}
-return {runStat:runStat,EVENTS:EVENTS,events:events,eventsFor:eventsFor,eventsIn:eventsIn,evTrip:evTrip,evById:evById,evURL:evURL,isEvType:isEvType,AFF:AFF,aff:aff,affOn:affOn,BIKE:BIKE,plusMonths:plusMonths,ORIG:ORIG,place:place,cname:cname,hours:hours,distKm:distKm,price:price,fareBase:fareBase,FARES:_FR.FARES,climate:climate,LANGS:LANGS,xlate:xlate,HOTELS:HOTELS,typePool:typePool,mapsURL:mapsURL,bookingURL:bookingURL,SKI:SKI,verdict:verdict,gTfs:gTfs,DEST:DEST,REG:REG,TYPES:TYPES,HOL:HOL,MN:MNAMES,parse:parse,suggest:suggest,PROV:PROV,rank:rank,dates:dates,validate:validate,iso:iso,pd:pd,add:add,diff:diff,today:today,norm:norm};
+return {runStat:runStat,EVENTS:EVENTS,events:events,eventsFor:eventsFor,eventsIn:eventsIn,evTrip:evTrip,evById:evById,evURL:evURL,evTix:evTix,isEvType:isEvType,AFF:AFF,aff:aff,affOn:affOn,BIKE:BIKE,plusMonths:plusMonths,ORIG:ORIG,place:place,cname:cname,hours:hours,distKm:distKm,price:price,fareBase:fareBase,FARES:_FR.FARES,climate:climate,LANGS:LANGS,xlate:xlate,HOTELS:HOTELS,typePool:typePool,mapsURL:mapsURL,bookingURL:bookingURL,SKI:SKI,verdict:verdict,gTfs:gTfs,DEST:DEST,REG:REG,TYPES:TYPES,HOL:HOL,MN:MNAMES,parse:parse,suggest:suggest,PROV:PROV,rank:rank,dates:dates,validate:validate,iso:iso,pd:pd,add:add,diff:diff,today:today,norm:norm};
 })();
 if(typeof module!=='undefined')module.exports=Maof;
 
@@ -1934,6 +1941,8 @@ evWhere:['איפה','Where','Où','Dónde','Где','أين','地点'],
 evDrive:['~{t} שעות מהשדה','~{t} h from the airport','~{t} h depuis l’aéroport','~{t} h desde el aeropuerto','~{t} ч от аэропорта','~{t} ساعة من المطار','距机场约 {t} 小时'],
 evFly:['התאריכים שנחפש: {d}. מגיעים לפני האירוע וחוזרים אחריו.','Dates we’ll search: {d}. You arrive before the event and leave after it.','Dates recherchées : {d}. Arrivée avant, retour après l’événement.','Fechas de búsqueda: {d}. Llegas antes y vuelves después.','Даты поиска: {d}. Прилёт до события, вылет после.','تواريخ البحث: {d}. تصل قبل الفعالية وتعود بعدها.','搜索日期：{d}。活动前到达，活动后返回。'],
 evTkt:['אתר רשמי וכרטיסים','Official site & tickets','Site officiel et billets','Web oficial y entradas','Официальный сайт и билеты','الموقع الرسمي والتذاكر','官网与门票'],
+evTixB:['עוד כרטיסים (ממומן)','More tickets (ad)','Plus de billets (pub)','Más entradas (anuncio)','Ещё билеты (реклама)','تذاكر أخرى (إعلان)','更多门票（广告）'],
+evResale:['קישור ממומן לאתר של מכירה חוזרת. המחיר עשוי להיות גבוה מהמחיר הרשמי.','Sponsored link to a resale site. Prices may be above face value.','Lien sponsorisé vers un site de revente. Les prix peuvent dépasser le prix officiel.','Enlace patrocinado a un sitio de reventa. Los precios pueden superar el oficial.','Рекламная ссылка на сайт перепродажи. Цены могут быть выше официальных.','رابط إعلاني لموقع إعادة بيع. قد تكون الأسعار أعلى من السعر الرسمي.','转售网站的广告链接，价格可能高于官方票价。'],
 evTktG:['חיפוש כרטיסים רשמיים','Find official tickets','Trouver des billets officiels','Buscar entradas oficiales','Найти официальные билеты','البحث عن تذاكر رسمية','搜索官方门票'],
 evMap:['המקום במפה','Venue on the map','Le lieu sur la carte','Lugar en el mapa','Место на карте','المكان على الخريطة','在地图上查看'],
 evCheck:['חשוב: ודאו שיש כרטיסים לאירוע לפני שמזמינים טיסה.','Important: make sure you can get event tickets before booking a flight.','Important : vérifiez les billets de l’événement avant de réserver le vol.','Importante: asegúrate de tener entradas antes de reservar el vuelo.','Важно: убедитесь, что билеты на событие есть, до покупки авиабилета.','مهم: تأكد من توفر تذاكر الفعالية قبل حجز الرحلة.','重要：订机票前请先确认能买到活动门票。'],
@@ -2253,12 +2262,12 @@ function evPicker(o){const k=evKind(),r=M.eventsFor(S);
  if(tl.length)o.push(`<div class="tools">${tl.join('')}</div>`);}
 function openEv(id){const e=M.evById(id);if(!e)return;const min=M.iso(M.add(M.today(),2)),ds=e.days.filter(d=>d>=min),day=S.ev===id&&S.evDay?S.evDay:(M.events(Object.assign({},S,{types:[e.k],to:null,evk:[],evCat:null})).find(x=>x.e.id===id)||{day:ds[0]||e.days[0]}).day;
  const tr=S.ev===id?{dep:S.dep,ret:S.ret}:M.evTrip(e,day,S),others=ds.filter(d=>d!==day);
- const near=M.eventsIn(e.c,tr.dep,tr.ret||tr.dep,id).slice(0,3);
+ const tx=M.evTix(e),near=M.eventsIn(e.c,tr.dep,tr.ret||tr.dep,id).slice(0,3);
  const row=(a,b)=>`<div class="er"><span>${esc(a)}</span><b>${b}</b></div>`;
  infoOpen(`<h3>${esc(evN(e))}</h3><div class="s2">${esc(cn(e.c))}, ${esc(country(M.DEST[e.c].iso))}</div><p class="ew">${esc(evWhy(e))}</p>
  ${row(t('evWhen'),isoT(esc(evDates(e,day))))}${row(t('evWhere'),'<bdi>'+esc(e.v)+'</bdi><em>'+esc(t('evDrive',{t:e.dr}))+'</em>')}${e.run?rnRows(e,row):''}
  <p class="ef">✈ ${esc(t('evFly',{d:isoT(fmt(tr.dep)+(tr.ret?' – '+fmt(tr.ret):''))}))}</p>${e.tbc?`<p class="n">${esc(t('evTbc'))}</p>`:''}${e.sold?`<p class="n">${esc(t(e.run?'rnClosedT':'evSold'))}</p>`:''}
- <div class="evl"><a href="${esc(M.evURL(e))}" target="_blank" rel="noopener">${esc(t(e.run?(e.u?'rnTkt':'rnTktG'):e.u?'evTkt':'evTktG'))} ${arrow()}</a><a href="${esc(M.mapsURL(e.v+(e.v.includes(M.DEST[e.c].en)?'':', '+(e.v.includes(',')?'':M.DEST[e.c].en))))}" target="_blank" rel="noopener">${esc(t('evMap'))} ${arrow()}</a>${shBtn(e,'big')}</div>
+ <div class="evl"><a href="${esc(M.evURL(e))}" target="_blank" rel="noopener">${esc(t(e.run?(e.u?'rnTkt':'rnTktG'):e.u?'evTkt':'evTktG'))} ${arrow()}</a><a href="${esc(M.mapsURL(e.v+(e.v.includes(M.DEST[e.c].en)?'':', '+(e.v.includes(',')?'':M.DEST[e.c].en))))}" target="_blank" rel="noopener">${esc(t('evMap'))} ${arrow()}</a>${tx?`<a href="${esc(tx.url)}" target="_blank" rel="noopener sponsored">${esc(t('evTixB'))} ${arrow()}</a>`:''}${shBtn(e,'big')}</div>${tx&&tx.resale?`<p class="n">${esc(t('evResale'))}</p>`:''}
  ${others.length?`<p class="n">${esc(t('evOther'))}</p><div class="chips">${others.map(d=>`<button type="button" data-pev="${esc(id+'|'+d)}">${isoT(esc(fmt(d)))}</button>`).join('')}</div>`:''}
  ${near.length?`<p class="n">${esc(t('evAlso',{c:cn(e.c)}))}</p>${near.map(x=>`<div class="er"><span>${isoT(esc(evDates(x.e,x.day)))}</span><b>${esc(evN(x.e))}</b></div>`).join('')}`:''}
  ${e.run?rnTips(e):''}<p class="n">${esc(t(e.run?'rnMust':'evCheck'))}</p>${S.ev===id?'':`<button type="button" class="pick" data-pev="${esc(id+'|'+day)}">${esc(t('evPick'))} ${arrow()}</button>`}`);}
