@@ -26,7 +26,12 @@ for s in SC:
 ids=list(dict.fromkeys(ids))
 r=subprocess.run(['node','ev.js',*ids],capture_output=True,text=True)
 if r.returncode:die(r.stderr)
-EV=json.loads(r.stdout)
+EV=json.loads(r.stdout);auto=EV.pop('_short');okl=EV.pop('_all')
+# הקישור של הסרטון: עמוד כל האירועים מאותו סוג. אפשר לקבוע ידנית ב־"link"
+LINK=day.get('link') or auto
+if LINK not in okl:die('חסר link בקובץ. אפשרויות: '+', '.join(okl))
+LURL='flyvo.co.il/'+LINK;day['link']=LINK;CAP=day['caption'].replace('הקישור בביו',LURL)
+if LURL not in CAP:CAP+='\n'+LURL
 for e in EV.values():
     if e['sold']:die('הכרטיסים ל־'+e['name']+' אזלו. לא מפרסמים אירוע שאזל')
 # ---- תזמון לפי טקסט הקריינות
@@ -83,15 +88,15 @@ def music():
 def publish():
     lines=[{'start':x[1],'end':round(x[1]+x[2],2),'text':s['say']} for x,s in zip(tl,SC)]
     if PACK:
-        base=f"{SITE}/{PACK}/{day['slug']}";json.dump({'title':day['title'],'video':base+'.mp4','cover':base+'.jpg','duration':round(dur,1),'narration':lines,'narration_full':' '.join(s['say'] for s in SC),'caption':day['caption'],'hashtags':day['hashtags'],'events':ids},open(f"../{PACK}/{day['slug']}.json",'w'),ensure_ascii=False,indent=1);print('✓',day['slug'],f'{dur:.1f}s',os.path.getsize(f"../{PACK}/{day['slug']}.mp4")//1024,'KB');return
-    out={'date':day['date'],'title':day['title'],'video':f"{SITE}/daily/video.mp4?d={day['date']}",'cover':f'{SITE}/daily/cover.jpg','duration':round(dur,1),'narration':lines,'narration_full':' '.join(s['say'] for s in SC),'caption':day['caption'],'hashtags':day['hashtags']}
+        base=f"{SITE}/{PACK}/{day['slug']}";json.dump({'title':day['title'],'video':base+'.mp4','cover':base+'.jpg','duration':round(dur,1),'link':'https://'+LURL,'narration':lines,'narration_full':' '.join(s['say'] for s in SC),'caption':CAP,'hashtags':day['hashtags'],'events':ids},open(f"../{PACK}/{day['slug']}.json",'w'),ensure_ascii=False,indent=1);print('✓',day['slug'],f'{dur:.1f}s',os.path.getsize(f"../{PACK}/{day['slug']}.mp4")//1024,'KB');return
+    out={'date':day['date'],'title':day['title'],'video':f"{SITE}/daily/video.mp4?d={day['date']}",'cover':f'{SITE}/daily/cover.jpg','duration':round(dur,1),'link':'https://'+LURL,'narration':lines,'narration_full':' '.join(s['say'] for s in SC),'caption':CAP,'hashtags':day['hashtags']}
     json.dump(out,open('../daily/today.json','w'),ensure_ascii=False,indent=1)
     e=html.escape;rows=''.join(f"<tr><td dir=ltr>{l['start']:.1f} – {l['end']:.1f}</td><td>{e(l['text'])}</td></tr>" for l in lines)
     open('../daily/index.html','w').write(f"""<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>הסרטון היומי של Flyvo</title><style>body{{font:17px/1.55 system-ui,sans-serif;max-width:640px;margin:0 auto;padding:20px 16px 60px;color:#0d1b2e}}video{{width:100%;max-width:300px;display:block;border-radius:18px;background:#0d2b4e}}h1{{font-size:28px}}h2{{font-size:20px;margin-top:28px}}td{{padding:6px 0 6px 14px;vertical-align:top;border-top:1px solid #dce4ee}}pre{{white-space:pre-wrap;font:inherit;background:#eef5ff;padding:14px;border-radius:14px}}</style></head><body>
 <h1>{e(day['title'])}</h1><p>תאריך: <span id="date">{day['date']}</span> · אורך: {dur:.1f} שניות</p>
 <video src="video.mp4?d={day['date']}" poster="cover.jpg?d={day['date']}" controls playsinline></video><p><a href="video.mp4?d={day['date']}" download>הורדת הסרטון</a></p>
-<h2>טקסט לקריינות</h2><table>{rows}</table>
-<h2>כיתוב לאינסטגרם</h2><pre>{e(day['caption'])}
+<h2>הקישור של הסרטון</h2><p><a href="https://{LURL}">{LURL}</a></p><h2>טקסט לקריינות</h2><table>{rows}</table>
+<h2>כיתוב לאינסטגרם</h2><pre>{e(CAP)}
 
 {e(' '.join(day['hashtags']))}</pre></body></html>""")
     log=json.load(open('log.json')) if os.path.exists('log.json') else []

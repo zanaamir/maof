@@ -14,5 +14,8 @@ var CP={nba:'nba',ucl:'champions-league',f1:'formula-1',ten:'tennis',mar:'runnin
 var cat=function(e){return '/events/'+(e.k==='run'?'running':CP[e.cat]||(e.k==='music'?'concerts':e.k==='fest'?'festivals':'sport'))+'/';};
 // עברית: עמוד הקטגוריה. שפה אחרת: אותה רשימה בתוך האתר, שמתורגם
 var link=function(e,L){return L==='he'?O+cat(e)+'#'+e.id:O+'/#c='+e.cat;};
-return {key:key,page:page,img:img,cat:cat,link:link,slug:slug};})();
+// כתובות קצרות לסרטונים ולסטוריז: flyvo.co.il/run מוביל לכל הריצות
+var SHORT={run:'/events/running/',trance:'/events/trance/',party:'/events/festivals/',music:'/events/concerts/',sport:'/events/sport/',nba:'/events/nba/',football:'/events/football/',ucl:'/events/champions-league/',f1:'/events/formula-1/',tennis:'/events/tennis/',bike:'/trips/cycling/',ski:'/trips/ski/',beach:'/trips/beach/'};
+var short=function(l){var g=function(e){var c=cat(e);return Object.keys(SHORT).filter(function(k){return SHORT[k]===c;})[0];},a=l.map(g);if(!a.length)return null;if(a.every(function(x){return x===a[0];}))return a[0];return l.every(function(e){return e.k==='fest';})?'party':l.every(function(e){return e.k==='sport';})?'sport':'events';};
+return {SHORT:SHORT,short:short,key:key,page:page,img:img,cat:cat,link:link,slug:slug};})();
 if(typeof module!=='undefined'&&module.exports)module.exports=Share;

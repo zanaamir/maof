@@ -40,9 +40,10 @@ node tests/price.js && node tests/events.js 1 && node tests/run.js 1 10000 && py
 3. בודקים היום באינטרנט שהאירוע עדיין מתקיים ושעוד יש כרטיסים. **לא מפרסמים אירוע שאזל.**
 4. כותבים `day.json` (דוגמה: הקובץ הקיים). 6–7 סצנות, 18–25 שניות. ראשונה `hook`, אחת לפני האחרונה `six`, אחרונה `end`.
    - `h`: עד 3 שורות קצרות על המסך. `<m>…</m>` = הדגשה. `say`: מה שהקריינית אומרת, עברית מדוברת וקצרה, מספרים במילים, "פלייבו" ולא Flyvo.
-   - סוגים: `hook` (art: run, runsea, party, boat, beer, water, hoop, goal, flag, beams, seaparty, sea, snow, bike, city, plane), `events` (ev: 1–3 מזהים), `route`, `days` (עד 5 ימי אירוע), `price`, `panel` (ev), `big` (value, או n/before/after), `bars` (rows, unit), `versus` (teams), `facts` (items: [ערך, תיאור]), `tags`, `six`, `end` (tag).
+   - סוגים: `hook` (art: run, runsea, party, boat, beer, water, castle, tennis, riviera, vines, serp, hoop, goal, flag, beams, seaparty, sea, snow, bike, city, plane), `events` (ev: 1–3 מזהים), `route`, `days` (עד 5 ימי אירוע), `price`, `panel` (ev), `path` (shape: coast/serp/river/loop, stops: [[שם, חלק מהדרך 0–1]]), `big` (value, או n/before/after), `bars` (rows, unit), `versus` (teams), `facts` (items: [ערך, תיאור]), `tags`, `six`, `end` (tag).
    - `bg`: n כחול כהה, b כחול, y צהוב, l תכלת, g ירוק, r אדום, p סגול. צבעים שונים בין סצנות צמודות.
-   - מזהה אירוע: `עיר-תאריך-קטגוריה`, למשל `AMS-2027-06-24-trance`.
+   - `link`: לאן הסרטון שולח. נקבע לבד לפי האירועים (ריצות ← flyvo.co.il/run, טראנס ← flyvo.co.il/trance וכן הלאה). רק בסרטון בלי אירוע, או שמציג כמה סוגים, כותבים `"link"` ידנית: run, trance, party, music, sport, nba, football, ucl, f1, tennis, bike, ski, beach, events.
+- מזהה אירוע: `עיר-תאריך-קטגוריה`, למשל `AMS-2027-06-24-trance`.
 5. `cd studio && python3 make.py check`, ואז **מסתכלים** על `work/sheet.jpg`: טקסט חתוך, חפיפות, טעויות. מתקנים. אחר כך `python3 make.py render`.
    חסר כלי? `pip install --break-system-packages playwright pillow numpy scipy soundfile` ו־`playwright install chromium`.
 
