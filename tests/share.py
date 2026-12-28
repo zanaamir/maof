@@ -17,7 +17,7 @@ async def main():
         u=await g.evaluate('navigator.clipboard.readText()');ck(has in u and u.startswith('https://flyvo.co.il/'),where+' קישור '+u)
         ck(await g.locator('#shToast:visible').count()==1 and msg in await g.inner_text('#shToast'),where+' הודעה');return u
     g=await new();n=0;links=set()
-    for k in ['sport','music','fest']:
+    for k in ['sport','music','run','fest']:
         await g.goto('about:blank');await g.goto(B+'index.html');await g.click(f'[data-type={k}]');await g.wait_for_timeout(150);before=await g.inner_text('#sumt')
         ck(await g.locator('.dc').count()==await g.locator('.dc .shb').count(),k+': חסר כפתור בכרטיס')
         await tap(g,g.locator('.dc .shb').first,k,'/events/');n+=1

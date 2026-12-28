@@ -5,7 +5,7 @@
 var _B='https://www.nba.com/blazers/schedule',_C='https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase-fixtures-a/',_F='https://www.formula1.com/en/racing/2027';
 var _BM='https://www.brunomars.com/tour',_U2='https://www.u2.com/tours',_HS='https://www.hstyles.co.uk/tour',_OA='https://oasisinet.com/',_GA='https://shop.gracieabrams.com/pages/tour',_CX='https://www.charlixcx.com/tour';
 // תאריך העדכון האחרון של הרשימה. מוצג בעמודי האירועים
-var EVUPD='27.12.2026';
+var EVUPD='28.12.2026';
 var EVRAW=[
 // NBA – דני אבדיה (פורטלנד). המשחקים בניו יורק העונה (21.11, 21.12) כבר שוחקו
 ['s','nba','MIA',['2027-01-19'],'דני אבדיה במיאמי: פורטלנד נגד מיאמי היט','Deni Avdija: Portland at Miami Heat','Kaseya Center','0:20',_B,'avdija blazers'],

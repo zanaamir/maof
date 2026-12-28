@@ -20,10 +20,14 @@ for(const e of M.EVENTS){ids.add(e.id);
   const pr=M.price(q);ok(pr&&pr.lo>0&&pr.hi>pr.lo,e.id+' price');}
 }
 ok(ids.size===M.EVENTS.length,'duplicate ids');
+// מירוצי ריצה: מחיר, מרחקים ומצב הרשמה תקינים
+for(const e of M.EVENTS.filter(e=>e.run)){const r=e.run,D=/^\d{4}-\d\d-\d\d$/;
+ ok(r.fee.length&&r.fee.every(x=>x>=15&&x<=600)&&(!r.fee[1]||r.fee[1]>r.fee[0]),e.id+' fee');ok(r.km.every(k=>k>0&&k<=200),e.id+' km');ok(['','s','y'].includes(r.est),e.id+' est');
+ ok('ofbrc'.includes(r.st[0])&&r.st.slice(1).every(d=>D.test(d)&&d<=(e.end||e.days[0])),e.id+' status');ok(r.st[0]!=='b'||r.st.length===3,e.id+' ballot');ok(D.test(r.at)&&r.at<=M.iso(M.today()),e.id+' checked');ok(e.note&&e.note[0]&&e.note[1],e.id+' note');}
 // חיפושי טקסט: אמן/קבוצה/פסטיבל, עם או בלי עיר, חודש ונוסעים
-const EK=require('../src/events.js').EVKEYS,KN={s:'sport',m:'music',f:'fest'};
+const EK=require('../src/events.js').EVKEYS,KN={s:'sport',m:'music',f:'fest',r:'run'};
 // מילות זיהוי של אירועים שכבר עברו לא נבדקות
-const live=k=>Object.keys(EK[k]).filter(key=>M.EVENTS.some(e=>e.k===KN[k]&&(e.cat===key||e.kw.includes(key))&&e.days.some(d=>d>=min))),LV={s:live('s'),m:live('m'),f:live('f')},KS=['s','m','f'].filter(k=>LV[k].length);
+const live=k=>Object.keys(EK[k]).filter(key=>M.EVENTS.some(e=>e.k===KN[k]&&(e.cat===key||e.kw.includes(key))&&e.days.some(d=>d>=min))),LV={s:live('s'),m:live('m'),f:live('f'),r:live('r')},KS=['s','m','f','r'].filter(k=>LV[k].length);
 const pax=[['זוג',2],['4 חברים',4],['אני לבד',1],['אני ואשתי',2],['3 מבוגרים',3]],mon=M.MN;
 for(let i=0;i<N&&KS.length;i++){const k=pick(KS),key=pick(LV[k]),w=pick(EK[k][key]),p=pick(pax),m=R()<.3?1+Math.floor(R()*12):0;
  const ci=R()<.3?pick(Object.values(M.DEST).filter(d=>d.c!=='ETM')):null;

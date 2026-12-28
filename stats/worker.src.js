@@ -2,7 +2,7 @@
 // נשמרים רק סכומים ליום. לא נשמרים IP, מזהה, טקסט חיפוש, תאריכי טיסה או גילאים.
 /*NAMES*/
 const SITE=['https://flyvo.co.il','https://www.flyvo.co.il'];
-const STYLE={ski:'סקי',beach:'בטן גב',city:'ערים באירופה',safari:'ספארי',nature:'טבע',romantic:'ירח דבש',party:'מסיבות',bike:'אופניים',sport:'ספורט',music:'הופעות',fest:'פסטיבלים ומסיבות',family:'משפחתי',usa:'ארצות הברית',fe:'המזרח הרחוק',any:'הפתעה'};
+const STYLE={ski:'סקי',beach:'בטן גב',city:'ערים באירופה',safari:'ספארי',nature:'טבע',romantic:'ירח דבש',party:'מסיבות',bike:'אופניים',sport:'ספורט',music:'הופעות',fest:'פסטיבלים ומסיבות',run:'אירועי ריצה',family:'משפחתי',usa:'ארצות הברית',fe:'המזרח הרחוק',any:'הפתעה'};
 const OUT={sky:'Skyscanner',gf:'Google Flights',kayak:'Kayak',momo:'Momondo',exp:'Expedia',avia:'Aviasales',booking:'Booking (מלונות)',tickets:'כרטיסים לאירוע',maps:'Google Maps'};
 const LANG={he:'עברית',en:'אנגלית',fr:'צרפתית',es:'ספרדית',ru:'רוסית',ar:'ערבית',zh:'סינית'};
 const ALLOW={view:{all:1},search:{text:'חיפוש חופשי',tile:'בחירת סגנון',guide:'מעמודי המדריכים'},style:STYLE,dest:DEST,outdest:DEST,event:EVENTS,out:OUT,lang:LANG,device:{phone:'טלפון',computer:'מחשב'}};

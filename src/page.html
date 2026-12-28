@@ -237,7 +237,7 @@ footer b{font:800 22px Outfit,Rubik,sans-serif;color:#fff;direction:ltr}
 </style>
 <section class="how wrap"><h2 id="howT"></h2><div class="hw" id="hw"></div></section>
 <section class="faqs wrap"><h2 id="faqT"></h2><div id="faqs"></div></section>
-<nav class="wrap seo" id="seo" aria-label="מדריכי טיסות"><h2>מדריכים לפני שטסים</h2><div class="chips"><a href="/guides/flight-comparison-sites/">סקייסקנר, גוגל או קיאק?</a><a href="/guides/flight-prices/">כמה עולה טיסה</a><a href="/when/">לאן לטוס בכל חודש</a><a href="/flights/">כל היעדים</a><a href="/events/">אירועים ב־2027</a><a href="/events/sport/">ספורט בחו״ל</a><a href="/events/trance/">טראנס בחו״ל</a><a href="/events/champions-league/">ליגת האלופות</a><a href="/events/nba/">דני אבדיה ו־NBA</a><a href="/events/formula-1/">פורמולה 1</a><a href="/events/concerts/">הופעות</a><a href="/events/festivals/">פסטיבלים</a><a href="/trips/ski/">סקי</a><a href="/trips/beach/">בטן גב לפי חודש</a><a href="/trips/cycling/">אופניים</a><a href="/flights/london/">לונדון</a><a href="/flights/paris/">פריז</a><a href="/flights/rome/">רומא</a><a href="/flights/athens/">אתונה</a><a href="/flights/bangkok/">בנגקוק</a><a href="/flights/new-york/">ניו יורק</a></div></nav>
+<nav class="wrap seo" id="seo" aria-label="מדריכי טיסות"><h2>מדריכים לפני שטסים</h2><div class="chips"><a href="/guides/flight-comparison-sites/">סקייסקנר, גוגל או קיאק?</a><a href="/guides/flight-prices/">כמה עולה טיסה</a><a href="/when/">לאן לטוס בכל חודש</a><a href="/flights/">כל היעדים</a><a href="/events/running/">מרתון וריצות בחו״ל</a><a href="/events/">אירועים ב־2027</a><a href="/events/sport/">ספורט בחו״ל</a><a href="/events/trance/">טראנס בחו״ל</a><a href="/events/champions-league/">ליגת האלופות</a><a href="/events/nba/">דני אבדיה ו־NBA</a><a href="/events/formula-1/">פורמולה 1</a><a href="/events/concerts/">הופעות</a><a href="/events/festivals/">פסטיבלים</a><a href="/trips/ski/">סקי</a><a href="/trips/beach/">בטן גב לפי חודש</a><a href="/trips/cycling/">אופניים</a><a href="/flights/london/">לונדון</a><a href="/flights/paris/">פריז</a><a href="/flights/rome/">רומא</a><a href="/flights/athens/">אתונה</a><a href="/flights/bangkok/">בנגקוק</a><a href="/flights/new-york/">ניו יורק</a></div></nav>
 <footer><div class="wrap"><b>flyvo</b><span id="foot"></span><nav id="legal"></nav></div></footer>
 
 <script>
@@ -273,9 +273,10 @@ const ICON={
  sport:'<circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 6v36M6 24h36M11 11c8 7 8 19 0 26M37 11c-8 7-8 19 0 26" stroke="currentColor" stroke-width="3" fill="none"/>',
  music:'<path d="M18 36V10l22-4v26" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linejoin="round"/><circle cx="13" cy="36" r="6" fill="currentColor"/><circle cx="35" cy="32" r="6" fill="currentColor"/>',
  fest:'<path d="M24 5 5 40h38z" fill="currentColor"/><path d="M24 20l-6 20h12z" fill="var(--tc)"/><path d="M24 5V1M24 1l7 2-7 2" stroke="currentColor" stroke-width="2.5" fill="currentColor"/>',
+ run:'<circle cx="31" cy="8" r="5" fill="currentColor"/><path d="M13 19l9-5 8 4-6 10 8 5-2 11M24 28l-6 7-10 1M30 18l5 5 7-2" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
  any:'<circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="3"/><path d="M30 18l-4 10-10 4 4-10z" fill="currentColor"/>'
 };
-const TILES=[['beach','#3F8F86'],['ski','#5b7fb5'],['bike','#5f8a45'],['city','#d9603f'],['safari','#b07d3c'],['usa','#4f5f86'],['fe','#9d5e86'],['romantic','#c25f6e'],['sport','#c2572b'],['music','#7a4fc0'],['fest','#c2387a'],['any','#2E2238']];
+const TILES=[['fest','#c2387a'],['music','#7a4fc0'],['sport','#c2572b'],['run','#1f7a4c'],['beach','#3F8F86'],['ski','#5b7fb5'],['bike','#5f8a45'],['city','#d9603f'],['safari','#b07d3c'],['usa','#4f5f86'],['fe','#9d5e86'],['romantic','#c25f6e'],['any','#2E2238']];
 let S=null;
 // ---------- מונה אנונימי: רק מספרים מצטברים. בלי עוגיות, בלי מזהה, בלי טקסט החיפוש. ריק = כבוי
 const STATS='/*STATS*/';
@@ -375,7 +376,7 @@ function destCard(x){const d=x.d,h=M.hours(S.from,d.c);
 function results(o){
   if(S.ev){const e=M.evById(S.ev),inR=e.end?(S.dep<=e.end&&(!S.ret||S.ret>=S.evDay)):(S.dep<=S.evDay&&(!S.ret||S.ret>=S.evDay));
   if(!inR)o.push(`<div class="warn">${esc(t('evOut',{e:evN(e)}))}</div>`);
-  o.push(`<div class="tz evt"><small>${esc(t('evYours'))}</small><h3>${esc(evN(e))}</h3>${evBadges(e,S.evDay,e.days)}<p>${esc(evWhy(e))}</p><p class="n">${esc(t('evCheck'))}</p><button type="button" class="sec" data-ev="${esc(e.id)}">${esc(t('evDet'))} ${arrow()}</button> ${shBtn(e,'big')}</div>`);}
+  o.push(`<div class="tz evt"><small>${esc(t('evYours'))}</small><h3>${esc(evN(e))}</h3>${evBadges(e,S.evDay,e.days)}<p>${esc(evWhy(e))}</p>${e.run?`<p class="n">${esc(rnKm(e))} · ${esc(t('rnFee'))}: <b>${esc(rnFee(e))}</b></p>`:''}<p class="n">${esc(t(e.run?'rnMust':'evCheck'))}</p><button type="button" class="sec" data-ev="${esc(e.id)}">${esc(t('evDet'))} ${arrow()}</button> ${shBtn(e,'big')}</div>`);}
  if(S.dep||S.month){
  const list=M.rank(S),top=list[0];
  const sum=[S.to?cn(S.from)+' '+arrow()+' '+cn(S.to):t('anywhere'),whenTxt(),whoTxt()].filter(Boolean).join(' · ');
@@ -417,24 +418,32 @@ function evInit(){S.evk=S.evk||[];if(!evOn())return;const r=M.eventsFor(S);
  if(!r.miss&&r.list.length===1&&(S.evk.length||S.to))evAttach(r.list[0].e.id,r.list[0].day);}
 function evSync(){if(S.ev&&S.to!==M.evById(S.ev).c){S.ev=null;S.evAuto=false;S.types=S.types.filter(x=>!M.isEvType(x));}}
 function evBadges(e,day,days){const n=days.filter(d=>d>=day).length-1;
- return `<div class="bdg"><span class="b good">${isoT(esc(evDates(e,day)))}</span>${n>0?`<span class="b">${esc(t('evMore',{n:String(n)}))}</span>`:''}<span class="b">${esc(t('evDrive',{t:e.dr}))}</span>${e.tbc?`<span class="b ok">${esc(t('evTbcB'))}</span>`:''}${e.sold?`<span class="b bad">${esc(t('evSoldB'))}</span>`:''}</div>`;}
+ return `<div class="bdg"><span class="b good">${isoT(esc(evDates(e,day)))}</span>${n>0?`<span class="b">${esc(t('evMore',{n:String(n)}))}</span>`:''}<span class="b">${esc(t('evDrive',{t:e.dr}))}</span>${e.tbc?`<span class="b ok">${esc(t('evTbcB'))}</span>`:''}${e.run?rnBadge(e):e.sold?`<span class="b bad">${esc(t('evSoldB'))}</span>`:''}</div>`;}
+// ---------- אירועי ריצה
+function rnTxt(e){const s=M.runStat(e);return s.s==='open'?s.d?t('rnOpenD',{d:isoT(fmt(s.d))}):t('rnOpen'):s.s==='opens'?t('rnOpens',{d:isoT(fmt(s.d))}):s.s==='ballot'?t('rnBallot',{a:isoT(fmt(s.a)),b:isoT(fmt(s.b))}):t(s.s==='closed'?'rnClosed':'rnCheck');}
+const rnBadge=e=>{const s=M.runStat(e).s;return `<span class="b ${s==='open'?'good':s==='closed'?'bad':'ok'}">${esc(rnTxt(e))}</span>`;};
+const rnFee=e=>{const f=e.run.fee;return f[1]?isoN(usd(f[0])+'–'+usd(f[1])):t('rnFrom',{a:usd(f[0])});};
+const isoN=x=>'\u2066'+x+'\u2069';
+const rnKm=e=>e.run.km.length?t('rnKm',{k:e.run.km.join(' · ')}):t('ec_trail');
+const rnRows=(e,row)=>row(t('rnDist'),esc(rnKm(e)))+row(t('rnFee'),esc(rnFee(e))+'<em>'+esc(t(e.run.est==='s'?'rnEstS':e.run.est==='y'?'rnEstY':'rnEst'))+'</em>')+row(t('rnReg'),esc(rnTxt(e)));
+const rnTips=e=>`<p class="n rt"><b>${esc(t('rnTipT'))}</b></p><ul class="rn">${['rnTip1',...(M.DEST[e.c].iso==='IT'?['rnMedIT']:M.DEST[e.c].iso==='FR'||e.v==='Chamonix'?['rnMedFR']:[]),'rnTip2','rnTip3'].map(k=>`<li>${esc(t(k))}</li>`).join('')}</ul>`;
 // ---------- שיתוף אירוע
 const shI='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
 const shBtn=(e,cls)=>`<button type="button" class="shb${cls?' '+cls:''}" data-sh="${esc(Share.link(e,L))}" aria-label="${esc(t('share')+': '+evN(e))}">${shI}<span>${esc(t('share'))}</span></button>`;
 function evCard(x){const e=x.e,tr=M.evTrip(e,x.day,S),p=M.price(Object.assign({},S,{adults:1,kids:[],infants:0,bags:false,dep:tr.dep,ret:tr.ret,month:null}),e.c);
  return `<div class="dc" data-pev="${esc(e.id+'|'+x.day)}"><h3>${esc(evN(e))}</h3><div class="meta">${esc(cn(e.c))}, ${esc(country(M.DEST[e.c].iso))} · ${esc(e.v)} · ${esc(t('hrs',{h:String(M.hours(S.from,e.c))}))}</div>
- ${evBadges(e,x.day,x.days)}<div class="meta">${esc(evWhy(e))}</div>
- <div class="pp">${esc(t('fromPP',{p:usd(p.lo)}))} <small>(${esc(t('estimate'))})</small></div><div class="lkr"><button type="button" class="lk" data-ev="${esc(e.id)}">${esc(t('evBtn'))}</button>${shBtn(e)}</div>
+ ${evBadges(e,x.day,x.days)}<div class="meta">${esc(evWhy(e))}</div>${e.run?`<div class="meta"><b>${esc(rnKm(e))}</b></div>`:''}
+ <div class="pp">${e.run?'✈ ':''}${esc(t('fromPP',{p:usd(p.lo)}))} <small>(${esc(t('estimate'))})</small></div>${e.run?`<div class="meta rf">${esc(t('rnFee'))}: <b>${esc(rnFee(e))}</b></div>`:''}<div class="lkr"><button type="button" class="lk" data-ev="${esc(e.id)}">${esc(t('evBtn'))}</button>${shBtn(e)}</div>
  <button type="button" class="pick" data-pev="${esc(e.id+'|'+x.day)}">${esc(t('evPick'))} ${arrow()}</button></div>`;}
 function evPicker(o){const k=evKind(),r=M.eventsFor(S);
  // רשימת המסננים תמיד מכל האירועים מהסוג הזה
- const all=M.events({types:S.types.filter(M.isEvType),from:S.from}),cats=[...new Set(all.map(x=>x.e.cat))],mons=[...new Set(all.map(x=>x.day.slice(0,7)))].sort();
+ const all=M.events({types:S.types.filter(M.isEvType),from:S.from}),cats=k==='run'?['mar','half','r10','trail'].filter(c=>all.some(x=>x.e.run&&x.e.run.tags.includes(c))):[...new Set(all.map(x=>x.e.cat))],mons=[...new Set(all.map(x=>x.day.slice(0,7)))].sort();
  o.push(`<h2 class="qh">${esc(t('evQ_'+k))}</h2><div class="qs">${esc(t('evS'))}</div>`);
  o.push(`<div class="evf"><div class="chips"><button type="button" data-cat=""${!S.evCat&&!S.evk.length?' class="on"':''}>${esc(t('evAll'))}</button>${cats.map(c=>`<button type="button" data-cat="${esc(c)}"${S.evCat===c?' class="on"':''}>${esc(catN(c))}</button>`).join('')}</div><select id="evMon" aria-label="${esc(t('evWhen'))}"><option value="">${esc(t('evAnyMonth'))}</option>${mons.map(m=>`<option value="${m}"${S.month===m?' selected':''}>${esc(ymName(m))}</option>`).join('')}</select></div>`);
  if(r.miss)o.push(`<div class="warn soft">${esc(r.miss==='city'&&S.to?t('evMissCity',{c:cn(S.to)}):r.miss==='date'?t('evMissDate'):t('evMissAny'))}</div>`);
  // במסך הראשון: אחד מכל קטגוריה, כדי שלא יופיעו רק משחקים מאותו סוג
  let l=r.list,n=6;
- if(!S.showAll&&l.length>n){const seen={},first=[],rest=[];l.forEach(x=>{if(seen[x.e.cat])rest.push(x);else{seen[x.e.cat]=1;first.push(x);}});l=first.concat(rest).slice(0,n).sort((a,b)=>a.day<b.day?-1:1);}
+ if(!S.showAll&&l.length>n){const seen={},first=[],rest=[];l.filter(x=>!x.e.sold).concat(l.filter(x=>x.e.sold)).forEach(x=>{if(seen[x.e.cat])rest.push(x);else{seen[x.e.cat]=1;first.push(x);}});l=first.concat(rest).slice(0,n).sort((a,b)=>a.day<b.day?-1:1);}
  o.push(`<div class="dests">${l.map(evCard).join('')}</div>`);
  const tl=[];if(l.length<r.list.length)tl.push(`<button type="button" class="sec" data-more="1">${esc(t('more'))} (${r.list.length-l.length})</button>`);
  if(S.to)tl.push(`<button type="button" class="sec" data-noev="1">${esc(t('evGoAnyway',{c:cn(S.to)}))}</button>`);
@@ -444,12 +453,12 @@ function openEv(id){const e=M.evById(id);if(!e)return;const min=M.iso(M.add(M.to
  const near=M.eventsIn(e.c,tr.dep,tr.ret||tr.dep,id).slice(0,3);
  const row=(a,b)=>`<div class="er"><span>${esc(a)}</span><b>${b}</b></div>`;
  infoOpen(`<h3>${esc(evN(e))}</h3><div class="s2">${esc(cn(e.c))}, ${esc(country(M.DEST[e.c].iso))}</div><p class="ew">${esc(evWhy(e))}</p>
- ${row(t('evWhen'),isoT(esc(evDates(e,day))))}${row(t('evWhere'),'<bdi>'+esc(e.v)+'</bdi><em>'+esc(t('evDrive',{t:e.dr}))+'</em>')}
- <p class="ef">✈ ${esc(t('evFly',{d:isoT(fmt(tr.dep)+(tr.ret?' – '+fmt(tr.ret):''))}))}</p>${e.tbc?`<p class="n">${esc(t('evTbc'))}</p>`:''}${e.sold?`<p class="n">${esc(t('evSold'))}</p>`:''}
- <div class="evl"><a href="${esc(M.evURL(e))}" target="_blank" rel="noopener">${esc(t(e.u?'evTkt':'evTktG'))} ${arrow()}</a><a href="${esc(M.mapsURL(e.v+(e.v.includes(M.DEST[e.c].en)?'':', '+(e.v.includes(',')?'':M.DEST[e.c].en))))}" target="_blank" rel="noopener">${esc(t('evMap'))} ${arrow()}</a>${shBtn(e,'big')}</div>
+ ${row(t('evWhen'),isoT(esc(evDates(e,day))))}${row(t('evWhere'),'<bdi>'+esc(e.v)+'</bdi><em>'+esc(t('evDrive',{t:e.dr}))+'</em>')}${e.run?rnRows(e,row):''}
+ <p class="ef">✈ ${esc(t('evFly',{d:isoT(fmt(tr.dep)+(tr.ret?' – '+fmt(tr.ret):''))}))}</p>${e.tbc?`<p class="n">${esc(t('evTbc'))}</p>`:''}${e.sold?`<p class="n">${esc(t(e.run?'rnClosedT':'evSold'))}</p>`:''}
+ <div class="evl"><a href="${esc(M.evURL(e))}" target="_blank" rel="noopener">${esc(t(e.run?(e.u?'rnTkt':'rnTktG'):e.u?'evTkt':'evTktG'))} ${arrow()}</a><a href="${esc(M.mapsURL(e.v+(e.v.includes(M.DEST[e.c].en)?'':', '+(e.v.includes(',')?'':M.DEST[e.c].en))))}" target="_blank" rel="noopener">${esc(t('evMap'))} ${arrow()}</a>${shBtn(e,'big')}</div>
  ${others.length?`<p class="n">${esc(t('evOther'))}</p><div class="chips">${others.map(d=>`<button type="button" data-pev="${esc(id+'|'+d)}">${isoT(esc(fmt(d)))}</button>`).join('')}</div>`:''}
  ${near.length?`<p class="n">${esc(t('evAlso',{c:cn(e.c)}))}</p>${near.map(x=>`<div class="er"><span>${isoT(esc(evDates(x.e,x.day)))}</span><b>${esc(evN(x.e))}</b></div>`).join('')}`:''}
- <p class="n">${esc(t('evCheck'))}</p>${S.ev===id?'':`<button type="button" class="pick" data-pev="${esc(id+'|'+day)}">${esc(t('evPick'))} ${arrow()}</button>`}`);}
+ ${e.run?rnTips(e):''}<p class="n">${esc(t(e.run?'rnMust':'evCheck'))}</p>${S.ev===id?'':`<button type="button" class="pick" data-pev="${esc(id+'|'+day)}">${esc(t('evPick'))} ${arrow()}</button>`}`);}
 function pickEv(v){const [id,day]=v.split('|');push();if(!evOn())S.types=[M.evById(id).k];evAttach(id,day);$('#info').classList.add('hid');renderPlan();window.scrollTo(0,0);}
 // המלצות באתר היעד – כרטיס בתוך הדף במקום חלון קופץ
 function teaser(){const c=S.to;let ttl,names,btn,at;
@@ -648,6 +657,7 @@ footer b{font-family:Rubik,sans-serif}
 #infoBox .pick{width:100%;margin-top:6px}
 .al{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--line)}.al small{display:block;color:var(--mute);font-size:14px}
 .shb{border:0;background:none;font-family:inherit;padding:0 4px;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;color:#0b6b3e;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer}.shb.big{border:1px solid #0b7a45;border-radius:999px;padding:0 18px;background:#eefaf3}.evl .shb.big{flex:1 1 100%;color:#0b6b3e;border-color:#0b7a45}.shb.ic{width:44px;flex:none;margin-inline-start:auto}.shb.ic span{display:none}.lkr{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.rn{margin:6px 0 10px;padding-inline-start:20px;font-size:15px;line-height:1.5}.rn li{margin:4px 0}
 .al .lk{border:0;background:none;color:#0a57b5;font-weight:600;font-size:14.5px;cursor:pointer;min-height:40px;flex:none}
 </style>
 </body>

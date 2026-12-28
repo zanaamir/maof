@@ -40,7 +40,7 @@ async def panels(b):
         pg=await b.new_page(viewport={'width':390,'height':1200},device_scale_factor=3,locale='he-IL')
         await pg.route('https://**',lambda r:r.abort());await pg.goto('file://'+os.path.abspath('../index.html'))
         await pg.add_style_tag(content='.stick{display:none!important}*{transition:none!important;animation:none!important}')
-        await pg.click('[data-type=%s]'%{'s':'sport','m':'music','f':'fest'}.get('x','sport'));await pg.evaluate('id=>openEv(id)',id);await pg.wait_for_timeout(400)
+        await pg.click('[data-type=%s]'%'sport');await pg.evaluate('id=>openEv(id)',id);await pg.wait_for_timeout(400)
         R=await pg.evaluate("""()=>{const b=document.querySelector('#infoBox').getBoundingClientRect(),r=s=>[...document.querySelectorAll('#infoBox '+s)].map(e=>{const x=e.getBoundingClientRect();return[x.x-b.x,x.y-b.y,x.width,x.height]});return{b:[b.x,b.y,b.width,b.height],er:r('.er'),ef:r('.ef'),a:r('.evl a')}}""")
         h=R['a'][-1][1]+R['a'][-1][3]+12;await pg.screenshot(path=f'shots/{id}.png',clip={'x':R['b'][0],'y':R['b'][1],'width':390,'height':h})
         EV[id].update(shot=id,shotH=h,rings=[[x-4,y,w+8,hh] for x,y,w,hh in R['er'][:2]+R['ef'][:1]]);await pg.close()
