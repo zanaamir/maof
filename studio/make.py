@@ -57,7 +57,7 @@ async def panels(b):
         if h>470:die('חלון האירוע גבוה מדי לסצנת panel, השתמשו ב־facts')
 # סרטון הדגמה: עוברים באתר האמיתי כמו משתמש, מצלמים כל מסך ושומרים איפה נמצא כל חלק
 async def demos(b):
-    J="""(m)=>{const o={};for(const[k,[root,sel]] of Object.entries(m)){const R=root?document.querySelector(root):document;if(!R)continue;const L=[...R.querySelectorAll(sel)].filter(e=>e.offsetWidth);if(!L.length)continue;const a=(k==='sites'||k==='event')?L:[L[0]],B=a.map(e=>{if(k==='price'||k==='fee'){const r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect()}return e.getBoundingClientRect()}),x=Math.min(...B.map(r=>r.left)),y=Math.min(...B.map(r=>r.top)),X=Math.max(...B.map(r=>r.right)),Y=Math.max(...B.map(r=>r.bottom)),p=(k==='tix'||k==='fl'||k==='hotel'||k==='tile')?0:6;o[k]=[x-p,y+scrollY-p,X-x+2*p,Y-y+2*p]}return{r:o,h:document.documentElement.scrollHeight}}"""
+    J="""(m)=>{const o={};for(const[k,[root,sel]] of Object.entries(m)){const R=root?document.querySelector(root):document;if(!R)continue;const L=[...R.querySelectorAll(sel)].filter(e=>e.offsetWidth);if(!L.length)continue;const a=(k==='sites'||k==='event')?L:[L[0]],B=a.map(e=>{if(k==='price'||k==='fee'){const r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect()}return e.getBoundingClientRect()}),x=Math.min(...B.map(r=>r.left)),y=Math.min(...B.map(r=>r.top)),X=Math.max(...B.map(r=>r.right)),Y=Math.max(...B.map(r=>r.bottom)),p=(k==='tix'||k==='fl'||k==='hotel'||k==='tile'||k==='share')?0:6;o[k]=[x-p,y+scrollY-p,X-x+2*p,Y-y+2*p]}return{r:o,h:document.documentElement.scrollHeight}}"""
     for id in {s['ev'] for s in SC if s['type']=='demo'}:
         pg=await b.new_page(viewport={'width':390,'height':844},device_scale_factor=3,locale='he-IL',reduced_motion='reduce')
         await pg.route('https://**',lambda r:r.abort());await pg.goto('file://'+os.path.abspath('../index.html'))
@@ -70,7 +70,7 @@ async def demos(b):
         c=f'.dc[data-pev^="{id}|"]'
         if not await pg.query_selector(c) and await pg.query_selector('[data-more]'):await pg.click('[data-more]')
         if not await pg.query_selector(c):die('האירוע לא מופיע ברשימה באתר: '+id)
-        await shot('card',{'event':[c,'h3,h3+.meta,.bdg'],'badges':[c,'.bdg'],'dates':[c,'.ego'],'price':[c,'.pp'],'fee':[c,'.rf'],'tix':[c,'a.ebt'],'fl':[c,'.ebt.fl'],'hotel':[c,'.ht']})
+        await shot('card',{'event':[c,'h3,h3+.meta,.bdg'],'badges':[c,'.bdg'],'dates':[c,'.ego'],'price':[c,'.pp'],'fee':[c,'.rf'],'tix':[c,'a.ebt'],'fl':[c,'.ebt.fl'],'hotel':[c,'.ht'],'share':[c,'.lkr .shb:not(.ht)']})
         await pg.click(c+' .ebt.fl');await pg.wait_for_timeout(300)
         await shot('flights',{'event':['.evt','h3,.bdg'],'dates':['.evt','.ego'],'pax':['','.pax1'],'sites':['','.pt'],'est':['','.pt'],'hotel':['.evt','.ebt.h'],'weather':['','.v-good,.v']})
         await pg.close()

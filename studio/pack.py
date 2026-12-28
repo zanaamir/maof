@@ -3,7 +3,7 @@
 import json,glob,os,html
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))));e=html.escape
 V=[{'n':int(os.path.basename(f)[:2]),**json.load(open(f))} for f in sorted(glob.glob('videos/[0-9]*.json'))]
-G=[('איך מתכננים אירוע באתר (חדש)',range(23,29)),('ספורט',range(11,16)),('מסיבות ופסטיבלים',(12,16,17,18)),('מסלולים: ריצה ואופניים',range(19,23)),('הסדרה הראשונה',range(1,11))]
+G=[('איך מתכננים אירוע באתר (חדש)',range(23,39)),('ספורט',range(11,16)),('מסיבות ופסטיבלים',(12,16,17,18)),('מסלולים: ריצה ואופניים',range(19,23)),('הסדרה הראשונה',range(1,11))]
 G[1]=('ספורט',(11,13,14,15))
 N={v['n']:v for v in V};V=[N[n] for _,r in G for n in r if n in N]+[v for v in V if not any(v['n'] in r for _,r in G)]
 json.dump({'site':'https://flyvo.co.il','language':'he','note':'Videos have background music only, no voice. Add a Hebrew voice-over using narration (start/end seconds).','videos':V},open('videos/videos.json','w'),ensure_ascii=False,indent=1)
