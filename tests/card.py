@@ -12,8 +12,8 @@ async def main():
         await op('index.html#e='+ev);n+=1
         ck(await g.locator('.pt').count()==6,ev+': אין מיד 6 אתרי טיסות');ck('1 ' in await g.inner_text('#sumt'),ev+': לא נוסע אחד')
         ck(await g.locator('.evt .ebt').count()==2,ev+': חסרים כפתורים');h=await g.locator('.evt a[data-out=booking]').get_attribute('href');q=U.parse_qs(U.urlparse(h).query)
-        ck(q['group_adults']==['1'] and q['checkin'][0]<q['checkout'][0],ev+' מלון '+h)
-        await g.click('.pax1 [data-d="1"]');ck('2 ' in await g.inner_text('#sumt') and 'group_adults=2' in await g.locator('.evt a[data-out=booking]').get_attribute('href'),ev+': שינוי נוסעים')
+        ck(q['aid']==['flyvo'] and ',' in q['address'][0]+(',' if q['address'][0] in('Singapore','Hong Kong') else '') and q['adults']==['1'] and q['checkin'][0]<q['checkout'][0],ev+' מלון '+h)
+        await g.click('.pax1 [data-d="1"]');ck('2 ' in await g.inner_text('#sumt') and 'adults=2' in await g.locator('.evt a[data-out=booking]').get_attribute('href'),ev+': שינוי נוסעים')
         if OUT and n==1:await op('index.html#e='+ev);await g.screenshot(path=OUT+'/1.png')
     for k in ['sport','music','run','fest']:
         await op('index.html');await g.click(f'[data-type={k}]');await g.wait_for_timeout(200);d=await g.locator('.dc').count();ck(d and await g.locator('.dc .ebt').count()==2*d and await g.locator('.dc a[data-out=booking]').count()==d,k+': כפתורים בכרטיס');n+=1

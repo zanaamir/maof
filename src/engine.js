@@ -768,6 +768,10 @@ function typePool(types,region){
 }
 function mapsURL(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);}
 function bookingURL(c,q){var H=HOTELS[c];var d=dates(q);var kids=(q.kids||[]).concat(Array(q.infants||0).fill(0));
+ var to=d.ret||iso(add(pd(d.dep),q.nights||7)),ss=q.ss||(H?H.ss:DEST[c].en),he=(q.lang||'he')==='he';
+ // Stay22: רק כפרמטרים נפרדים. עם link= התאריכים הולכים לאיבוד (נבדק 28/12/2026)
+ if(AFF.booking.stay22){if(ss.indexOf(',')<0)try{var cy=new Intl.DisplayNames(['en'],{type:'region'}).of(DEST[c].iso);if(cy.indexOf(ss)<0)ss+=', '+cy;}catch(e){}
+  return 'https://www.stay22.com/allez/booking?aid='+AFF.booking.stay22+'&campaign=hotel&address='+encodeURIComponent(ss)+'&checkin='+d.dep+'&checkout='+to+'&adults='+(q.adults||2)+(kids.length?'&children='+kids.length+'&childrenAges='+kids.join(','):'')+'&currency='+(he?'ILS':'USD')+'&lang='+(q.lang||'he');}
  var u='https://www.booking.com/searchresults.'+BKL[q.lang||'he']+'.html?ss='+encodeURIComponent(q.ss||(H?H.ss:DEST[c].en))+'&checkin='+d.dep+'&checkout='+(d.ret||iso(add(pd(d.dep),q.nights||7)))+'&group_adults='+(q.adults||2)+'&group_children='+kids.length+'&no_rooms=1&selected_currency='+((q.lang||'he')==='he'?'ILS':'USD');
  kids.forEach(function(a){u+='&age='+a;});return aff('booking',u);}
 // ---------- המלצות יעדים
@@ -861,13 +865,13 @@ var PROV=[
 var AFF={
  avia:{add:'marker=826133',wrap:''},   // Travelpayouts (מזהה שותף 826133, פרויקט 624096)
  exp:{add:'',wrap:''},    // Travelpayouts (Expedia) או תוכנית ישירה
- booking:{add:'',wrap:''},// Travelpayouts (Booking.com) או Stay22 – קישורי מלונות
+ booking:{add:'',wrap:'',stay22:'flyvo'},// Stay22, מזהה flyvo. bookingURL בונה איתו קישור (בלי הסקריפט שלהם). ריק = קישור ישיר ל־Booking
  kayak:{add:'',wrap:''},  // KAYAK Affiliate Network
  momo:{add:'',wrap:''},   // KAYAK Affiliate Network (כולל Momondo)
  sky:{add:'',wrap:''}     // Skyscanner Partners (Impact)
  // Google Flights: אין תוכנית שותפים
 };
-function affOn(id){var a=AFF[id];return !!(a&&(a.add||a.wrap));}
+function affOn(id){var a=AFF[id];return !!(a&&(a.add||a.wrap||a.stay22));}
 function aff(id,u){var a=AFF[id];if(!a)return u;
  if(a.add)u+=(u.indexOf('?')<0?'?':'&')+a.add;
  if(/^https:\/\/.*\{url\}/.test(a.wrap||''))u=a.wrap.split('{url}').join(encodeURIComponent(u));

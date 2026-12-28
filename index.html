@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-g9WrntuWWmVNKSY1T+PnGZ9oXGmWjnv4uv6L0ZDBuik=' 'sha256-Lr9VCVwudS5t+i0w1M4O49s+rc4RKcLykCfHXYqdze4=' 'sha256-emrEWsYWKyv1aNDh34QWxVK4cxInweOseP3NTIYxuhY='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://flyvo-count.flyvo-app.workers.dev; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-g9WrntuWWmVNKSY1T+PnGZ9oXGmWjnv4uv6L0ZDBuik=' 'sha256-eWz41LB4tc6r2ivU9+dlo8LQdwi9DzI0o4KavpW6yQ4=' 'sha256-zZ5IJcaRm0xBJ5P5zebWRhAGkb2M9SyvhO47FiF7HSo='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://flyvo-count.flyvo-app.workers.dev; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>השוואת טיסות ב־Skyscanner, Google ו־KAYAK בחיפוש אחד | Flyvo</title>
@@ -1544,6 +1544,10 @@ function typePool(types,region){
 }
 function mapsURL(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);}
 function bookingURL(c,q){var H=HOTELS[c];var d=dates(q);var kids=(q.kids||[]).concat(Array(q.infants||0).fill(0));
+ var to=d.ret||iso(add(pd(d.dep),q.nights||7)),ss=q.ss||(H?H.ss:DEST[c].en),he=(q.lang||'he')==='he';
+ // Stay22: רק כפרמטרים נפרדים. עם link= התאריכים הולכים לאיבוד (נבדק 28/12/2026)
+ if(AFF.booking.stay22){if(ss.indexOf(',')<0)try{var cy=new Intl.DisplayNames(['en'],{type:'region'}).of(DEST[c].iso);if(cy.indexOf(ss)<0)ss+=', '+cy;}catch(e){}
+  return 'https://www.stay22.com/allez/booking?aid='+AFF.booking.stay22+'&campaign=hotel&address='+encodeURIComponent(ss)+'&checkin='+d.dep+'&checkout='+to+'&adults='+(q.adults||2)+(kids.length?'&children='+kids.length+'&childrenAges='+kids.join(','):'')+'&currency='+(he?'ILS':'USD')+'&lang='+(q.lang||'he');}
  var u='https://www.booking.com/searchresults.'+BKL[q.lang||'he']+'.html?ss='+encodeURIComponent(q.ss||(H?H.ss:DEST[c].en))+'&checkin='+d.dep+'&checkout='+(d.ret||iso(add(pd(d.dep),q.nights||7)))+'&group_adults='+(q.adults||2)+'&group_children='+kids.length+'&no_rooms=1&selected_currency='+((q.lang||'he')==='he'?'ILS':'USD');
  kids.forEach(function(a){u+='&age='+a;});return aff('booking',u);}
 // ---------- המלצות יעדים
@@ -1637,13 +1641,13 @@ var PROV=[
 var AFF={
  avia:{add:'marker=826133',wrap:''},   // Travelpayouts (מזהה שותף 826133, פרויקט 624096)
  exp:{add:'',wrap:''},    // Travelpayouts (Expedia) או תוכנית ישירה
- booking:{add:'',wrap:''},// Travelpayouts (Booking.com) או Stay22 – קישורי מלונות
+ booking:{add:'',wrap:'',stay22:'flyvo'},// Stay22, מזהה flyvo. bookingURL בונה איתו קישור (בלי הסקריפט שלהם). ריק = קישור ישיר ל־Booking
  kayak:{add:'',wrap:''},  // KAYAK Affiliate Network
  momo:{add:'',wrap:''},   // KAYAK Affiliate Network (כולל Momondo)
  sky:{add:'',wrap:''}     // Skyscanner Partners (Impact)
  // Google Flights: אין תוכנית שותפים
 };
-function affOn(id){var a=AFF[id];return !!(a&&(a.add||a.wrap));}
+function affOn(id){var a=AFF[id];return !!(a&&(a.add||a.wrap||a.stay22));}
 function aff(id,u){var a=AFF[id];if(!a)return u;
  if(a.add)u+=(u.indexOf('?')<0?'?':'&')+a.add;
  if(/^https:\/\/.*\{url\}/.test(a.wrap||''))u=a.wrap.split('{url}').join(encodeURIComponent(u));
@@ -2252,7 +2256,7 @@ const shBtn=(e,cls)=>`<button type="button" class="shb${cls?' '+cls:''}" data-sh
 // ---------- הקישורים של האירוע: כרטיסים, טיסות, מלון
 const icT='<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v3.2a1.9 1.9 0 0 0 0 3.6V17H3v-3.2a1.9 1.9 0 0 0 0-3.6Z"/><path d="M14.5 7.5v9" stroke-dasharray="2 2.4"/></svg>',icF='<svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 15.5v-2l-8-5V3.2a1.5 1.5 0 0 0-3 0v5.3l-8 5v2l8-2.5v5.3L8.3 20v1.5l3.7-1 3.7 1V20l-2.2-1.7V13Z"/></svg>',icH='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19V6M3 15h18v4M21 15v-2.5a3.5 3.5 0 0 0-3.5-3.5H11v6"/><circle cx="7" cy="11.5" r="1.8"/></svg>';
 const evTixA=(e,cls)=>`<a class="${cls}" data-out="tickets" href="${esc(M.evURL(e))}" target="_blank" rel="noopener">${icT}<span>${esc(t(e.sold?'evTixS':e.run?'evTixR':'evTix'))}</span></a>`;
-const evHotA=(e,day,q,cls)=>`<a class="${cls}" data-out="booking" href="${esc(M.stayURL(e,day,Object.assign({from:S&&S.from,lang:L},q)))}" target="_blank" rel="noopener">${icH}<span>${esc(t('evHot'))}</span></a>`;
+const evHotA=(e,day,q,cls)=>`<a class="${cls}" data-out="booking" href="${esc(M.stayURL(e,day,Object.assign({from:S&&S.from,lang:L},q)))}" target="_blank" rel="noopener sponsored">${icH}<span>${esc(t('evHot'))}</span></a>`;
 const evGo=tr=>`<div class="ego"><span>${esc(t('evOut1'))} <b>${isoT(esc(fmt(tr.dep)))}</b></span>${tr.ret?`<span>${esc(t('evOut2'))} <b>${isoT(esc(fmt(tr.ret)))}</b></span>`:''}</div>`;
 function evCard(x){const e=x.e,tr=M.evTrip(e,x.day,S),p=M.price(Object.assign({},S,{adults:1,kids:[],infants:0,bags:false,dep:tr.dep,ret:tr.ret,month:null}),e.c);
  return `<div class="dc" data-pev="${esc(e.id+'|'+x.day)}"><h3>${esc(evN(e))}</h3><div class="meta">${esc(cn(e.c))}, ${esc(country(M.DEST[e.c].iso))} · ${esc(e.v)} · ${esc(t('hrs',{h:String(M.hours(S.from,e.c))}))}</div>
