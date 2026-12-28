@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-g9WrntuWWmVNKSY1T+PnGZ9oXGmWjnv4uv6L0ZDBuik=' 'sha256-GAUBCfFZNZZzp5qCjgGYjnVi1qYKGvFixSCtY+k4HNw=' 'sha256-wLEcIykDBZkASL0CBSq8oBzM1w1A6S6xdGmeFKuKoGw='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://flyvo-count.flyvo-app.workers.dev; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-g9WrntuWWmVNKSY1T+PnGZ9oXGmWjnv4uv6L0ZDBuik=' 'sha256-Q7KhJ5oIQDLF7PvGufuyQrPUClM4YpP6HC3odSwpirM=' 'sha256-p4G+qfozTQllD12dlyt0h4k6dJw4FFQ0qjbIHRfSwQ8='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://flyvo-count.flyvo-app.workers.dev; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>השוואת טיסות ב־Skyscanner, Google ו־KAYAK בחיפוש אחד | Flyvo</title>
@@ -1618,6 +1618,7 @@ tagline:['ספרו לנו על הטיול. אנחנו נמצא את הטיסה.'
 h1:['חיפוש אחד. כל אתרי הטיסות.','One search. Every flight site.','Une recherche. Tous les sites de vols.','Una búsqueda. Todos los sitios de vuelos.','Один поиск. Все сайты авиабилетов.','بحث واحد. كل مواقع الطيران.','一次搜索，覆盖所有机票网站'],
 sub:['כותבים פעם אחת לאן, מתי ומי טס. Flyvo פותחת לכם את החיפוש מוכן ב־6 אתרי הטיסות המובילים.','Describe your trip once. Flyvo opens a ready-made search on the 6 leading flight sites.','Décrivez votre voyage une fois. Flyvo ouvre une recherche prête sur les 6 meilleurs sites de vols.','Describe tu viaje una vez. Flyvo abre la búsqueda lista en los 6 mejores sitios de vuelos.','Опишите поездку один раз. Flyvo откроет готовый поиск на 6 ведущих сайтах авиабилетов.','صِف رحلتك مرة واحدة. يفتح لك Flyvo بحثًا جاهزًا في أفضل 6 مواقع رحلات.','描述一次行程，Flyvo 即在 6 大机票网站为你打开现成的搜索。'],
 ph:['כתבו לאן, מתי ומי טס','Where, when and who…','Où, quand et qui…','Dónde, cuándo y quién…','Куда, когда и кто…','إلى أين، متى ومن…','去哪、何时、几人…'],
+share:['שיתוף','Share','Partager','Compartir','Поделиться','مشاركة','分享'],
 go:['חפשו','Search','Rechercher','Buscar','Найти','ابحث','搜索'],
 ex1:['סקי בפברואר, 4 חברים','Ski in February, 4 friends','Ski en février, 4 adultes','Esquí en febrero, 4 adultos','Лыжи в феврале, 4 взрослых','تزلج في فبراير، 4 بالغين','二月滑雪，4个成人'],
 ex2:['רומא בנובמבר, זוג','Rome in November, a couple','Rome en novembre, en couple','Roma en noviembre, pareja','Рим в ноябре, вдвоём','روما في نوفمبر، زوجين','十一月去罗马，两个人'],
@@ -1895,6 +1896,64 @@ iconic:['איקוני','Iconic','Mythique','Icónico','Знаковый','أيق
 };
 if(typeof module!=='undefined')module.exports={I18N:I18N,TAGS:TAGS};
 
+/* שיתוף אירוע: טקסט מזמין לוואטסאפ בכל שפה, וקישור לעמוד האירוע. החלון עצמו ב־assets/share.js */
+var Share=(function(){
+var M=typeof Maof!=='undefined'?Maof:require('./engine.js'),I=typeof I18N!=='undefined'?I18N:require('./i18n.js').I18N,O='https://flyvo.co.il',LG=['he','en','fr','es','ru','ar','zh'];
+var EMO={nba:'🏀',euro:'🏀',ucl:'⚽',foot:'⚽',f1:'🏎️',ten:'🎾',trance:'🎧',edm:'🎧',techno:'🎧',street:'🎉',pop:'🎶'};
+var T={
+game:['מי טס איתי למשחק?','Who’s flying to the game with me?','Qui vient au match avec moi ?','¿Quién se viene al partido?','Кто летит со мной на матч?','من يسافر معي إلى المباراة؟','谁和我一起飞去看比赛？'],
+race:['מי בא איתי למירוץ?','Who’s coming to the race?','Qui vient à la course ?','¿Quién se viene a la carrera?','Кто со мной на гонку?','من يأتي معي إلى السباق؟','谁和我一起去看比赛？'],
+show:['מי בא איתי להופעה?','Who’s coming to the show?','Qui vient au concert ?','¿Quién se viene al concierto?','Кто со мной на концерт?','من يأتي معي إلى الحفل؟','谁和我一起去看演唱会？'],
+fest:['מי בא איתי?','Who’s in?','Qui vient ?','¿Quién se apunta?','Кто со мной?','من يأتي معي؟','谁一起去？'],
+fly:['טיסה מ{o}: בערך {a} עד {b} לאדם','Flight from {o}: about {a} to {b} per person','Vol depuis {o} : environ {a} à {b} par personne','Vuelo desde {o}: unos {a} a {b} por persona','Перелёт из {o}: примерно {a}–{b} на человека','الرحلة من {o}: حوالي {a} إلى {b} للشخص','从{o}出发机票：每人约{a}至{b}'],
+more:['כל הפרטים והטיסות:','All the details and flights:','Tous les détails et les vols :','Todos los detalles y vuelos:','Все детали и рейсы:','كل التفاصيل والرحلات:','详情与机票：'],
+sold:['שימו לב: הכרטיסים הרשמיים אזלו','Note: official tickets are sold out','Attention : billetterie officielle complète','Ojo: entradas oficiales agotadas','Внимание: официальные билеты распроданы','تنبيه: نفدت التذاكر الرسمية','注意：官方门票已售罄']};
+var slug=function(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');};
+// ---- עמוד אחד לכל אירוע: אמן, או פסטיבל עם כמה סופי שבוע. הכתובות קבועות כדי שקישורים ששותפו לא יישברו
+var key=function(e){return e.k==='music'?e.cat:e.k==='fest'||e.cat==='ten'?e.en.split(/[,:]/)[0].trim():e.id;},P=null;
+function pages(){if(P)return P;P={};var G={},taken={};['champions-league','concerts','festivals','football','formula-1','nba','tennis','trance','sport'].forEach(function(x){taken[x]=1;});
+ M.EVENTS.slice().sort(function(a,b){return a.days[0]<b.days[0]?-1:1;}).forEach(function(e){var k=key(e);(G[k]=G[k]||[]).push(e);});
+ Object.keys(G).forEach(function(k){var l=G[k],e=l[0],x=slug((e.k==='music'?e.en+' tour':l.length>1?e.en.split(/[,:]/)[0]:e.en).replace(/[’']/g,''));
+  if(taken[x])x+='-'+slug(M.DEST[e.c].en);if(taken[x])x+='-'+e.days[0];taken[x]=1;P[k]=x;});return P;}
+var page=function(e){return '/events/'+pages()[key(e)]+'/';};
+var img=function(e){return '/assets/og/'+pages()[key(e)]+'.jpg';};
+var f=function(d,y){var x=d.split('-');return x[2]+'/'+x[1]+(y?'/'+x[0]:'');};
+function text(e,day,L,p,from,url){var n=LG.indexOf(L);if(n<0)n=1;var g=function(k){return T[k][n];},he=n===0;
+ var q=e.k==='music'?'show':e.cat==='f1'?'race':e.k==='sport'&&e.cat!=='ten'?'game':'fest';
+ var w=e.note&&n<2?e.note[n]:(I[e.kw.indexOf('avdija')>=0?'ew_avdija':e.kw.indexOf('clasico')>=0?'ew_clasico':e.k==='music'?'ew_music':'ew_'+e.cat]||I.ew_music)[n];
+ w=w.split(/[.。](?:\s|$)/)[0].trim();
+ var nm=he?e.he:e.en,city=M.cname(e.c,L),dt=e.end?f(e.days[0])+' – '+f(e.end,1):f(day||e.days[0],1),usd=function(x){return '$'+x.toLocaleString('en-US');};
+ return (EMO[e.cat]||(e.k==='music'?'🎤':'🎉'))+' *'+nm+'*\n'+g(q)+'\n\n'+w+'.\n\n📅 '+dt+'\n📍 '+city+', '+e.v+(p?'\n✈️ '+g('fly').replace('{o}',from||M.cname('TLV',L)).replace('{a}',usd(p.lo)).replace('{b}',usd(p.hi)):'')+(e.sold?'\n⚠️ '+g('sold'):'')+'\n\n'+g('more')+'\n'+url;}
+// קישור לאירוע אחד: בעברית לעמוד האירוע (עם תמונה בוואטסאפ), בשפה אחרת ישר לאתר
+var link=function(e,L){return L==='he'?O+page(e)+(e.k==='music'?'#'+e.id:''):O+'/#e='+e.id;};
+var wa=function(t){return 'https://wa.me/?text='+encodeURIComponent(t);};
+return {key:key,page:page,img:img,text:text,link:link,wa:wa,slug:slug};})();
+if(typeof module!=='undefined'&&module.exports)module.exports=Share;
+
+/* חלון השיתוף. כל קישור עם data-sh נפתח כאן; בלי JavaScript הוא פשוט פותח וואטסאפ */
+(function(){'use strict';
+var T={he:['לשתף עם החברים','שליחה בוואטסאפ','העתקת ההודעה','העתקת קישור בלבד','עוד אפשרויות','הועתק. עכשיו אפשר להדביק','סגירה'],en:['Share with friends','Send on WhatsApp','Copy message','Copy link only','More options','Copied. Now paste it anywhere','Close'],fr:['Partager avec des amis','Envoyer sur WhatsApp','Copier le message','Copier le lien','Plus d’options','Copié, il ne reste qu’à coller','Fermer'],es:['Compartir con amigos','Enviar por WhatsApp','Copiar mensaje','Copiar solo el enlace','Más opciones','Copiado, ya puedes pegarlo','Cerrar'],ru:['Поделиться с друзьями','Отправить в WhatsApp','Скопировать сообщение','Скопировать ссылку','Другие варианты','Скопировано, можно вставлять','Закрыть'],ar:['شارك مع الأصدقاء','إرسال عبر واتساب','نسخ الرسالة','نسخ الرابط فقط','خيارات أخرى','تم النسخ، يمكنك اللصق الآن','إغلاق'],zh:['分享给朋友','用 WhatsApp 发送','复制消息','仅复制链接','更多选项','已复制，可以粘贴了','关闭']};
+var box,last;
+var CSS='.shx{position:fixed;inset:0;background:rgba(13,29,50,.6);display:grid;align-items:end;justify-items:center;z-index:90}.shx[hidden]{display:none}.shx>div{background:#fff;color:#0d1b2e;width:100%;max-width:480px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}@media(min-width:700px){.shx{align-items:center}.shx>div{border-radius:22px}}.shx header{all:unset;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.shx h2{margin:0;font-size:23px;font-weight:800;color:#0d2b4e}.shx .shx-x{border:0;background:#eef2f7;color:#0d1b2e;width:44px;height:44px;border-radius:50%;font-size:22px;cursor:pointer}.shx .shx-m{background:#dcf8c9;border-radius:16px;padding:5px;margin:0 0 14px}.shx .shx-m img{display:block;width:100%;aspect-ratio:1200/630;object-fit:cover;border-radius:12px;background:#0d2b4e}.shx .shx-m p{margin:0;padding:9px 9px 6px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15.5px;line-height:1.42}.shx .shx-b{display:grid;grid-template-columns:1fr 1fr;gap:8px}.shx .shx-b a,.shx .shx-b button{font:inherit;font-size:16px;font-weight:700;min-height:50px;border-radius:99px;border:1px solid #0b6bde;background:#fff;color:#0a57b5;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:9px;text-align:center;padding:6px 10px;margin:0}.shx .shx-b .shx-w{grid-column:1/-1;background:#0b7a45;border-color:#0b7a45;color:#fff;font-size:19px;min-height:56px}.shx .shx-b .shx-f{grid-column:1/-1}.shx .shx-d{min-height:24px;margin:10px 0 0;text-align:center;font-weight:600;color:#0b6b3e;font-size:15.5px}.shx :focus-visible{outline:3px solid #ffb000;outline-offset:2px}';
+var IC='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5 5 16.2A8.5 8.5 0 1 1 8 19.1Z"/><path d="M8.5 11h7M8.5 14h4"/></svg>';
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+function copy(t,done){function old(){var a=el('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';box.appendChild(a);a.select();try{document.execCommand('copy');done();}catch(e){}a.remove();}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,old);else old();}
+function close(){if(box&&!box.hidden){box.hidden=true;if(last)last.focus();}}
+function open(a){var L=T[document.documentElement.lang]||T.en,href=a.href,text=new URL(href).searchParams.get('text')||'',url=a.dataset.u||(text.match(/https:\/\/\S+$/)||[''])[0];last=a;
+ if(!box){var s=el('style');s.textContent=CSS;document.head.appendChild(s);box=el('div','shx');box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');document.body.appendChild(box);
+  box.addEventListener('click',function(e){if(e.target===box)close();});document.addEventListener('keydown',function(e){if(box.hidden)return;if(e.key==='Escape'){e.stopPropagation();close();}
+   if(e.key==='Tab'){var f=box.querySelectorAll('a,button'),x=e.shiftKey?f[0]:f[f.length-1];if(document.activeElement===x){e.preventDefault();f[e.shiftKey?f.length-1:0].focus();}}},true);}
+ box.setAttribute('aria-label',L[0]);box.textContent='';var w=el('div'),h=el('header'),x=el('button','shx-x','×');x.type='button';x.setAttribute('aria-label',L[6]);x.onclick=close;h.append(el('h2','',L[0]),x);
+ var m=el('div','shx-m');if(a.dataset.i){var i=el('img');i.alt='';i.onerror=function(){i.remove();};i.src=a.dataset.i;m.appendChild(i);}
+ var p=el('p');text.split('*').forEach(function(t,n){p.appendChild(n%2?el('b','',t):document.createTextNode(t));});m.appendChild(p);
+ var b=el('div','shx-b'),d=el('p','shx-d'),done=function(){d.textContent='✓ '+L[5];},wa=el('a','shx-w');d.setAttribute('role','status');wa.href=href;wa.target='_blank';wa.rel='noopener';wa.innerHTML=IC;wa.append(el('span','',L[1]));
+ var c1=el('button','',L[2]),c2=el('button','',L[3]);c1.type=c2.type='button';c1.onclick=function(){copy(text,done);};c2.onclick=function(){copy(url,done);};b.append(wa,c1,c2);
+ if(navigator.share){var n=el('button','shx-f',L[4]);n.type='button';n.onclick=function(){navigator.share({text:text}).catch(function(){});};b.append(n);}
+ w.append(h,m,b,d);box.appendChild(w);box.hidden=false;w.scrollTop=0;wa.focus({preventScroll:true});}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-sh]');if(!a||e.ctrlKey||e.metaKey)return;e.preventDefault();e.stopPropagation();open(a);},true);
+})();
+
 </script>
 <script>
 {
@@ -2028,7 +2087,7 @@ function destCard(x){const d=x.d,h=M.hours(S.from,d.c);
 function results(o){
   if(S.ev){const e=M.evById(S.ev),inR=e.end?(S.dep<=e.end&&(!S.ret||S.ret>=S.evDay)):(S.dep<=S.evDay&&(!S.ret||S.ret>=S.evDay));
   if(!inR)o.push(`<div class="warn">${esc(t('evOut',{e:evN(e)}))}</div>`);
-  o.push(`<div class="tz evt"><small>${esc(t('evYours'))}</small><h3>${esc(evN(e))}</h3>${evBadges(e,S.evDay,e.days)}<p>${esc(evWhy(e))}</p><p class="n">${esc(t('evCheck'))}</p><button type="button" class="sec" data-ev="${esc(e.id)}">${esc(t('evDet'))} ${arrow()}</button></div>`);}
+  o.push(`<div class="tz evt"><small>${esc(t('evYours'))}</small><h3>${esc(evN(e))}</h3>${evBadges(e,S.evDay,e.days)}<p>${esc(evWhy(e))}</p><p class="n">${esc(t('evCheck'))}</p><button type="button" class="sec" data-ev="${esc(e.id)}">${esc(t('evDet'))} ${arrow()}</button> ${shBtn(e,S.evDay,'big')}</div>`);}
  if(S.dep||S.month){
  const list=M.rank(S),top=list[0];
  const sum=[S.to?cn(S.from)+' '+arrow()+' '+cn(S.to):t('anywhere'),whenTxt(),whoTxt()].filter(Boolean).join(' · ');
@@ -2048,7 +2107,7 @@ function results(o){
   o.push(`<div class="vcard">${vh||''}${pc}</div>`);
   if(!S.ev)o.push(teaser());
   const dd=M.dates(S),also=dd.dep?M.eventsIn(S.to,dd.dep,dd.ret||M.iso(M.add(M.pd(dd.dep),S.nights||7)),S.ev).slice(0,4):[];
-  if(also.length)o.push(`<div class="tz"><h3>${esc(t('evAlso',{c:cn(S.to)}))}</h3>${also.map(x=>`<div class="al"><span><b>${esc(evN(x.e))}</b><small>${esc(evDates(x.e,x.day))}</small></span><button type="button" class="lk" data-ev="${esc(x.e.id)}">${esc(t('evDet'))}</button></div>`).join('')}</div>`);
+  if(also.length)o.push(`<div class="tz"><h3>${esc(t('evAlso',{c:cn(S.to)}))}</h3>${also.map(x=>`<div class="al"><span><b>${esc(evN(x.e))}</b><small>${esc(evDates(x.e,x.day))}</small></span>${shBtn(x.e,x.day,'ic')}<button type="button" class="lk" data-ev="${esc(x.e.id)}">${esc(t('evDet'))}</button></div>`).join('')}</div>`);
  }
  o.push(`<div class="tools">${S.to?`<button type="button" class="sec" data-change="1">${esc(t('changeDest'))}</button>`:''}<button type="button" class="sec" data-copy="1">${esc(t('copyAll'))}</button></div>`);
 }
@@ -2071,10 +2130,14 @@ function evInit(){S.evk=S.evk||[];if(!evOn())return;const r=M.eventsFor(S);
 function evSync(){if(S.ev&&S.to!==M.evById(S.ev).c){S.ev=null;S.evAuto=false;S.types=S.types.filter(x=>!M.isEvType(x));}}
 function evBadges(e,day,days){const n=days.filter(d=>d>=day).length-1;
  return `<div class="bdg"><span class="b good">${isoT(esc(evDates(e,day)))}</span>${n>0?`<span class="b">${esc(t('evMore',{n:String(n)}))}</span>`:''}<span class="b">${esc(t('evDrive',{t:e.dr}))}</span>${e.tbc?`<span class="b ok">${esc(t('evTbcB'))}</span>`:''}${e.sold?`<span class="b bad">${esc(t('evSoldB'))}</span>`:''}</div>`;}
+// ---------- שיתוף אירוע
+const shI='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
+function shBtn(e,day,cls){const from=S&&S.from||'TLV',tr=M.evTrip(e,day||e.days[0],{from}),p=e.c===from?null:M.price({from,to:e.c,adults:1,kids:[],dep:tr.dep,ret:tr.ret},e.c),u=Share.link(e,L);
+ return `<a class="shb${cls?' '+cls:''}" data-sh data-u="${esc(u)}" data-i="${esc(Share.img(e))}" href="${esc(Share.wa(Share.text(e,day,L,p,cn(from),u)))}" target="_blank" rel="noopener" aria-label="${esc(t('share')+': '+evN(e))}">${shI}<span>${esc(t('share'))}</span></a>`;}
 function evCard(x){const e=x.e,tr=M.evTrip(e,x.day,S),p=M.price(Object.assign({},S,{adults:1,kids:[],infants:0,bags:false,dep:tr.dep,ret:tr.ret,month:null}),e.c);
  return `<div class="dc" data-pev="${esc(e.id+'|'+x.day)}"><h3>${esc(evN(e))}</h3><div class="meta">${esc(cn(e.c))}, ${esc(country(M.DEST[e.c].iso))} · ${esc(e.v)} · ${esc(t('hrs',{h:String(M.hours(S.from,e.c))}))}</div>
  ${evBadges(e,x.day,x.days)}<div class="meta">${esc(evWhy(e))}</div>
- <div class="pp">${esc(t('fromPP',{p:usd(p.lo)}))} <small>(${esc(t('estimate'))})</small></div><button type="button" class="lk" data-ev="${esc(e.id)}">${esc(t('evBtn'))}</button>
+ <div class="pp">${esc(t('fromPP',{p:usd(p.lo)}))} <small>(${esc(t('estimate'))})</small></div><div class="lkr"><button type="button" class="lk" data-ev="${esc(e.id)}">${esc(t('evBtn'))}</button>${shBtn(e,x.day)}</div>
  <button type="button" class="pick" data-pev="${esc(e.id+'|'+x.day)}">${esc(t('evPick'))} ${arrow()}</button></div>`;}
 function evPicker(o){const k=evKind(),r=M.eventsFor(S);
  // רשימת המסננים תמיד מכל האירועים מהסוג הזה
@@ -2096,7 +2159,7 @@ function openEv(id){const e=M.evById(id);if(!e)return;const min=M.iso(M.add(M.to
  infoOpen(`<h3>${esc(evN(e))}</h3><div class="s2">${esc(cn(e.c))}, ${esc(country(M.DEST[e.c].iso))}</div><p class="ew">${esc(evWhy(e))}</p>
  ${row(t('evWhen'),isoT(esc(evDates(e,day))))}${row(t('evWhere'),'<bdi>'+esc(e.v)+'</bdi><em>'+esc(t('evDrive',{t:e.dr}))+'</em>')}
  <p class="ef">✈ ${esc(t('evFly',{d:isoT(fmt(tr.dep)+(tr.ret?' – '+fmt(tr.ret):''))}))}</p>${e.tbc?`<p class="n">${esc(t('evTbc'))}</p>`:''}${e.sold?`<p class="n">${esc(t('evSold'))}</p>`:''}
- <div class="evl"><a href="${esc(M.evURL(e))}" target="_blank" rel="noopener">${esc(t(e.u?'evTkt':'evTktG'))} ${arrow()}</a><a href="${esc(M.mapsURL(e.v+(e.v.includes(M.DEST[e.c].en)?'':', '+(e.v.includes(',')?'':M.DEST[e.c].en))))}" target="_blank" rel="noopener">${esc(t('evMap'))} ${arrow()}</a></div>
+ <div class="evl"><a href="${esc(M.evURL(e))}" target="_blank" rel="noopener">${esc(t(e.u?'evTkt':'evTktG'))} ${arrow()}</a><a href="${esc(M.mapsURL(e.v+(e.v.includes(M.DEST[e.c].en)?'':', '+(e.v.includes(',')?'':M.DEST[e.c].en))))}" target="_blank" rel="noopener">${esc(t('evMap'))} ${arrow()}</a>${shBtn(e,day,'big')}</div>
  ${others.length?`<p class="n">${esc(t('evOther'))}</p><div class="chips">${others.map(d=>`<button type="button" data-pev="${esc(id+'|'+d)}">${isoT(esc(fmt(d)))}</button>`).join('')}</div>`:''}
  ${near.length?`<p class="n">${esc(t('evAlso',{c:cn(e.c)}))}</p>${near.map(x=>`<div class="er"><span>${isoT(esc(evDates(x.e,x.day)))}</span><b>${esc(evN(x.e))}</b></div>`).join('')}`:''}
  <p class="n">${esc(t('evCheck'))}</p>${S.ev===id?'':`<button type="button" class="pick" data-pev="${esc(id+'|'+day)}">${esc(t('evPick'))} ${arrow()}</button>`}`);}
@@ -2297,6 +2360,7 @@ footer b{font-family:Rubik,sans-serif}
 .evl{display:flex;flex-wrap:wrap;gap:8px}.evl a{flex:1 1 150px;text-align:center;border:1px solid #0b6bde;color:#0a57b5;border-radius:999px;padding:10px 8px;font-weight:600;text-decoration:none;white-space:nowrap;font-size:15px}
 #infoBox .pick{width:100%;margin-top:6px}
 .al{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--line)}.al small{display:block;color:var(--mute);font-size:14px}
+.shb{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;color:#0b6b3e;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer}.shb.big{border:1px solid #0b7a45;border-radius:999px;padding:0 18px;background:#eefaf3}.evl .shb.big{flex:1 1 100%;color:#0b6b3e;border-color:#0b7a45}.shb.ic{width:44px;flex:none;margin-inline-start:auto}.shb.ic span{display:none}.lkr{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .al .lk{border:0;background:none;color:#0a57b5;font-weight:600;font-size:14.5px;cursor:pointer;min-height:40px;flex:none}
 </style>
 </body>

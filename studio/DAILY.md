@@ -20,8 +20,8 @@
 
 ## 3. בנייה ובדיקות (חובה לפני העלאה)
 ```
-sh stats/build.sh && python3 build.py && node seo/build.js
-node tests/price.js && node tests/events.js 1 && node tests/run.js 1 10000 && python3 tests/seo.py
+sh stats/build.sh && python3 build.py && python3 seo/og.py && node seo/build.js
+node tests/price.js && node tests/events.js 1 && node tests/run.js 1 10000 && python3 tests/seo.py && python3 tests/share.py
 ```
 כישלון בבדיקה: מתקנים. לא הצליח? מחזירים את הקבצים לקדמותם (`git checkout -- .`), ממשיכים לסרטון, ומדווחים. לא עורכים ידנית `index.html`, `events/`, `flights/`, `trips/`, `when/`, `guides/`: הם נבנים מהנתונים, וכל אירוע חדש מקבל עמוד משלו אוטומטית.
 

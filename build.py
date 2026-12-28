@@ -8,7 +8,7 @@ STATS='https://flyvo-count.flyvo-app.workers.dev'
 GSC=''
 assert re.fullmatch(r'(https://[a-z0-9.-]+)?',STATS)
 p=open('src/page.html').read()
-b='\n'.join(open('src/'+f).read() for f in ['data.js','events.js','prices.js','engine.js','i18n.js'])
+b='\n'.join(open('src/'+f).read() for f in ['data.js','events.js','prices.js','engine.js','i18n.js','share.js'])+'\n'+open('assets/share.js').read()
 p=p.replace('<!--GSC-->',f'<meta name="google-site-verification" content="{GSC}">' if GSC else '').replace('/*BUNDLE*/',b).replace('/*STATS*/',STATS)
 assert not re.search(r'<[a-z][^>]* on[a-z]+="',re.sub(r'<script.*?</script>','',p,flags=re.S)),'inline event handler: blocked by CSP'
 h=' '.join("'sha256-"+base64.b64encode(hashlib.sha256(s.encode()).digest()).decode()+"'" for s in re.findall(r'<script>(.*?)</script>',p,flags=re.S))
