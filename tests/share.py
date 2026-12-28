@@ -19,16 +19,16 @@ async def main():
     g=await new();n=0;links=set()
     for k in ['sport','music','run','fest']:
         await g.goto('about:blank');await g.goto(B+'index.html');await g.click(f'[data-type={k}]');await g.wait_for_timeout(150);before=await g.inner_text('#sumt')
-        ck(await g.locator('.dc').count()==await g.locator('.dc .shb').count(),k+': חסר כפתור בכרטיס')
-        await tap(g,g.locator('.dc .shb').first,k,'/events/');n+=1
+        ck(await g.locator('.dc').count()==await g.locator('.dc [data-sh]').count(),k+': חסר כפתור בכרטיס')
+        await tap(g,g.locator('.dc [data-sh]').first,k,'/events/');n+=1
         if OUT and k=='fest':await g.screenshot(path=OUT+'/a.png')
         ck(await g.locator('.dc').count()>0 and await g.inner_text('#sumt')==before,k+': השיתוף הפעיל בחירה')
     await g.wait_for_timeout(2400);ck(await g.locator('#shToast:visible').count()==0,'ההודעה לא נעלמה')
     await g.goto('about:blank');await g.goto(B+'index.html#e=AMS-2027-06-24-trance');await g.wait_for_timeout(200)
-    w='/events/trance/#AMS-2027-06-24-trance';await tap(g,g.locator('.evt .shb'),'תוצאות',w);await g.locator('.evt [data-ev]').click();await g.wait_for_timeout(150);await tap(g,g.locator('#infoBox .shb'),'חלון פרטים',w);n+=2
+    w='/events/trance/#AMS-2027-06-24-trance';await tap(g,g.locator('.evt [data-sh]'),'תוצאות',w);await g.locator('.evt [data-ev]').click();await g.wait_for_timeout(150);await tap(g,g.locator('#infoBox [data-sh]'),'חלון פרטים',w);n+=2
     if OUT:await g.screenshot(path=OUT+'/b.png')
     for l,m in {'en':'Link copied','fr':'Lien','es':'Enlace','ru':'Ссылка','ar':'الرابط','zh':'链接'}.items():
-        await g.goto('about:blank');await g.goto(B+'index.html');await g.select_option('#lang',l);await g.click('[data-type=sport]');await g.wait_for_timeout(100);u=await tap(g,g.locator('.dc .shb').first,l,'/#c=',m)
+        await g.goto('about:blank');await g.goto(B+'index.html');await g.select_option('#lang',l);await g.click('[data-type=sport]');await g.wait_for_timeout(100);u=await tap(g,g.locator('.dc [data-sh]').first,l,'/#c=',m)
         await g.goto('about:blank');await g.goto(B+'index.html'+u.split('.co.il/')[1]);await g.wait_for_timeout(200);ck(await g.locator('.dc').count()>0,l+' הקישור לא פותח רשימה');n+=1
     g=await new()
     for u,x in [('events/luminosity-beach-festival/',w),('events/u2-tour/','/events/concerts/#'),('events/trance/','/events/trance/'),('events/','/events/'),('events/sport/','/events/sport/'),('flights/amsterdam/','/events/'),('events/nba/','/events/nba/'),('events/festivals/','/events/festivals/'),('events/concerts/','/events/concerts/')]:
