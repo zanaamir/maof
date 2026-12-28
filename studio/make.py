@@ -7,7 +7,10 @@ import asyncio,json,sys,os,re,subprocess,hashlib,html
 os.chdir(os.path.dirname(os.path.abspath(__file__)));os.makedirs('work',exist_ok=True);os.makedirs('shots',exist_ok=True)
 from playwright.async_api import async_playwright
 SITE='https://flyvo.co.il'
-day=json.load(open('day.json'));SC=day['scenes'];mode=sys.argv[1] if len(sys.argv)>1 else 'check'
+# python3 make.py check|render [קובץ] [תיקיית יעד בתוך הריפו]  ← לחבילת סרטונים. בלי שני האחרונים: הסרטון היומי
+SRC=sys.argv[2] if len(sys.argv)>2 else 'day.json';PACK=sys.argv[3] if len(sys.argv)>3 else ''
+W='work/'+(os.path.splitext(os.path.basename(SRC))[0] if PACK else 'day');DATA='data.js'
+day=json.load(open(SRC));SC=day['scenes'];mode=sys.argv[1] if len(sys.argv)>1 else 'check'
 def die(m):print('✗',m);sys.exit(1)
 # ---- בדיקות תוכן
 for k in('date','slug','title','caption','hashtags','scenes'):
@@ -48,9 +51,10 @@ async def panels(b):
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch();await panels(b)
-        open('data.js','w').write('const DATA='+json.dumps({'day':{'tl':tl,'dur':dur}})+',DAY='+json.dumps(day,ensure_ascii=False)+',EVD='+json.dumps(EV,ensure_ascii=False)+';')
+        js=('const DATA='+json.dumps({'day':{'tl':tl,'dur':dur}})+',DAY='+json.dumps(day,ensure_ascii=False)+',EVD='+json.dumps(EV,ensure_ascii=False)+';')
+        if not PACK:open('data.js','w').write(js)
         errs=[];pg=await b.new_page(viewport={'width':1080,'height':1920});pg.on('pageerror',lambda e:errs.append(str(e)))
-        await pg.goto('file://'+os.path.abspath('stage.html'));await pg.evaluate("Promise.all(['900','800','700','600'].flatMap(w=>[document.fonts.load(w+' 20px Rubik','א'),document.fonts.load(w+' 20px Rubik','a')]))")
+        open(W+'.html','w').write(open('stage.html').read().replace('<script src="data.js"></script>','<script>'+js+'</script>').replace('<head>','<head><base href="file://'+os.getcwd()+'/">',1));await pg.goto('file://'+os.path.abspath(W+'.html'));await pg.evaluate("Promise.all(['900','800','700','600'].flatMap(w=>[document.fonts.load(w+' 20px Rubik','א'),document.fonts.load(w+' 20px Rubik','a')]))")
         await pg.evaluate("async()=>{buildDay(DAY,EVD);load('day');await Promise.all([...document.images].map(i=>i.decode()))}")
         if errs:die(errs)
         if mode=='check':
@@ -59,25 +63,27 @@ async def main():
             for i,x in enumerate(tl):
                 e=tl[i+1][0] if i+1<len(tl) else dur
                 for q in((x[0]+(e-x[0])*.45),e-.15):
-                    await pg.evaluate('t=>seek(t)',q);await pg.screenshot(path='work/s.png');ims.append(Image.open('work/s.png').convert('RGB').resize((405,720),1))
+                    await pg.evaluate('t=>seek(t)',q);await pg.screenshot(path=W+'.png');ims.append(Image.open(W+'.png').convert('RGB').resize((405,720),1))
                 # טקסט שיוצא מהמסך או מהכרטיס
                 bad=await pg.evaluate("""()=>{const o=[];document.querySelectorAll('.sc').forEach(s=>{if(s.style.display=='none')return;s.querySelectorAll('b,span,div').forEach(e=>{if(e.children.length||!e.textContent.trim())return;const r=document.createRange();r.selectNodeContents(e);const x=r.getBoundingClientRect();if(x.width&&getComputedStyle(e).opacity!=='0'&&(x.left<20||x.right>1060)&&!e.closest('.ph,.cs'))o.push(e.textContent.slice(0,30)+' '+Math.round(x.left)+'-'+Math.round(x.right))})});return[...new Set(o)]}""")
                 if bad:print('! יוצא מהמסך בסצנה',i+1,bad)
-            n=(len(ims)+1)//2;c=Image.new('RGB',(n*410,1450),'#888');[c.paste(m,(k//2*0+(k%n)*410,k//n*725)) for k,m in enumerate(ims)];c.save('work/sheet.jpg',quality=88);print('work/sheet.jpg')
+            n=(len(ims)+1)//2;c=Image.new('RGB',(n*410,1450),'#888');[c.paste(m,(k//2*0+(k%n)*410,k//n*725)) for k,m in enumerate(ims)];c.save((W+'-sheet.jpg' if PACK else 'work/sheet.jpg'),quality=88);print(W+'-sheet.jpg' if PACK else 'work/sheet.jpg')
         else:
-            music();N=round(dur*30);ff=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','image2pipe','-c:v','mjpeg','-framerate','30','-i','-','-i','work/mix.wav','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:v','libx264','-crf','20','-preset','fast','-c:a','aac','-b:a','160k','-ar','48000','-movflags','+faststart','-shortest','work/tmp.mp4'],stdin=subprocess.PIPE)
+            music();N=round(dur*30);ff=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','image2pipe','-c:v','mjpeg','-framerate','30','-i','-','-i',W+'.wav','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:v','libx264','-crf','20','-preset','fast','-c:a','aac','-b:a','160k','-ar','48000','-movflags','+faststart','-shortest',W+'.mp4'],stdin=subprocess.PIPE)
             for i in range(N):
                 await pg.evaluate('t=>seek(t)',i/30);ff.stdin.write(await pg.screenshot(type='jpeg',quality=92))
             ff.stdin.close()
             if ff.wait():die('ffmpeg')
-            await pg.evaluate('t=>seek(t)',min(tl[1][0]-.1,1.6));await pg.screenshot(path='../daily/cover.jpg',type='jpeg',quality=85)
-            os.replace('work/tmp.mp4','../daily/video.mp4');publish()
+            await pg.evaluate('t=>seek(t)',min(tl[1][0]-.1,1.6));await pg.screenshot(path=(f"../{PACK}/{day['slug']}.jpg" if PACK else '../daily/cover.jpg'),type='jpeg',quality=85)
+            os.replace(W+'.mp4',f"../{PACK}/{day['slug']}.mp4" if PACK else '../daily/video.mp4');publish()
         await b.close()
 def music():
     import music as m
-    seed=int(hashlib.md5(day['date'].encode()).hexdigest(),16);m.make(tl,dur,seed%10,'work/mix.wav')
+    seed=int(hashlib.md5((day['slug'] if PACK else day['date']).encode()).hexdigest(),16);m.make(tl,dur,(int(day['slug'][:2])-1 if PACK and day['slug'][:2].isdigit() else seed)%10,W+'.wav')
 def publish():
     lines=[{'start':x[1],'end':round(x[1]+x[2],2),'text':s['say']} for x,s in zip(tl,SC)]
+    if PACK:
+        base=f"{SITE}/{PACK}/{day['slug']}";json.dump({'title':day['title'],'video':base+'.mp4','cover':base+'.jpg','duration':round(dur,1),'narration':lines,'narration_full':' '.join(s['say'] for s in SC),'caption':day['caption'],'hashtags':day['hashtags'],'events':ids},open(f"../{PACK}/{day['slug']}.json",'w'),ensure_ascii=False,indent=1);print('✓',day['slug'],f'{dur:.1f}s',os.path.getsize(f"../{PACK}/{day['slug']}.mp4")//1024,'KB');return
     out={'date':day['date'],'title':day['title'],'video':f"{SITE}/daily/video.mp4?d={day['date']}",'cover':f'{SITE}/daily/cover.jpg','duration':round(dur,1),'narration':lines,'narration_full':' '.join(s['say'] for s in SC),'caption':day['caption'],'hashtags':day['hashtags']}
     json.dump(out,open('../daily/today.json','w'),ensure_ascii=False,indent=1)
     e=html.escape;rows=''.join(f"<tr><td dir=ltr>{l['start']:.1f} – {l['end']:.1f}</td><td>{e(l['text'])}</td></tr>" for l in lines)
