@@ -17,7 +17,9 @@ for k in('date','slug','title','caption','hashtags','scenes'):
     if not day.get(k):die('חסר '+k)
 if not re.fullmatch(r'[a-z0-9-]{3,40}',day['slug']):die('slug באנגלית, אותיות קטנות ומקפים')
 if SC[-1]['type']!='end' or SC[0]['type']!='hook':die('סצנה ראשונה hook, אחרונה end')
-if not any(s['type']=='six' for s in SC):die('חסרה סצנת six')
+if not any(s['type'] in('six','demo') for s in SC):die('חסרה סצנת six או demo')
+for a,b in zip(SC,SC[1:]):
+    if a['type']=='demo'==b['type']:b['cont']=1
 for s in SC:
     if not s.get('say'):die('לכל סצנה צריך say')
 ids=[]
@@ -53,9 +55,32 @@ async def panels(b):
         h=R['a'][-1][1]+R['a'][-1][3]+12;await pg.screenshot(path=f'shots/{id}.png',clip={'x':R['b'][0],'y':R['b'][1],'width':390,'height':h})
         EV[id].update(shot=id,shotH=h,rings=[[x-4,y,w+8,hh] for x,y,w,hh in R['er'][:2]+R['ef'][:1]]);await pg.close()
         if h>470:die('חלון האירוע גבוה מדי לסצנת panel, השתמשו ב־facts')
+# סרטון הדגמה: עוברים באתר האמיתי כמו משתמש, מצלמים כל מסך ושומרים איפה נמצא כל חלק
+async def demos(b):
+    J="""(m)=>{const o={};for(const[k,[root,sel]] of Object.entries(m)){const R=root?document.querySelector(root):document;if(!R)continue;const L=[...R.querySelectorAll(sel)].filter(e=>e.offsetWidth);if(!L.length)continue;const a=(k==='sites'||k==='event')?L:[L[0]],B=a.map(e=>{if(k==='price'||k==='fee'){const r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect()}return e.getBoundingClientRect()}),x=Math.min(...B.map(r=>r.left)),y=Math.min(...B.map(r=>r.top)),X=Math.max(...B.map(r=>r.right)),Y=Math.max(...B.map(r=>r.bottom)),p=(k==='tix'||k==='fl'||k==='hotel'||k==='tile')?0:6;o[k]=[x-p,y+scrollY-p,X-x+2*p,Y-y+2*p]}return{r:o,h:document.documentElement.scrollHeight}}"""
+    for id in {s['ev'] for s in SC if s['type']=='demo'}:
+        pg=await b.new_page(viewport={'width':390,'height':844},device_scale_factor=3,locale='he-IL',reduced_motion='reduce')
+        await pg.route('https://**',lambda r:r.abort());await pg.goto('file://'+os.path.abspath('../index.html'))
+        await pg.add_style_tag(content='.stick,.toast{display:none!important}*{transition:none!important;animation:none!important}')
+        async def shot(v,m):
+            await pg.evaluate('scrollTo(0,0)');await pg.wait_for_timeout(250);r=await pg.evaluate(J,m);n=f'demo-{id}-{v}';await pg.screenshot(path=f'shots/{n}.png',full_page=True);r['img']=n;EV[id].setdefault('demo',{})[v]=r
+        k,cat=EV[id]['k'],EV[id]['cat'];t=f'.tile[data-type={k}]'
+        await shot('home',{'tile':['',t]});await pg.click(t);await pg.wait_for_timeout(200)
+        if await pg.query_selector(f'[data-cat={cat}]'):await pg.click(f'[data-cat={cat}]')
+        c=f'.dc[data-pev^="{id}|"]'
+        if not await pg.query_selector(c) and await pg.query_selector('[data-more]'):await pg.click('[data-more]')
+        if not await pg.query_selector(c):die('האירוע לא מופיע ברשימה באתר: '+id)
+        await shot('card',{'event':[c,'h3,h3+.meta,.bdg'],'badges':[c,'.bdg'],'dates':[c,'.ego'],'price':[c,'.pp'],'fee':[c,'.rf'],'tix':[c,'a.ebt'],'fl':[c,'.ebt.fl'],'hotel':[c,'.ht']})
+        await pg.click(c+' .ebt.fl');await pg.wait_for_timeout(300)
+        await shot('flights',{'event':['.evt','h3,.bdg'],'dates':['.evt','.ego'],'pax':['','.pax1'],'sites':['','.pt'],'est':['','.pt'],'hotel':['.evt','.ebt.h'],'weather':['','.v-good,.v']})
+        await pg.close()
+        for s in SC:
+            if s['type']=='demo' and s['ev']==id:
+                for n in s.get('show',[])+([s['tap']] if s.get('tap') else []):
+                    if n not in EV[id]['demo'][s['view']]['r']:die(f"אין {n} במסך {s['view']}")
 async def main():
     async with async_playwright() as p:
-        b=await p.chromium.launch();await panels(b)
+        b=await p.chromium.launch();await panels(b);await demos(b)
         js=('const DATA='+json.dumps({'day':{'tl':tl,'dur':dur}})+',DAY='+json.dumps(day,ensure_ascii=False)+',EVD='+json.dumps(EV,ensure_ascii=False)+';')
         if not PACK:open('data.js','w').write(js)
         errs=[];pg=await b.new_page(viewport={'width':1080,'height':1920});pg.on('pageerror',lambda e:errs.append(str(e)))

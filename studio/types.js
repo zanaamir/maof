@@ -71,6 +71,17 @@ const TY={
  panel:(s,E)=>{const e=E(s.ev),c=cardShot(e.shot,e.shotH,700);return{html:c.html,f(q,t,d){const n=e.rings.length;c.f(q,t,e.rings.map((r,i)=>[.8+i*(d-1.1)/n,...r]))}}},
  // הערכת מחיר לאדם מהאתר
  price:(s,E)=>{const e=E(s.ev);return{html:`<div class="card pr" style="${at(60,840,960,520)}color:#0d1b2e;text-align:center;padding-top:60px"><div style="font-size:50px;font-weight:700">טיסה ל${e.city}, לאדם</div><div class="pv" style="font-size:${230}px;font-weight:900;color:#0b6bde;letter-spacing:-.04em;line-height:1.2;white-space:nowrap"></div><div style="font-size:38px;font-weight:600;color:#5a6779;line-height:1.3">הערכה, הלוך־חזור.<br>המחיר המדויק מופיע באתר עצמו.</div></div>`,f(q,t){T(q('.pr'),0,mix(1200,0,out(P(t,.1,.55))));q('.pv').textContent='מ־$'+Math.round(e.price*out(P(t,.4,1.5))/10)*10}}},
+ // הדגמה אמיתית של האתר: טלפון עם צילום מהאתר, גלילה, הגדלה של החלק החשוב ולחיצה. נבנה ב־make.py (demos)
+ // {type:"demo",ev,view:"home|card|flights",show:["dates"],tap:"tix"}  show/tap: tile,event,badges,dates,price,fee,tix,fl,hotel,sites,est,pax,weather
+ demo:(s,E)=>{const e=E(s.ev),v=e.demo[s.view],W=880,Z=W/390,top=690,VH=1300,k=[...(s.show||[]),...(s.tap?[s.tap]:[])],it=k.map(n=>({n,r:v.r[n]}));
+  const lens=it.map((o,i)=>{if(o.n==='sites')return'';const[x,y,w,h]=o.r,m=Math.min(960/w,o.n==='tile'||o.n===s.tap?4.2:3,470/h),lw=w*m,lh=h*m;return `<div class="ln${i}" style="${at(540-lw/2,0,lw,lh)}overflow:hidden;border-radius:${o.n===s.tap?99:36}px;box-shadow:0 0 0 12px #ffc233,0 34px 80px rgba(5,25,55,.5);z-index:6;background:#fff"><img src="shots/${v.img}.png" style="position:absolute;width:${390*m}px;left:${-x*m}px;top:${-y*m}px"></div>`}).join('');
+  return{html:`<div class="dph" style="${at(540-W/2-20,top-20,W+40,1500)}background:#0d1b2e;border-radius:92px 92px 0 0;padding:20px 20px 0;box-shadow:0 40px 90px rgba(5,25,55,.35)"><div style="position:relative;width:${W}px;height:1480px;border-radius:72px 72px 0 0;overflow:hidden;background:#fff"><img class="di" src="shots/${v.img}.png" style="position:absolute;left:0;top:0;width:${W}px"><div class="dm" style="position:absolute;inset:0;background:#0d2b4e"></div></div></div>${lens}${s.tap?`<div class="tap" style="${at(485,0)}z-index:8"></div>`:''}`,
+  f(q,t,d){const p=s.cont?1:out(P(t,0,.5));T(q('.dph'),0,mix(1100,0,p));const n=it.length,a0=s.cont?.3:.6,sp=(d-a0-.15)/n,max=v.h*Z-VH,pos=o=>cl((o.r[1]+Math.min(o.r[3],520)/2)*Z-560,0,Math.max(0,max));let y=s.from!=null?s.from*Z:cl(pos(it[0])-420,0,1e9),dim=0;
+   it.forEach((o,i)=>{const a=a0+i*sp,to=pos(o);if(o.n==='sites'){y=mix(y,cl(o.r[1]*Z-120,0,max),io(P(t,a-.25,a+.35)));y=mix(y,cl((o.r[1]+o.r[3])*Z-VH+260,0,max),io(P(t,a+.5,a+sp)));return}
+    y=mix(y,to,io(P(t,a-.25,a+.3)));const b=q('.ln'+i),r=o.r,cy=top+(r[1]+r[3]/2)*Z-to,u=P(t,a+.25,a+.6),z=i<n-1?1-P(t,a+sp-.12,a+sp+.06):1,h=b.offsetHeight,Y=cl(cy,top+150+h/2,1500-h/2),sc=mix(r[2]*Z/b.offsetWidth,1,back(u))||.01;
+    let press=1;if(o.n===s.tap){const c=a+.95;press=1-.07*Math.sin(Math.PI*P(t,c,c+.26));const g=P(t,a+.6,c),x=P(t,c+.05,c+.45);T(q('.tap'),mix(260,0,out(g)),mix(Y+330,Y+h*.12,out(g)),mix(1,1.9,x),0,g&&z?1-x:0)}
+    T(b,mix((r[0]+r[2]/2-195)*Z,0,out(u)),mix(cy,Y,out(u))-h/2,sc*press,0,u?z:0);dim=Math.max(dim,u*z)});
+   T(q('.di'),0,-y);q('.dm').style.opacity=dim*.42}}},
  path:(s)=>pathArt(s.shape,s.stops),
  six:()=>({html:S6.html,f(q,t){S6.f(q,t,.5,.17)}})
 };
