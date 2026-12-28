@@ -24,7 +24,7 @@ async def main():
         if OUT and k=='fest':await g.screenshot(path=OUT+'/a.png')
         ck(await g.locator('.dc').count()>0 and await g.inner_text('#sumt')==before,k+': השיתוף הפעיל בחירה')
     await g.wait_for_timeout(2400);ck(await g.locator('#shToast:visible').count()==0,'ההודעה לא נעלמה')
-    await g.goto('about:blank');await g.goto(B+'index.html#e=AMS-2027-06-24-trance');await g.wait_for_timeout(200);await g.click('[data-pax-done]');await g.wait_for_timeout(200)
+    await g.goto('about:blank');await g.goto(B+'index.html#e=AMS-2027-06-24-trance');await g.wait_for_timeout(200)
     w='/events/trance/#AMS-2027-06-24-trance';await tap(g,g.locator('.evt .shb'),'תוצאות',w);await g.locator('.evt [data-ev]').click();await g.wait_for_timeout(150);await tap(g,g.locator('#infoBox .shb'),'חלון פרטים',w);n+=2
     if OUT:await g.screenshot(path=OUT+'/b.png')
     for l,m in {'en':'Link copied','fr':'Lien','es':'Enlace','ru':'Ссылка','ar':'الرابط','zh':'链接'}.items():

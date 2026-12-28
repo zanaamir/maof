@@ -537,6 +537,14 @@ function eventsFor(q){
 }
 // מה קורה ביעד בתאריכי הטיול, מכל הסוגים
 function eventsIn(c,dep,ret,skip){var min=iso(add(today(),2));return EVENTS.filter(function(e){return e.c===c&&e.id!==skip&&!e.sold;}).map(function(e){return {e:e,days:e.days.filter(function(x){return x>=min&&(e.end?x<=ret&&e.end>=dep:x>=dep&&x<=ret);})};}).filter(function(x){return x.days.length;}).map(function(x){x.day=x.days[0];return x;}).sort(function(a,b){return a.day<b.day?-1:1;});}
+// ---- מלון לאירוע: האזור הנכון (לפי מקום האירוע ולא לפי העיר שנוחתים בה) ובתאריכי הטיסה
+// STAY: רק כשהמקום רחוק משדה התעופה. {מזהה אירוע או סוף שם המקום: מה לחפש בבוקינג}
+var STAY={'Zandvoort':'Zandvoort, Netherlands','Rotterdam':'Rotterdam, Netherlands','Mannheim':'Mannheim, Germany','Boom':'Boom, Belgium','Werchter':'Leuven, Belgium','Novi Sad':'Novi Sad, Serbia','Idanha':'Idanha-a-Nova, Portugal','Ozora':'Siofok, Hungary','Eldena':'Ludwigslust, Germany','Roskilde':'Roskilde, Denmark','Montreux':'Montreux, Switzerland','Radda':'Radda in Chianti, Italy','Garmisch':'Garmisch-Partenkirchen, Germany','Chamonix':'Chamonix, France','Stubai':'Neustift im Stubaital, Austria','Limassol':'Limassol, Cyprus','Nicosia':'Nicosia, Cyprus','Paphos':'Paphos, Cyprus','Larnaca':'Larnaca, Cyprus','Chania':'Chania, Greece','Sliema':'Sliema, Malta','Monza':'Monza, Italy','Silverstone':'Northampton, United Kingdom','Spa-Franc':'Spa, Belgium','Zandv':'Zandvoort, Netherlands','Spielberg':'Spielberg, Austria','Indio':'Indio, California','Hoofddorp':'Hoofddorp, Netherlands','Haarlemmermeer':'Hoofddorp, Netherlands','Hilvarenbeek':'Tilburg, Netherlands','Portimão':'Portimao, Portugal','Como':'Como, Italy','Intuit Dome':'Inglewood, California','Athens Riviera':'Paleo Faliro, Greece','Hungaroring':'Budapest','Petrovaradin':'Novi Sad, Serbia','Cascais':'Lisbon'};
+var CC={US:', USA',GB:', United Kingdom',ES:', Spain',IT:', Italy',FR:', France',DE:', Germany'};
+function stay(e){for(var k in STAY)if(e.v.indexOf(k)>=0)return STAY[k];return DEST[e.c].en+(CC[DEST[e.c].iso]||'');}
+// נוחתים ערב לפני ויוצאים אחרי; אירוע ארוך: לפי תאריכי הטיסה המוצעים
+function stayURL(e,day,q){q=q||{};var t=q.dep&&q.ret?q:evTrip(e,day||e.days[0],{from:q.from||'TLV'});
+ return bookingURL(e.c,{lang:q.lang,adults:q.adults||2,kids:q.kids,infants:q.infants,dep:t.dep,ret:t.ret,ss:stay(e)});}
 function evURL(e){return e.u||'https://www.google.com/search?q='+encodeURIComponent(e.en+(e.k==='music'?' '+e.v+' '+DEST[e.c].en:'')+' '+e.days[0].slice(0,4)+(e.run?' official registration':' official tickets'));}
 
 // אתרי סקי בקרבת כל שער (זמן נסיעה משוער מהשדה)
@@ -760,7 +768,7 @@ function typePool(types,region){
 }
 function mapsURL(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);}
 function bookingURL(c,q){var H=HOTELS[c];var d=dates(q);var kids=(q.kids||[]).concat(Array(q.infants||0).fill(0));
- var u='https://www.booking.com/searchresults.'+BKL[q.lang||'he']+'.html?ss='+encodeURIComponent(H?H.ss:DEST[c].en)+'&checkin='+d.dep+'&checkout='+(d.ret||iso(add(pd(d.dep),q.nights||7)))+'&group_adults='+(q.adults||2)+'&group_children='+kids.length+'&no_rooms=1&selected_currency='+((q.lang||'he')==='he'?'ILS':'USD');
+ var u='https://www.booking.com/searchresults.'+BKL[q.lang||'he']+'.html?ss='+encodeURIComponent(q.ss||(H?H.ss:DEST[c].en))+'&checkin='+d.dep+'&checkout='+(d.ret||iso(add(pd(d.dep),q.nights||7)))+'&group_adults='+(q.adults||2)+'&group_children='+kids.length+'&no_rooms=1&selected_currency='+((q.lang||'he')==='he'?'ILS':'USD');
  kids.forEach(function(a){u+='&age='+a;});return aff('booking',u);}
 // ---------- המלצות יעדים
 function suggest(q,n){
@@ -914,6 +922,6 @@ function validate(q){
  return e;
 }
 function plusMonths(n,now){var t=today(now),d=mk(t.getFullYear(),t.getMonth()+1+n,1);return d.getFullYear()+'-'+pad(d.getMonth()+1);}
-return {runStat:runStat,EVENTS:EVENTS,events:events,eventsFor:eventsFor,eventsIn:eventsIn,evTrip:evTrip,evById:evById,evURL:evURL,isEvType:isEvType,AFF:AFF,aff:aff,affOn:affOn,BIKE:BIKE,plusMonths:plusMonths,ORIG:ORIG,place:place,cname:cname,hours:hours,distKm:distKm,price:price,fareBase:fareBase,FARES:_FR.FARES,climate:climate,LANGS:LANGS,xlate:xlate,HOTELS:HOTELS,typePool:typePool,mapsURL:mapsURL,bookingURL:bookingURL,SKI:SKI,verdict:verdict,gTfs:gTfs,DEST:DEST,REG:REG,TYPES:TYPES,HOL:HOL,MN:MNAMES,parse:parse,suggest:suggest,PROV:PROV,rank:rank,dates:dates,validate:validate,iso:iso,pd:pd,add:add,diff:diff,today:today,norm:norm};
+return {stay:stay,stayURL:stayURL,runStat:runStat,EVENTS:EVENTS,events:events,eventsFor:eventsFor,eventsIn:eventsIn,evTrip:evTrip,evById:evById,evURL:evURL,isEvType:isEvType,AFF:AFF,aff:aff,affOn:affOn,BIKE:BIKE,plusMonths:plusMonths,ORIG:ORIG,place:place,cname:cname,hours:hours,distKm:distKm,price:price,fareBase:fareBase,FARES:_FR.FARES,climate:climate,LANGS:LANGS,xlate:xlate,HOTELS:HOTELS,typePool:typePool,mapsURL:mapsURL,bookingURL:bookingURL,SKI:SKI,verdict:verdict,gTfs:gTfs,DEST:DEST,REG:REG,TYPES:TYPES,HOL:HOL,MN:MNAMES,parse:parse,suggest:suggest,PROV:PROV,rank:rank,dates:dates,validate:validate,iso:iso,pd:pd,add:add,diff:diff,today:today,norm:norm};
 })();
 if(typeof module!=='undefined')module.exports=Maof;

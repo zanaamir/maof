@@ -13,6 +13,9 @@
 - ביום א׳ משווים גם את `seo/avdija.js` (לוח פורטלנד) ללוח הרשמי ב־nba.com ומתקנים שעות או תאריכים שהשתנו.
 - אם משהו השתנה, מעדכנים את `EVUPD` (DD.MM.YYYY).
 
+- אירוע חדש שהמקום שלו רחוק מהעיר שנוחתים בה: מוסיפים את אזור הלינה ל־`STAY` ב־`src/engine.js`, כדי שכפתור המלון יחפש במקום הנכון.
+- אירוע בלי אתר רשמי (`u` ריק): מחפשים וממלאים, כי כפתור הכרטיסים מוביל לשם.
+
 ## 1א. ריצות: `src/runs.js` (בכל יום)
 - מריצים `node studio/due.js`. הוא מדפיס אילו מירוצים לבדוק היום ולמה.
 - לכל אחד פותחים את האתר הרשמי ומעדכנים: תאריך, מרחקים, דמי השתתפות, מצב ההרשמה (`st`), ו־`at` לתאריך של היום. מצאתם מחיר רשמי ל־2027? `fee` בדולרים, `est:''`. מצאתם אתר רשמי? ממלאים `u`.
@@ -29,7 +32,7 @@
 ## 3. בנייה ובדיקות (חובה לפני העלאה)
 ```
 sh stats/build.sh && python3 build.py && python3 seo/og.py && node seo/build.js
-node tests/price.js && node tests/events.js 1 && node tests/run.js 1 10000 && python3 tests/seo.py && python3 tests/share.py
+node tests/price.js && node tests/events.js 1 && node tests/run.js 1 10000 && python3 tests/seo.py && python3 tests/share.py && python3 tests/card.py
 ```
 כישלון בבדיקה: מתקנים. לא הצליח? מחזירים את הקבצים לקדמותם (`git checkout -- .`), ממשיכים לסרטון, ומדווחים. לא עורכים ידנית `index.html`, `events/`, `flights/`, `trips/`, `when/`, `guides/`: הם נבנים מהנתונים, וכל אירוע חדש מקבל עמוד משלו אוטומטית.
 
