@@ -849,7 +849,7 @@ var PROV=[
    return s;
   }},
  // Aviasales (Travelpayouts): פורמט רשמי /search/ORIGddmmDESTddmm[c]AKI. ילדים 2–11, תינוקות מתחת ל־2, גיל 12+ נספר כמבוגר
- {id:'avia',name:'Aviasales',best:'מחירים זולים מסוכנויות קטנות ומחברות לואו־קוסט',tags:['cheap'],
+ {id:'avia',name:'Aviasales',best:'טיסות ישראליות, לואו־קוסט וסוכנויות במקום אחד',tags:['cheap'],
   url:function(q){
    var d=dates(q);function dm(s){return s.slice(8,10)+s.slice(5,7);}
    var k=(q.kids||[]),ch=k.filter(function(a){return a<12;}).length,ad=(q.adults||1)+k.length-ch;
@@ -861,7 +861,9 @@ var PROV=[
 // ריק = קישור רגיל בלי עמלה. המזהים האלה גלויים בקישור ולכן מותר שיהיו כאן; סיסמאות ו־API tokens אסור.
 // add  = פרמטר שמתווסף לסוף הקישור, למשל 'marker=123456' (Travelpayouts → Aviasales)
 // wrap = קישור מעקב של הרשת, עם {url} במקום כתובת היעד, למשל 'https://example.com/click?id=123&u={url}'
-// העמלות לא משפיעות על סדר האתרים: rank() לא קורא את הטבלה הזו.
+// LEAD = השותף שמופיע ראשון בתוצאות, תמיד עם התווית „שותף" (partnerT). שאר הסדר וההמלצה לא מושפעים מעמלות.
+// שינוי כאן מחייב עדכון של הגילוי הנאות: a4 ב־i18n.js ו־affiliate ב־legal.py. ריק = בלי קידום
+var LEAD='avia';
 var AFF={
  avia:{add:'marker=826133',wrap:''},   // Travelpayouts (מזהה שותף 826133, פרויקט 624096)
  exp:{add:'',wrap:''},    // Travelpayouts (Expedia) או תוכנית ישירה
@@ -915,7 +917,7 @@ function rank(q){
  if(q.flex){sc.kayak+=4;sc.momo+=3;}
  if(q.direct){sc.gf+=4;sc.kayak+=2;}
  if((q.kids||[]).length||q.infants){sc.sky+=2;sc.kayak+=2;}
- return PROV.filter(function(p){return (q.to||p.any)&&!(p.id==='avia'&&q.cabin&&q.cabin!=='economy'&&q.cabin!=='business');}).sort(function(a,b){return sc[b.id]-sc[a.id];});
+ return PROV.filter(function(p){return (q.to||p.any)&&!(p.id==='avia'&&q.cabin&&q.cabin!=='economy'&&q.cabin!=='business');}).sort(function(a,b){return (b.id===LEAD)-(a.id===LEAD)||sc[b.id]-sc[a.id];});
 }
 function validate(q){
  var e=[];var tot=paxAll(q);
@@ -926,6 +928,6 @@ function validate(q){
  return e;
 }
 function plusMonths(n,now){var t=today(now),d=mk(t.getFullYear(),t.getMonth()+1+n,1);return d.getFullYear()+'-'+pad(d.getMonth()+1);}
-return {stay:stay,stayURL:stayURL,runStat:runStat,EVENTS:EVENTS,events:events,eventsFor:eventsFor,eventsIn:eventsIn,evTrip:evTrip,evById:evById,evURL:evURL,isEvType:isEvType,AFF:AFF,aff:aff,affOn:affOn,BIKE:BIKE,plusMonths:plusMonths,ORIG:ORIG,place:place,cname:cname,hours:hours,distKm:distKm,price:price,fareBase:fareBase,FARES:_FR.FARES,climate:climate,LANGS:LANGS,xlate:xlate,HOTELS:HOTELS,typePool:typePool,mapsURL:mapsURL,bookingURL:bookingURL,SKI:SKI,verdict:verdict,gTfs:gTfs,DEST:DEST,REG:REG,TYPES:TYPES,HOL:HOL,MN:MNAMES,parse:parse,suggest:suggest,PROV:PROV,rank:rank,dates:dates,validate:validate,iso:iso,pd:pd,add:add,diff:diff,today:today,norm:norm};
+return {stay:stay,stayURL:stayURL,runStat:runStat,EVENTS:EVENTS,events:events,eventsFor:eventsFor,eventsIn:eventsIn,evTrip:evTrip,evById:evById,evURL:evURL,isEvType:isEvType,AFF:AFF,LEAD:LEAD,aff:aff,affOn:affOn,BIKE:BIKE,plusMonths:plusMonths,ORIG:ORIG,place:place,cname:cname,hours:hours,distKm:distKm,price:price,fareBase:fareBase,FARES:_FR.FARES,climate:climate,LANGS:LANGS,xlate:xlate,HOTELS:HOTELS,typePool:typePool,mapsURL:mapsURL,bookingURL:bookingURL,SKI:SKI,verdict:verdict,gTfs:gTfs,DEST:DEST,REG:REG,TYPES:TYPES,HOL:HOL,MN:MNAMES,parse:parse,suggest:suggest,PROV:PROV,rank:rank,dates:dates,validate:validate,iso:iso,pd:pd,add:add,diff:diff,today:today,norm:norm};
 })();
 if(typeof module!=='undefined')module.exports=Maof;

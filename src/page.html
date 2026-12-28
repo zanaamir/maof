@@ -379,12 +379,12 @@ function results(o){
   o.push(`<div class="tz evt"><small>${esc(t('evYours'))}</small><h3>${esc(evN(e))}</h3>${evBadges(e,S.evDay,e.days)}<p>${esc(evWhy(e))}</p>${e.run?`<p class="n">${esc(rnKm(e))} · ${esc(t('rnFee'))}: <b>${esc(rnFee(e))}</b></p>`:''}<p class="n">${esc(t(e.run?'rnMust':'evCheck'))}</p>${S.dep?evGo({dep:S.dep,ret:S.ret}):''}<div class="eb">${evTixA(e,'ebt')}${evHotA(e,S.evDay,{dep:S.dep,ret:S.ret,adults:S.adults,kids:S.kids,infants:S.infants},'ebt h')}</div><div class="lkr"><button type="button" class="lk" data-ev="${esc(e.id)}">${esc(t('evDet'))}</button>${shBtn(e)}</div></div>`);
   o.push(`<div class="pax1"><span>${esc(t('adults'))}</span><div class="stp"><button type="button" data-st="adults" data-d="-1" aria-label="−">−</button><b>${S.adults}</b><button type="button" data-st="adults" data-d="1" aria-label="+">+</button></div><button type="button" class="lk" data-sheet="1">${esc(t('kids').split(' ')[0])} +</button></div>`);}
  if(S.dep||S.month){
- const list=M.rank(S),top=list[0];
+ const list=M.rank(S),recI=list.findIndex(p=>p.id!==M.LEAD);
  const sum=[S.to?cn(S.from)+' '+arrow()+' '+cn(S.to):t('anywhere'),whenTxt(),whoTxt()].filter(Boolean).join(' · ');
  const pr=S.to?M.price(S):null;
  const vq=S.to?M.verdict(S.to,S):null;
  o.push(`<h2 class="ph2">${esc(t('ptitle',{n:String(list.length)}))}</h2><div class="ready">${esc(t('ready2'))}${vq?` <span class="b ${vq.lvl} vb">${esc(t('b_'+vq.lvl))} · ⁦${vq.lo}°–${vq.hi}°C⁩</span>`:''}</div>`);
- o.push(`<div class="pgrid">${list.map((p,i)=>`<a class="pt" data-p="${p.id}" style="--pc:${PCOL[p.id]}" href="${esc(p.url(S))}" target="_blank" rel="noopener"${i===0?` data-main="1" data-name="${esc(p.name)}"`:''}>${i===0?`<i class="rec">★ ${esc(t('recommended'))}</i>`:''}<b>${esc(p.name)}</b><small>${esc(t('p_'+p.id))}</small>${pr?`<div class="pp"><span>${esc(t('estLbl'))}</span><strong>${usd(pr.lo)}–${usd(pr.hi)}</strong></div>`:''}<span class="cta">${esc(t('showP'))}<em aria-hidden="true">${arrow()}</em></span></a>`).join('')}</div>`);
+ o.push(`<div class="pgrid">${list.map((p,i)=>`<a class="pt" data-p="${p.id}" style="--pc:${PCOL[p.id]}" href="${esc(p.url(S))}" target="_blank" rel="noopener${M.affOn(p.id)?' sponsored':''}"${i===0?` data-main="1" data-name="${esc(p.name)}"`:''}>${p.id===M.LEAD?`<i class="rec ptn">${esc(t('partnerT'))}</i>`:i===recI?`<i class="rec">★ ${esc(t('recommended'))}</i>`:''}<b>${esc(p.name)}</b><small>${esc(t('p_'+p.id))}</small>${pr?`<div class="pp"><span>${esc(t('estLbl'))}</span><strong>${usd(pr.lo)}–${usd(pr.hi)}</strong></div>`:''}<span class="cta">${esc(t('showP'))}<em aria-hidden="true">${arrow()}</em></span></a>`).join('')}</div>`);
  if(pr)o.push(`<div class="free">ⓘ ${esc(t(S.oneway?'estNoteOW':'estNote'))}</div>`);
  o.push(`<div class="free">✓ ${esc(t('freeNote'))}</div>`);
  if(S.bags)o.push(`<div class="hint">🧳 ${esc(t('bagHint'))}</div>`);
@@ -638,6 +638,7 @@ footer b{font-family:Rubik,sans-serif}
 .pt::before{content:"";grid-area:dot;width:12px;height:12px;border-radius:50%;background:var(--pc);align-self:start;margin-top:7px}
 .pt:hover{transform:none;background:#f7faff;box-shadow:none;border-color:var(--line)}
 .pt .rec{grid-area:rec;background:#e8f7ef;color:#16794a;border-radius:999px;font-weight:600;padding:2px 9px;margin-bottom:3px}
+.pt .rec.ptn{background:#fff3d6;color:#7a4b00}
 .pt b{grid-area:name;font-size:17.5px;font-weight:600}
 .pt small{grid-area:desc;font-size:13.5px}
 .pt .pp{grid-area:pp;align-self:center;background:none;padding:0;text-align:end}
