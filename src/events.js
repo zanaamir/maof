@@ -1,11 +1,11 @@
 // אירועים לטיסה: ספורט (s), הופעות (m), פסטיבלים ומסיבות (f).
-// כל תאריך נבדק מול האתר הרשמי או מול שני מקורות לפחות. נבדק לאחרונה: 28.12.2026
+// כל תאריך נבדק מול האתר הרשמי או מול שני מקורות לפחות. נבדק לאחרונה: 29.12.2026
 // [סוג, קטגוריה, יעד, תאריכים (כמה מופעים) או [התחלה,'~',סיום], שם בעברית, שם באנגלית, מקום, זמן נסיעה מהשדה, קישור רשמי ('' = חיפוש כרטיסים בגוגל), מילות זיהוי, דגלים]
 // דגלים: t = היום המדויק עוד עשוי לזוז · x = הכרטיסים הרשמיים אזלו
 var _B='https://www.nba.com/blazers/schedule',_C='https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase-fixtures-a/',_F='https://www.formula1.com/en/racing/2027';
 var _BM='https://www.brunomars.com/tour',_U2='https://www.u2.com/tours',_HS='https://www.hstyles.co.uk/tour',_OA='https://oasisinet.com/',_GA='https://shop.gracieabrams.com/pages/tour',_CX='https://www.charlixcx.com/tour';
 // תאריך העדכון האחרון של הרשימה. מוצג בעמודי האירועים
-var EVUPD='28.12.2026';
+var EVUPD='29.12.2026';
 var EVRAW=[
 // NBA – דני אבדיה (פורטלנד). המשחקים בניו יורק העונה (21.11, 21.12) כבר שוחקו
 ['s','nba','MIA',['2027-01-19'],'דני אבדיה במיאמי: פורטלנד נגד מיאמי היט','Deni Avdija: Portland at Miami Heat','Kaseya Center','0:20',_B,'avdija blazers'],
@@ -54,6 +54,9 @@ var EVRAW=[
 ['s','f1','LAS',['2027-11-18','~','2027-11-20'],'פורמולה 1: גרנד פרי לאס וגאס','F1 Las Vegas Grand Prix','Las Vegas Strip Circuit','0:15',_F,''],
 ['s','f1','AUH',['2027-12-10','~','2027-12-12'],'פורמולה 1: גרנד פרי אבו דאבי','F1 Abu Dhabi Grand Prix','Yas Marina Circuit','0:15',_F,''],
 // טניס
+['s','ten','NCE',['2027-04-03','~','2027-04-09'],'מאסטרס מונטה קרלו: השבוע הראשון','Monte-Carlo Masters tennis: first week','Monte-Carlo Country Club','0:45','https://store.montecarlotennismasters.com/en/','montecarlo'],
+['s','ten','NCE',['2027-04-10','~','2027-04-11'],'מאסטרס מונטה קרלו: סוף שבוע הגמר','Monte-Carlo Masters tennis: finals weekend','Monte-Carlo Country Club','0:45','https://store.montecarlotennismasters.com/en/','montecarlo'],
+['s','ten','ROM',['2027-05-15','~','2027-05-16'],'מאסטרס רומא: סוף שבוע הגמר','Italian Open tennis: finals weekend','Foro Italico, Rome','0:45','https://www.ticketone.it/en/artist/tennis-internazionali-bnl-d-italia/','romatennis'],
 ['s','ten','PAR',['2027-05-23','~','2027-05-29'],'רולאן גארוס: השבוע הראשון','Roland-Garros: first week','Stade Roland-Garros','0:50','https://www.rolandgarros.com/en-us/','garros'],
 ['s','ten','PAR',['2027-06-05','~','2027-06-06'],'רולאן גארוס: סוף שבוע הגמר','Roland-Garros: finals weekend','Stade Roland-Garros','0:50','https://www.rolandgarros.com/en-us/','garros'],
 ['s','ten','LON',['2027-06-28','~','2027-07-04'],'ווימבלדון: השבוע הראשון','Wimbledon: first week','All England Club','0:40','https://www.wimbledon.com/','wimbledon'],
@@ -152,12 +155,15 @@ var EVKEYS={
   milanderby:['דרבי מילאנו','הדרבי של מילאנו','milan derby','derby della madonnina'],europafinal:['גמר הליגה האירופית','הליגה האירופית','europa league'],supercup:['סופרקאפ','סופר קאפ','super cup'],
   clasico:['קלאסיקו','אל קלאסיקו','el clasico','clásico','clasico'],real:['ריאל מדריד','real madrid'],barca:['בארסה','barca','barça','fc barcelona'],atletico:['אתלטיקו מדריד','אתלטיקו'],psg:['פסז','פריז סן זרמן','psg'],bayern:['באיירן מינכן','באיירן','bayern'],arsenal:['ארסנל','arsenal'],tottenham:['טוטנהאם','tottenham'],liverpool:['ליברפול','liverpool'],inter:['אינטר מילאנו','אינטר','inter milan'],napoli:['napoli fc'],premier:['פרמייר ליג','ליגה האנגלית','premier league'],
   euro:['יורוליג','פיינל פור','euroleague','final four'],f1:['פורמולה 1','פורמולה אחת','פורמולה אחד','פורמולה','גרנד פרי','formula 1','formula one','formule 1','fórmula 1','формула 1','формулу 1','فورمولا 1','grand prix','f1','一级方程式'],monza:['מונזה','monza'],silverstone:['סילברסטון','silverstone'],spa:['ספא פרנקורשאן','spa francorchamps'],
-  ten:['טניס','tennis','tenis','теннис','تنس','网球'],garros:['רולאן גארוס','רולן גארוס','roland garros'],wimbledon:['ווימבלדון','וימבלדון','wimbledon'],usopen:['us open','יו אס אופן']},
+  ten:['טניס','tennis','tenis','теннис','تنس','网球'],montecarlo:['מאסטרס מונטה קרלו','monte carlo masters'],romatennis:['מאסטרס רומא','italian open','internazionali'],garros:['רולאן גארוס','רולן גארוס','roland garros'],wimbledon:['ווימבלדון','וימבלדון','wimbledon'],usopen:['us open','יו אס אופן']},
  m:{u2:['u2','יוטו'],bruno:['ברונו מארס','ברונו מרס','bruno mars'],harry:['הארי סטיילס','harry styles'],oasis:['אואזיס','oasis'],celine:['סלין דיון','celine dion','céline dion'],gracie:['גרייסי אברמס','gracie abrams'],charli:['צארלי xcx','charli xcx'],straykids:['סטריי קידס','stray kids']},
  f:{tomorrowland:['טומורולנד','טומורואולנד','tomorrowland'],ultra:['אולטרה מיאמי','אולטרה אירופה','ultra music festival','ultra europe','ultra miami'],coachella:['קואצלה','coachella'],oktoberfest:['אוקטוברפסט','oktoberfest','октоберфест'],sziget:['סיגט','sziget'],primavera:['פרימוורה','primavera sound'],sonar:['סונאר','sónar','sonar'],exitfest:['פסטיבל אקזיט','exit festival'],edc:['edc'],ade:['amsterdam dance event'],kingsday:['יום המלך','kings day'],songkran:['סונגקראן','סונקראן','songkran'],carnival:['קרנבל','carnival','carnaval','карнавал'],nottinghill:['נוטינג היל','notting hill'],awakenings:['אוויקנינגס','awakenings'],mysteryland:['מיסטרילנד','mysteryland'],timewarp:['טיים וורפ','time warp'],roskilde:['רוסקילדה','roskilde'],montreux:['מונטרה','montreux'],madcool:['מאד קול','mad cool'],nosalive:['נוס אלייב','nos alive'],werchter:['rock werchter','werchter'],kappa:['kappa futur','קאפה פיוצר'],techno:['טכנו','techno','техно'],asot:['a state of trance','asot','סטייט אוף טראנס'],luminosity:['לומינוסיטי','luminosity'],boomfest:['בום פסטיבל','פסטיבל בום','boom festival'],ozora:['אוזורה','ozora'],indianspirit:['אינדיאן ספיריט','indian spirit'],psy:['פסיטראנס','psytrance','psy trance','goa trance'],trance:['טראנס','trance','транс','ترانس']}
 };
 // הסבר ייחודי לאירוע [עברית, אנגלית]. בשאר השפות מוצג ההסבר הכללי של הקטגוריה
 var EVNOTE={
+'NCE-2027-04-10-ten':['חצי הגמר בשבת והגמר ביום ראשון, על חימר מול הים. ישנים בניס, במרחק נסיעה קצרה.','Semi-finals on Saturday and the final on Sunday, on clay above the sea. Stay in Nice, a short ride away.'],
+'ROM-2027-05-15-ten':['הטורניר הגדול האחרון על חימר לפני רולאן גארוס, בפורו איטליקו, בין פסלי שיש ועצי אורן.','The last big clay event before Roland-Garros, at the Foro Italico among marble statues and pines.'],
+'NCE-2027-04-03-ten':['טניס על חימר מול הים, בתחילת אפריל. ישנים בניס, וממשיכים ברכבת עד תחנה ליד המועדון.','Clay-court tennis above the sea in early April. Stay in Nice and take the train to a stop near the club.'],
 'AMS-2027-02-26-trance':['הפסטיבל של ארמין ואן ביורן: שני לילות בתוך אולם ענק, אז מזג האוויר של פברואר לא משנה.','Armin van Buuren’s festival: two indoor nights in a huge arena, so February weather doesn’t matter.'],
 'LAX-2027-06-11-trance':['בפעם הראשונה A State of Trance מגיע ללוס אנג׳לס כפסטיבל של יומיים.','The first time A State of Trance comes to Los Angeles as a two-day festival.'],
 'AMS-2027-06-24-trance':['טראנס על החוף, חצי שעה מאמסטרדם. ב־2027 הפסטיבל חוגג 20 שנה, עם אירועים נוספים כבר מ־21/06.','Trance on the beach, half an hour from Amsterdam. 2027 is the 20th anniversary, with extra events from 21 June.'],
