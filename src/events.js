@@ -1,11 +1,11 @@
 // אירועים לטיסה: ספורט (s), הופעות (m), פסטיבלים ומסיבות (f).
-// כל תאריך נבדק מול האתר הרשמי או מול שני מקורות לפחות. נבדק לאחרונה: 29.12.2026
+// כל תאריך נבדק מול האתר הרשמי או מול שני מקורות לפחות. נבדק לאחרונה: 30.12.2026
 // [סוג, קטגוריה, יעד, תאריכים (כמה מופעים) או [התחלה,'~',סיום], שם בעברית, שם באנגלית, מקום, זמן נסיעה מהשדה, קישור רשמי ('' = חיפוש כרטיסים בגוגל), מילות זיהוי, דגלים]
 // דגלים: t = היום המדויק עוד עשוי לזוז · x = הכרטיסים הרשמיים אזלו
 var _B='https://www.nba.com/blazers/schedule',_C='https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase-fixtures-a/',_F='https://www.formula1.com/en/racing/2027';
 var _BM='https://www.brunomars.com/tour',_U2='https://www.u2.com/tours',_HS='https://www.hstyles.co.uk/tour',_OA='https://oasisinet.com/',_GA='https://shop.gracieabrams.com/pages/tour',_CX='https://www.charlixcx.com/tour';
 // תאריך העדכון האחרון של הרשימה. מוצג בעמודי האירועים
-var EVUPD='29.12.2026';
+var EVUPD='30.12.2026';
 var EVRAW=[
 // NBA – דני אבדיה (פורטלנד). המשחקים בניו יורק העונה (21.11, 21.12) כבר שוחקו
 ['s','nba','MIA',['2027-01-19'],'דני אבדיה במיאמי: פורטלנד נגד מיאמי היט','Deni Avdija: Portland at Miami Heat','Kaseya Center','0:20',_B,'avdija blazers'],
@@ -64,7 +64,7 @@ var EVRAW=[
 ['s','ten','NYC',['2027-08-29','~','2027-09-04'],'אליפות ארה״ב הפתוחה: השבוע הראשון','US Open tennis: first week','Billie Jean King National Tennis Center','0:20','https://www.usopen.org/','usopen'],
 ['s','ten','NYC',['2027-09-11','~','2027-09-12'],'אליפות ארה״ב הפתוחה: סוף שבוע הגמר','US Open tennis: finals weekend','Billie Jean King National Tennis Center','0:20','https://www.usopen.org/','usopen'],
 // ---- הופעות
-['m','charli','DUB',['2027-02-13'],'Charli XCX','Charli XCX','3Arena','0:20',_CX,'charli'],
+['m','charli','DUB',['2027-02-13'],'Charli XCX','Charli XCX','3Arena','0:20',_CX,'charli','x'],
 ['m','charli','AMS',['2027-02-22'],'Charli XCX','Charli XCX','Ziggo Dome','0:20',_CX,'charli'],
 ['m','charli','PAR',['2027-02-24'],'Charli XCX','Charli XCX','Accor Arena','0:40',_CX,'charli'],
 ['m','gracie','PAR',['2027-04-08','2027-04-09','2027-04-12'],'גרייסי אברמס','Gracie Abrams','Accor Arena','0:40',_GA,'gracie'],
@@ -84,6 +84,10 @@ var EVRAW=[
 ['m','u2','BER',['2027-06-30','2027-07-01'],'U2','U2','Olympiastadion','0:45',_U2,'u2'],
 ['m','u2','MIL',['2027-07-05','2027-07-06','2027-07-09'],'U2','U2','San Siro','0:45',_U2,'u2'],
 ['m','celine','PAR',['2027-05-08','2027-05-12','2027-05-14','2027-05-15','2027-05-19','2027-05-21','2027-05-22','2027-05-26','2027-05-28','2027-05-29'],'סלין דיון','Céline Dion','Plenitude Arena','0:45','https://www.celinedion.com/','celine'],
+['m','bonjovi','AMS',['2027-06-01'],'בון ג׳ובי','Bon Jovi','Goffertpark, Nijmegen','1:30','https://www.bonjovi.com/live.php','bonjovi'],
+['m','bonjovi','VIE',['2027-06-11'],'בון ג׳ובי','Bon Jovi','Ernst-Happel-Stadion','0:25','https://www.bonjovi.com/live.php','bonjovi'],
+['m','bonjovi','MUC',['2027-06-16'],'בון ג׳ובי','Bon Jovi','Allianz Arena','0:25','https://www.bonjovi.com/live.php','bonjovi'],
+['m','bonjovi','LON',['2027-06-24'],'בון ג׳ובי','Bon Jovi','Hyde Park, London','0:35','https://www.bonjovi.com/live.php','bonjovi'],
 ['m','bruno','DUB',['2027-06-23','2027-06-25'],'ברונו מארס','Bruno Mars','Aviva Stadium','0:25',_BM,'bruno'],
 ['m','bruno','EDI',['2027-06-29'],'ברונו מארס','Bruno Mars','Murrayfield Stadium','0:20',_BM,'bruno'],
 ['m','bruno','MUC',['2027-07-11','2027-07-13','2027-07-14'],'ברונו מארס','Bruno Mars','Allianz Arena','0:25',_BM,'bruno'],
@@ -156,7 +160,7 @@ var EVKEYS={
   clasico:['קלאסיקו','אל קלאסיקו','el clasico','clásico','clasico'],real:['ריאל מדריד','real madrid'],barca:['בארסה','barca','barça','fc barcelona'],atletico:['אתלטיקו מדריד','אתלטיקו'],psg:['פסז','פריז סן זרמן','psg'],bayern:['באיירן מינכן','באיירן','bayern'],arsenal:['ארסנל','arsenal'],tottenham:['טוטנהאם','tottenham'],liverpool:['ליברפול','liverpool'],inter:['אינטר מילאנו','אינטר','inter milan'],napoli:['napoli fc'],premier:['פרמייר ליג','ליגה האנגלית','premier league'],
   euro:['יורוליג','פיינל פור','euroleague','final four'],f1:['פורמולה 1','פורמולה אחת','פורמולה אחד','פורמולה','גרנד פרי','formula 1','formula one','formule 1','fórmula 1','формула 1','формулу 1','فورمولا 1','grand prix','f1','一级方程式'],monza:['מונזה','monza'],silverstone:['סילברסטון','silverstone'],spa:['ספא פרנקורשאן','spa francorchamps'],
   ten:['טניס','tennis','tenis','теннис','تنس','网球'],montecarlo:['מאסטרס מונטה קרלו','monte carlo masters'],romatennis:['מאסטרס רומא','italian open','internazionali'],garros:['רולאן גארוס','רולן גארוס','roland garros'],wimbledon:['ווימבלדון','וימבלדון','wimbledon'],usopen:['us open','יו אס אופן']},
- m:{u2:['u2','יוטו'],bruno:['ברונו מארס','ברונו מרס','bruno mars'],harry:['הארי סטיילס','harry styles'],oasis:['אואזיס','oasis'],celine:['סלין דיון','celine dion','céline dion'],gracie:['גרייסי אברמס','gracie abrams'],charli:['צארלי xcx','charli xcx'],straykids:['סטריי קידס','stray kids']},
+ m:{u2:['u2','יוטו'],bruno:['ברונו מארס','ברונו מרס','bruno mars'],harry:['הארי סטיילס','harry styles'],oasis:['אואזיס','oasis'],celine:['סלין דיון','celine dion','céline dion'],gracie:['גרייסי אברמס','gracie abrams'],charli:['צארלי xcx','charli xcx'],bonjovi:['בון גובי','בון ג׳ובי','bon jovi'],straykids:['סטריי קידס','stray kids']},
  f:{tomorrowland:['טומורולנד','טומורואולנד','tomorrowland'],ultra:['אולטרה מיאמי','אולטרה אירופה','ultra music festival','ultra europe','ultra miami'],coachella:['קואצלה','coachella'],oktoberfest:['אוקטוברפסט','oktoberfest','октоберфест'],sziget:['סיגט','sziget'],primavera:['פרימוורה','primavera sound'],sonar:['סונאר','sónar','sonar'],exitfest:['פסטיבל אקזיט','exit festival'],edc:['edc'],ade:['amsterdam dance event'],kingsday:['יום המלך','kings day'],songkran:['סונגקראן','סונקראן','songkran'],carnival:['קרנבל','carnival','carnaval','карнавал'],nottinghill:['נוטינג היל','notting hill'],awakenings:['אוויקנינגס','awakenings'],mysteryland:['מיסטרילנד','mysteryland'],timewarp:['טיים וורפ','time warp'],roskilde:['רוסקילדה','roskilde'],montreux:['מונטרה','montreux'],madcool:['מאד קול','mad cool'],nosalive:['נוס אלייב','nos alive'],werchter:['rock werchter','werchter'],kappa:['kappa futur','קאפה פיוצר'],techno:['טכנו','techno','техно'],asot:['a state of trance','asot','סטייט אוף טראנס'],luminosity:['לומינוסיטי','luminosity'],boomfest:['בום פסטיבל','פסטיבל בום','boom festival'],ozora:['אוזורה','ozora'],indianspirit:['אינדיאן ספיריט','indian spirit'],psy:['פסיטראנס','psytrance','psy trance','goa trance'],trance:['טראנס','trance','транс','ترانس']}
 };
 // הסבר ייחודי לאירוע [עברית, אנגלית]. בשאר השפות מוצג ההסבר הכללי של הקטגוריה
@@ -187,7 +191,7 @@ var EVNOTE={
 'LAS-2027-05-21-edm':['סוף השבוע השני של EDC: מסיבת לילה עד הזריחה על מסלול המירוצים.','EDC’s second weekend: all-night parties until sunrise at the speedway.'],
 'BCN-2027-06-03-pop':['פסטיבל עירוני ליד הים: ביום חוף, בלילה הופעות. לא צריך אוהל.','A city festival by the sea: beach by day, shows by night, no tent needed.'],
 'BCN-2027-06-17-techno':['מוזיקה אלקטרונית ויצירה דיגיטלית, ביום ובלילה, בתוך העיר.','Electronic music and digital creativity, by day and by night, in the city.'],
-'CPH-2027-06-26-pop':['מהפסטיבלים הוותיקים באירופה, שבוע שלם עם מחנה אוהלים ענק.','One of Europe’s oldest festivals: a full week with a huge campsite.'],
+'CPH-2027-06-26-pop':['פסטיבל בלי מטרות רווח מאז 1971: הרווחים נתרמים. שמונה ימים, והקמפינג הרגיל כלול בכרטיס המלא. הכרטיסים היומיים ליום רביעי 30/06 אזלו.','A non-profit festival since 1971 that donates its profits. Eight days, with regular camping included in the full ticket. Day tickets for Wednesday 30 June are sold out.'],
 'BRU-2027-07-01-pop':['פסטיבל הרוק הגדול של בלגיה, חצי שעה מבריסל.','Belgium’s big rock festival, half an hour from Brussels.'],
 'BEG-2027-07-01-edm':['מסיבות עד הבוקר בתוך מבצר מעל הדנובה. היום הראשון, 01/07, מיועד לסטודנטים מסרביה, והכרטיסים לשאר הימים עוד לא במכירה.','Parties until morning inside a fortress over the Danube. 1 July is reserved for students from Serbia; tickets for the other days are not on sale yet.'],
 'TRN-2027-07-02-techno':['במות בין שרידי מפעל ישן בפארק דורה, בתוך טורינו.','Stages among the remains of an old steelworks in Parco Dora, in the city.'],

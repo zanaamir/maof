@@ -50,5 +50,23 @@
 "demo",
 "end"
 ]
+},
+{
+"date": "2026-12-30",
+"slug": "roskilde-gives-it-all-away",
+"title": "הפסטיבל שתורם את כל הרווחים",
+"events": [
+"CPH-2027-06-26-pop"
+],
+"hook": "party",
+"types": [
+"hook",
+"big",
+"facts",
+"demo",
+"demo",
+"demo",
+"end"
+]
 }
 ]
