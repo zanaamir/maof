@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-g9WrntuWWmVNKSY1T+PnGZ9oXGmWjnv4uv6L0ZDBuik=' 'sha256-BllhvNUiqAY3dyEVEhHqMzLKrNAYTOl7BzjV9DDTPv4=' 'sha256-FJmv2/FapJusDwQMb7DfC0E9iS1iTQtzPKfui4y/NFY='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://flyvo-count.flyvo-app.workers.dev; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-g9WrntuWWmVNKSY1T+PnGZ9oXGmWjnv4uv6L0ZDBuik=' 'sha256-5LpOyX32KcKIUWLuXu0invhn8S7bZgvrQK27g8sneM0=' 'sha256-FJmv2/FapJusDwQMb7DfC0E9iS1iTQtzPKfui4y/NFY='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://flyvo-count.flyvo-app.workers.dev; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>השוואת טיסות ב־Skyscanner, Google ו־KAYAK בחיפוש אחד | Flyvo</title>
@@ -479,13 +479,13 @@ MNL:[['views','villas'],['beach','luxury']],RIO:[['iconic','beach'],['luxury','v
 if(typeof module!=='undefined')module.exports={CITY:CITY,ORIGINS:ORIGINS,CLIM:CLIM,SKITAG:SKITAG,HOTTAG:HOTTAG};
 
 // אירועים לטיסה: ספורט (s), הופעות (m), פסטיבלים ומסיבות (f).
-// כל תאריך נבדק מול האתר הרשמי או מול שני מקורות לפחות. נבדק לאחרונה: 30.12.2026
+// כל תאריך נבדק מול האתר הרשמי או מול שני מקורות לפחות. נבדק לאחרונה: 31.12.2026
 // [סוג, קטגוריה, יעד, תאריכים (כמה מופעים) או [התחלה,'~',סיום], שם בעברית, שם באנגלית, מקום, זמן נסיעה מהשדה, קישור רשמי ('' = חיפוש כרטיסים בגוגל), מילות זיהוי, דגלים]
 // דגלים: t = היום המדויק עוד עשוי לזוז · x = הכרטיסים הרשמיים אזלו
 var _B='https://www.nba.com/blazers/schedule',_C='https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase-fixtures-a/',_F='https://www.formula1.com/en/racing/2027';
 var _BM='https://www.brunomars.com/tour',_U2='https://www.u2.com/tours',_HS='https://www.hstyles.co.uk/tour',_OA='https://oasisinet.com/',_GA='https://shop.gracieabrams.com/pages/tour',_CX='https://www.charlixcx.com/tour';
 // תאריך העדכון האחרון של הרשימה. מוצג בעמודי האירועים
-var EVUPD='30.12.2026';
+var EVUPD='31.12.2026';
 var EVRAW=[
 // NBA – דני אבדיה (פורטלנד). המשחקים בניו יורק העונה (21.11, 21.12) כבר שוחקו
 ['s','nba','MIA',['2027-01-19'],'דני אבדיה במיאמי: פורטלנד נגד מיאמי היט','Deni Avdija: Portland at Miami Heat','Kaseya Center','0:20',_B,'avdija blazers'],
@@ -615,6 +615,7 @@ var EVRAW=[
 ['f','edm','LAS',['2027-05-21','~','2027-05-23'],'EDC לאס וגאס, סוף שבוע 2','EDC Las Vegas, weekend 2','Las Vegas Motor Speedway','0:30','https://lasvegas.edc.com/','edc'],
 ['f','pop','BCN',['2027-06-03','~','2027-06-05'],'פרימוורה סאונד','Primavera Sound','Parc del Fòrum','0:30','https://www.primaverasound.com/en/barcelona','primavera'],
 ['f','techno','BCN',['2027-06-17','~','2027-06-19'],'סונאר ברצלונה','Sónar Barcelona','Fira Gran Via','0:15','https://sonar.es/en','sonar'],
+['f','edm','AMS',['2027-06-24','~','2027-06-27'],'דפקון 1','Defqon.1 Weekend Festival','Walibi Holland, Biddinghuizen','1:00','https://www.defqon1.com/tickets','defqon'],
 ['f','pop','CPH',['2027-06-26','~','2027-07-03'],'רוסקילדה','Roskilde Festival','Roskilde Festival','0:35','https://www.roskilde-festival.dk/en','roskilde'],
 ['f','pop','BRU',['2027-07-01','~','2027-07-04'],'רוק ורכטר','Rock Werchter','Festivalpark Werchter','0:30','https://www.rockwerchter.be/en/','werchter'],
 ['f','edm','BEG',['2027-07-01','~','2027-07-04'],'אקזיט: החזרה הביתה','EXIT Festival: Homecoming','Petrovaradin Fortress, Novi Sad','1:00','https://www.exitfest.org/en','exitfest'],
@@ -626,7 +627,9 @@ var EVRAW=[
 ['f','techno','AMS',['2027-07-09','~','2027-07-11'],'אוויקנינגס','Awakenings Festival','Hilvarenbeek','1:25','https://www.awakenings.com/en/','awakenings'],
 ['f','edm','BRU',['2027-07-16','~','2027-07-18'],'טומורולנד, סוף שבוע 1','Tomorrowland, weekend 1','De Schorre, Boom','0:35','https://belgium.tomorrowland.com/en/welcome/','tomorrowland'],
 ['f','edm','BRU',['2027-07-23','~','2027-07-25'],'טומורולנד, סוף שבוע 2','Tomorrowland, weekend 2','De Schorre, Boom','0:35','https://belgium.tomorrowland.com/en/welcome/','tomorrowland'],
+['f','techno','AMS',['2027-07-30','~','2027-08-01'],'דקמנטל','Dekmantel Festival','Amsterdamse Bos','0:20','https://dekmantelfestival.com/','dekmantel'],
 ['f','pop','BUD',['2027-08-10','~','2027-08-14'],'סיגט','Sziget Festival','Óbuda Island','0:45','https://szigetfestival.com/en/','sziget'],
+['f','techno','ZRH',['2027-08-14'],'סטריט פרייד ציריך','Street Parade Zurich','Lake Zurich, Utoquai','0:25','https://www.streetparade.com/en/infos','streetparade'],
 ['f','edm','AMS',['2027-08-27','~','2027-08-29'],'מיסטרילנד','Mysteryland','Haarlemmermeer','0:15','https://www.mysteryland.nl/','mysteryland'],
 ['f','street','LON',['2027-08-29','~','2027-08-30'],'קרנבל נוטינג היל','Notting Hill Carnival','Notting Hill','0:35','https://nhcarnival.org/','nottinghill carnival'],
 ['f','street','MUC',['2027-09-18','~','2027-10-03'],'אוקטוברפסט','Oktoberfest','Theresienwiese','0:40','https://www.oktoberfest.de/en','oktoberfest'],
@@ -641,7 +644,7 @@ var EVKEYS={
   euro:['יורוליג','פיינל פור','euroleague','final four'],f1:['פורמולה 1','פורמולה אחת','פורמולה אחד','פורמולה','גרנד פרי','formula 1','formula one','formule 1','fórmula 1','формула 1','формулу 1','فورمولا 1','grand prix','f1','一级方程式'],monza:['מונזה','monza'],silverstone:['סילברסטון','silverstone'],spa:['ספא פרנקורשאן','spa francorchamps'],
   ten:['טניס','tennis','tenis','теннис','تنس','网球'],montecarlo:['מאסטרס מונטה קרלו','monte carlo masters'],romatennis:['מאסטרס רומא','italian open','internazionali'],garros:['רולאן גארוס','רולן גארוס','roland garros'],wimbledon:['ווימבלדון','וימבלדון','wimbledon'],usopen:['us open','יו אס אופן']},
  m:{u2:['u2','יוטו'],bruno:['ברונו מארס','ברונו מרס','bruno mars'],harry:['הארי סטיילס','harry styles'],oasis:['אואזיס','oasis'],celine:['סלין דיון','celine dion','céline dion'],gracie:['גרייסי אברמס','gracie abrams'],charli:['צארלי xcx','charli xcx'],bonjovi:['בון גובי','בון ג׳ובי','bon jovi'],straykids:['סטריי קידס','stray kids']},
- f:{tomorrowland:['טומורולנד','טומורואולנד','tomorrowland'],ultra:['אולטרה מיאמי','אולטרה אירופה','ultra music festival','ultra europe','ultra miami'],coachella:['קואצלה','coachella'],oktoberfest:['אוקטוברפסט','oktoberfest','октоберфест'],sziget:['סיגט','sziget'],primavera:['פרימוורה','primavera sound'],sonar:['סונאר','sónar','sonar'],exitfest:['פסטיבל אקזיט','exit festival'],edc:['edc'],ade:['amsterdam dance event'],kingsday:['יום המלך','kings day'],songkran:['סונגקראן','סונקראן','songkran'],carnival:['קרנבל','carnival','carnaval','карнавал'],nottinghill:['נוטינג היל','notting hill'],awakenings:['אוויקנינגס','awakenings'],mysteryland:['מיסטרילנד','mysteryland'],timewarp:['טיים וורפ','time warp'],roskilde:['רוסקילדה','roskilde'],montreux:['מונטרה','montreux'],madcool:['מאד קול','mad cool'],nosalive:['נוס אלייב','nos alive'],werchter:['rock werchter','werchter'],kappa:['kappa futur','קאפה פיוצר'],techno:['טכנו','techno','техно'],asot:['a state of trance','asot','סטייט אוף טראנס'],luminosity:['לומינוסיטי','luminosity'],boomfest:['בום פסטיבל','פסטיבל בום','boom festival'],ozora:['אוזורה','ozora'],indianspirit:['אינדיאן ספיריט','indian spirit'],psy:['פסיטראנס','psytrance','psy trance','goa trance'],trance:['טראנס','trance','транс','ترانس']}
+ f:{tomorrowland:['טומורולנד','טומורואולנד','tomorrowland'],ultra:['אולטרה מיאמי','אולטרה אירופה','ultra music festival','ultra europe','ultra miami'],coachella:['קואצלה','coachella'],oktoberfest:['אוקטוברפסט','oktoberfest','октоберфест'],sziget:['סיגט','sziget'],primavera:['פרימוורה','primavera sound'],sonar:['סונאר','sónar','sonar'],exitfest:['פסטיבל אקזיט','exit festival'],edc:['edc'],ade:['amsterdam dance event'],kingsday:['יום המלך','kings day'],songkran:['סונגקראן','סונקראן','songkran'],carnival:['קרנבל','carnival','carnaval','карнавал'],nottinghill:['נוטינג היל','notting hill'],awakenings:['אוויקנינגס','awakenings'],mysteryland:['מיסטרילנד','mysteryland'],timewarp:['טיים וורפ','time warp'],roskilde:['רוסקילדה','roskilde'],montreux:['מונטרה','montreux'],madcool:['מאד קול','mad cool'],nosalive:['נוס אלייב','nos alive'],werchter:['rock werchter','werchter'],defqon:['דפקון','defqon'],dekmantel:['דקמנטל','dekmantel'],streetparade:['סטריט פרייד','street parade'],kappa:['kappa futur','קאפה פיוצר'],techno:['טכנו','techno','техно'],asot:['a state of trance','asot','סטייט אוף טראנס'],luminosity:['לומינוסיטי','luminosity'],boomfest:['בום פסטיבל','פסטיבל בום','boom festival'],ozora:['אוזורה','ozora'],indianspirit:['אינדיאן ספיריט','indian spirit'],psy:['פסיטראנס','psytrance','psy trance','goa trance'],trance:['טראנס','trance','транс','ترانس']}
 };
 // הסבר ייחודי לאירוע [עברית, אנגלית]. בשאר השפות מוצג ההסבר הכללי של הקטגוריה
 var EVNOTE={
@@ -682,6 +685,9 @@ var EVNOTE={
 'AMS-2027-07-09-techno':['אחד משמות הטכנו הגדולים באירופה, בפסטיבל פתוח בטבע.','One of Europe’s biggest techno names, outdoors in nature.'],
 'BRU-2027-07-16-edm':['אחד הפסטיבלים המפורסמים בעולם, עם במות מהאגדות. נרשמים מראש באתר עד 12/02/2027, והמכירה הכללית נפתחת ב־13/02.','One of the world’s most famous festivals. Pre-register on the site by 12 February 2027; the general sale opens on 13 February.'],
 'BRU-2027-07-23-edm':['סוף השבוע השני של טומורולנד. הכרטיסים נמכרים מהר מאוד, אז כדאי להירשם מראש.','Tomorrowland’s second weekend. Tickets go very fast, so register early.'],
+'ZRH-2027-08-14-techno':['מצעד טכנו ענק לאורך אגם ציריך, מ־13:00 עד חצות. הכניסה חופשית, בלי כרטיס.','A giant techno parade along Lake Zurich, from 1 pm to midnight. Free entry, no ticket needed.'],
+'AMS-2027-07-30-techno':['טכנו והאוס בתוך יער בקצה אמסטרדם. ב־2027 יש גם מופעי בוקר מ־11:00, כלולים בכל כרטיס סוף שבוע. כרטיסי סוף השבוע כבר במכירה.','Techno and house in a forest on the edge of Amsterdam. In 2027 there are also morning shows from 11 am, included in every weekend ticket. Weekend tickets are on sale.'],
+'AMS-2027-06-24-edm':['סוף שבוע של הארדסטייל בהולנד. מהדורת 2026 בוטלה בגלל החום, ומי שקנה כרטיס יכול להעביר אותו ל־2027, אז הכרטיסים עשויים להיגמר מהר.','A hardstyle weekend in the Netherlands. The 2026 edition was cancelled because of the heat and its ticket holders can move to 2027, so tickets may go fast.'],
 'BUD-2027-08-10-pop':['חמישה ימים על אי בדנובה, בתוך בודפשט. אפשר לישון במלון בעיר.','Five days on a Danube island inside Budapest. You can stay in a city hotel.'],
 'AMS-2027-08-27-edm':['פסטיבל אלקטרוני ותיק ממש ליד שדה התעופה סכיפהול.','A long-running electronic festival right by Schiphol airport.'],
 'LON-2027-08-29-street':['קרנבל קריבי ברחובות לונדון, עם תהלוכות ומערכות סאונד. הכניסה חופשית.','A Caribbean street carnival in London with parades and sound systems. Free entry.'],
@@ -698,7 +704,7 @@ var EVNOTE={
 if(typeof module!=='undefined'&&module.exports)module.exports={EVUPD:EVUPD,EVRAW:EVRAW,EVKEYS:EVKEYS,EVNOTE:EVNOTE};
 
 // מירוצי ריצה בחו״ל. אותו מבנה רעיוני כמו events.js, עם פרטי הרשמה.
-// מקורות: האתר הרשמי של המירוץ, לוח AIMS (ההתאחדות הבינלאומית של המרתונים), SuperHalfs ו־UTMB World Series. נבדק: 30.12.2026
+// מקורות: האתר הרשמי של המירוץ, לוח AIMS (ההתאחדות הבינלאומית של המרתונים), SuperHalfs ו־UTMB World Series. נבדק: 31.12.2026
 // שדות: c=יעד, d=[התחלה, סיום], cat=mar|half|trail|r10 (המרחק הראשי), he/en, v=מקום, dr=זמן מהשדה, u=אתר רשמי ('' = חיפוש הרשמה בגוגל),
 //  km=מרחקים בק״מ, fee=[מ, עד] בדולרים (ערך אחד = "החל מ"), est: 's' = לפי מירוצים דומים, 'y' = לפי מחירי 2026, '' = מחיר 2027 שפורסם
 //  st=[מצב, תאריך, תאריך]: o פתוח (עד תאריך) · f ייפתח בתאריך · b הגרלה (מתאריך, עד תאריך) · r ההרשמה הרגילה נסגרה · c לבדוק באתר הרשמי
@@ -735,11 +741,11 @@ var RUNS=[
 {c:'EDI',d:['2027-05-29','2027-05-30'],cat:'mar',he:'פסטיבל המרתון של אדינבורו',en:'Edinburgh Marathon Festival',v:'Potterrow, Edinburgh',dr:'0:30',u:'',km:[42.2,21.1,10,5],fee:[110],est:'',st:['o'],at:'2026-12-28',n:['סוף שבוע שלם של מירוצים, מהעיר העתיקה ועד החוף.','A whole weekend of races, from the old town out to the coast.']},
 {c:'SZG',d:['2027-06-05'],cat:'trail',he:'מוצרט 100, ריצת שטח',en:'mozart 100 Trail',v:'Salzburg',dr:'0:20',u:'https://mozart.utmb.world/registration',km:[12,28,44,84,119],fee:[103,501],est:'',st:['o'],at:'2026-12-30',n:['ריצת שטח בין אגמים והרים, עם זינוק בלב זלצבורג. מקצה המרתון כבר אזל.','Trail running between lakes and mountains around Salzburg.']},
 {c:'MUC',d:['2027-06-17','2027-06-20'],cat:'trail',he:'צוגשפיצה, ריצת שטח',en:'Zugspitz Ultra Trail',v:'Garmisch-Partenkirchen',dr:'1:30',u:'https://utmb.world/open-registrations',km:[],fee:[50,240],est:'s',st:['o'],at:'2026-12-28',n:['ריצת שטח סביב ההר הגבוה בגרמניה, במגוון מרחקים.','Trail running around Germany’s highest mountain, in several distances.']},
-{c:'INN',d:['2027-07-02','2027-07-03'],cat:'trail',he:'שטובאי, ריצת שטח',en:'Stubai Ultra Trail',v:'Stubai Valley',dr:'0:35',u:'https://utmb.world/utmb-world-series-events',km:[],fee:[45,200],est:'s',st:['c'],at:'2026-12-28',n:['ריצה באלפים האוסטריים, מהעמק אל הקרחון.','A run in the Austrian Alps, from the valley up to the glacier.']},
-{c:'GVA',d:['2027-08-22','2027-08-28'],cat:'trail',he:'UTMB, סביב המון בלאן',en:'UTMB Mont-Blanc',v:'Chamonix',dr:'1:15',u:'https://montblanc.utmb.world/',km:[50,100,170],fee:[150,480],est:'s',st:['c'],at:'2026-12-28',n:['שבוע ריצות השטח המפורסם בעולם. צריך לצבור נקודות מראש, אבל כיף לבוא גם רק לעודד.','The world’s most famous trail week. You need to qualify, but it is also great to come and cheer.']},
-{c:'BUD',d:['2027-09-05'],cat:'half',he:'חצי מרתון בודפשט',en:'Budapest Half Marathon',v:'Budapest',dr:'0:40',u:'',km:[21.1],fee:[40,75],est:'s',st:['c'],at:'2026-12-28',n:['ריצה על גדות הדנובה, ואחריה מרחצאות חמים.','A run along the Danube, with thermal baths afterwards.']},
+{c:'INN',d:['2027-07-02','2027-07-03'],cat:'trail',he:'שטובאי, ריצת שטח',en:'Stubai Ultra Trail',v:'Stubai Valley',dr:'0:35',u:'https://stubai.utmb.world',km:[100,57,31,23,14],fee:[45,200],est:'s',st:['c'],at:'2026-12-31',n:['ריצה באלפים האוסטריים, מהעמק אל הקרחון.','A run in the Austrian Alps, from the valley up to the glacier.']},
+{c:'GVA',d:['2027-08-22','2027-08-28'],cat:'trail',he:'UTMB, סביב המון בלאן',en:'UTMB Mont-Blanc',v:'Chamonix',dr:'1:15',u:'https://montblanc.utmb.world/',km:[50,100,170],fee:[150,480],est:'s',st:['b','2027-01-19','2027-01-28'],at:'2026-12-31',n:['שבוע ריצות השטח המפורסם בעולם. צריך לצבור נקודות מראש, אבל כיף לבוא גם רק לעודד.','The world’s most famous trail week. You need to qualify, but it is also great to come and cheer.']},
+{c:'BUD',d:['2027-09-05'],cat:'half',he:'חצי מרתון בודפשט',en:'Budapest Half Marathon',v:'Budapest',dr:'0:40',u:'https://halfmarathon.runinbudapest.com/',km:[21.1,10],fee:[40,75],est:'s',st:['c'],at:'2026-12-31',n:['ריצה על גדות הדנובה, ואחריה מרחצאות חמים.','A run along the Danube, with thermal baths afterwards.']},
 {c:'VNO',d:['2027-09-12'],cat:'half',he:'מרתון וילנה',en:'Vilnius Marathon',v:'Vilnius Old Town',dr:'0:15',u:'',km:[42.2,21.1,10,5],fee:[25,75],est:'s',st:['o'],at:'2026-12-28',n:['עיר עתיקה וירוקה, רבע שעה מהשדה, עם מרחקים מ־5 ק״מ.','A green old town 15 minutes from the airport, with distances from 5K.']},
-{c:'OPO',d:['2027-09-19'],cat:'half',he:'חצי מרתון פורטו',en:'Porto Half Marathon',v:'Douro Riverside',dr:'0:25',u:'',km:[21.1],fee:[20,45],est:'s',st:['c'],at:'2026-12-28',n:['ריצה לאורך נהר הדואורו, מתחת לגשרים של פורטו.','A run along the Douro, under Porto’s bridges.']},
+{c:'OPO',d:['2027-09-19'],cat:'half',he:'חצי מרתון פורטו',en:'Porto Half Marathon',v:'Douro Riverside',dr:'0:25',u:'https://www.meiamaratonadoporto.com/',km:[21.1],fee:[47,70],est:'',st:['o'],at:'2026-12-31',n:['ריצה לאורך נהר הדואורו, מתחת לגשרים של פורטו.','A run along the Douro, under Porto’s bridges.']},
 {c:'WAW',d:['2027-09-26'],cat:'mar',he:'מרתון ורשה',en:'Warsaw Marathon',v:'Warsaw',dr:'0:25',u:'',km:[42.2],fee:[35,75],est:'s',st:['o','2027-09-25'],at:'2026-12-28',n:['מרתון סתווי בעיר נוחה וזולה יחסית.','An autumn marathon in an easy, fairly affordable city.']},
 {c:'BER',d:['2027-09-26'],cat:'mar',he:'מרתון ברלין',en:'Berlin Marathon',v:'Brandenburg Gate',dr:'0:35',u:'',km:[42.2],fee:[250],est:'',st:['r'],at:'2026-12-28',n:['אחד המסלולים המהירים בעולם, עם סיום מתחת לשער ברנדנבורג.','One of the world’s fastest courses, finishing by the Brandenburg Gate.']},
 {c:'BUD',d:['2027-10-09','2027-10-10'],cat:'mar',he:'מרתון בודפשט',en:'Budapest Marathon',v:'Budapest',dr:'0:40',u:'',km:[42.2],fee:[45,110],est:'s',st:['o'],at:'2026-12-28',n:['סוף שבוע של ריצה על הגשרים ולאורך הדנובה.','A running weekend over the bridges and along the Danube.']},
@@ -762,7 +768,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports={RUNS:RUNS,RUNKEYS
 // https://www.kayak.com/flight-routes/Tel-Aviv-Ben-Gurion-Intl-TLV/London-LON
 var FARES={
 ATH:{a:258,m:{2:169,8:379,9:347},at:'2026-12-24'},
-LON:{a:525,m:{2:326,7:596,8:685},at:'2026-10-25'},
+LON:{a:529,m:{2:356,7:600,8:702},at:'2026-12-29'},
 PAR:{a:499,m:{1:333,6:659,8:680},at:'2026-10-19'},
 ROM:{a:295,m:{2:195,8:401,9:400},at:'2026-10-23'},
 BUD:{a:335,m:{2:196,7:430,8:480},at:'2026-12-23'},
@@ -787,7 +793,11 @@ WAW:{a:368,m:{2:233,8:483,9:494},at:'2026-12-24'},
 LCA:{a:203,m:{1:131,4:228,8:291},at:'2026-10-27'},
 HER:{a:356,m:{2:544,8:427,10:282},at:'2026-10-27'},
 VRN:{a:491,m:{8:608,9:562,10:343},at:'2026-10-26'},
-BOJ:{a:393,m:{6:304},at:'2026-10-20'}
+BOJ:{a:393,m:{6:304},at:'2026-10-20'},
+ZRH:{a:470,m:{7:592,8:631,11:342},at:'2026-10-12'},
+MUC:{a:537,m:{2:417,8:645,9:607},at:'2026-10-25'},
+BRU:{a:419,m:{2:341,6:539,7:661},at:'2026-10-24'},
+FRA:{a:525,m:{1:387,8:674,9:677},at:'2026-10-20'}
 };
 // יעדי לואו־קוסט שעוד אין להם דף נתונים: הערכה שנתית לפי המחיר הזול בפועל מול רומא, אתונה ובודפשט (בדיקה מ־23.12.2026)
 var FAREG={PFO:220,NAP:255,VCE:300,TRN:320,KRK:310,VAR:300,RHO:290};
@@ -1352,7 +1362,7 @@ function eventsFor(q){
 function eventsIn(c,dep,ret,skip){var min=iso(add(today(),2));return EVENTS.filter(function(e){return e.c===c&&e.id!==skip&&!e.sold;}).map(function(e){return {e:e,days:e.days.filter(function(x){return x>=min&&(e.end?x<=ret&&e.end>=dep:x>=dep&&x<=ret);})};}).filter(function(x){return x.days.length;}).map(function(x){x.day=x.days[0];return x;}).sort(function(a,b){return a.day<b.day?-1:1;});}
 // ---- מלון לאירוע: האזור הנכון (לפי מקום האירוע ולא לפי העיר שנוחתים בה) ובתאריכי הטיסה
 // STAY: רק כשהמקום רחוק משדה התעופה. {מזהה אירוע או סוף שם המקום: מה לחפש בבוקינג}
-var STAY={'Zandvoort':'Zandvoort, Netherlands','Nijmegen':'Nijmegen, Netherlands','Rotterdam':'Rotterdam, Netherlands','Mannheim':'Mannheim, Germany','Boom':'Boom, Belgium','Werchter':'Leuven, Belgium','Novi Sad':'Novi Sad, Serbia','Idanha':'Idanha-a-Nova, Portugal','Ozora':'Siofok, Hungary','Eldena':'Ludwigslust, Germany','Roskilde':'Roskilde, Denmark','Montreux':'Montreux, Switzerland','Radda':'Radda in Chianti, Italy','Garmisch':'Garmisch-Partenkirchen, Germany','Chamonix':'Chamonix, France','Stubai':'Neustift im Stubaital, Austria','Limassol':'Limassol, Cyprus','Nicosia':'Nicosia, Cyprus','Paphos':'Paphos, Cyprus','Larnaca':'Larnaca, Cyprus','Chania':'Chania, Greece','Sliema':'Sliema, Malta','Monza':'Monza, Italy','Silverstone':'Northampton, United Kingdom','Spa-Franc':'Spa, Belgium','Zandv':'Zandvoort, Netherlands','Spielberg':'Spielberg, Austria','Indio':'Indio, California','Hoofddorp':'Hoofddorp, Netherlands','Haarlemmermeer':'Hoofddorp, Netherlands','Hilvarenbeek':'Tilburg, Netherlands','Portimão':'Portimao, Portugal','Como':'Como, Italy','Intuit Dome':'Inglewood, California','Athens Riviera':'Paleo Faliro, Greece','Hungaroring':'Budapest','Petrovaradin':'Novi Sad, Serbia','Cascais':'Lisbon'};
+var STAY={'Zandvoort':'Zandvoort, Netherlands','Nijmegen':'Nijmegen, Netherlands','Rotterdam':'Rotterdam, Netherlands','Mannheim':'Mannheim, Germany','Boom':'Boom, Belgium','Werchter':'Leuven, Belgium','Novi Sad':'Novi Sad, Serbia','Idanha':'Idanha-a-Nova, Portugal','Ozora':'Siofok, Hungary','Eldena':'Ludwigslust, Germany','Roskilde':'Roskilde, Denmark','Montreux':'Montreux, Switzerland','Radda':'Radda in Chianti, Italy','Garmisch':'Garmisch-Partenkirchen, Germany','Chamonix':'Chamonix, France','Stubai':'Neustift im Stubaital, Austria','Limassol':'Limassol, Cyprus','Nicosia':'Nicosia, Cyprus','Paphos':'Paphos, Cyprus','Larnaca':'Larnaca, Cyprus','Chania':'Chania, Greece','Sliema':'Sliema, Malta','Monza':'Monza, Italy','Silverstone':'Northampton, United Kingdom','Spa-Franc':'Spa, Belgium','Zandv':'Zandvoort, Netherlands','Spielberg':'Spielberg, Austria','Indio':'Indio, California','Hoofddorp':'Hoofddorp, Netherlands','Haarlemmermeer':'Hoofddorp, Netherlands','Hilvarenbeek':'Tilburg, Netherlands','Biddinghuizen':'Harderwijk, Netherlands','Portimão':'Portimao, Portugal','Como':'Como, Italy','Intuit Dome':'Inglewood, California','Athens Riviera':'Paleo Faliro, Greece','Hungaroring':'Budapest','Petrovaradin':'Novi Sad, Serbia','Cascais':'Lisbon'};
 var CC={US:', USA',GB:', United Kingdom',ES:', Spain',IT:', Italy',FR:', France',DE:', Germany'};
 function stay(e){for(var k in STAY)if(e.v.indexOf(k)>=0)return STAY[k];return DEST[e.c].en+(CC[DEST[e.c].iso]||'');}
 // נוחתים ערב לפני ויוצאים אחרי; אירוע ארוך: לפי תאריכי הטיסה המוצעים

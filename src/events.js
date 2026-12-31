@@ -1,11 +1,11 @@
 // אירועים לטיסה: ספורט (s), הופעות (m), פסטיבלים ומסיבות (f).
-// כל תאריך נבדק מול האתר הרשמי או מול שני מקורות לפחות. נבדק לאחרונה: 30.12.2026
+// כל תאריך נבדק מול האתר הרשמי או מול שני מקורות לפחות. נבדק לאחרונה: 31.12.2026
 // [סוג, קטגוריה, יעד, תאריכים (כמה מופעים) או [התחלה,'~',סיום], שם בעברית, שם באנגלית, מקום, זמן נסיעה מהשדה, קישור רשמי ('' = חיפוש כרטיסים בגוגל), מילות זיהוי, דגלים]
 // דגלים: t = היום המדויק עוד עשוי לזוז · x = הכרטיסים הרשמיים אזלו
 var _B='https://www.nba.com/blazers/schedule',_C='https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase-fixtures-a/',_F='https://www.formula1.com/en/racing/2027';
 var _BM='https://www.brunomars.com/tour',_U2='https://www.u2.com/tours',_HS='https://www.hstyles.co.uk/tour',_OA='https://oasisinet.com/',_GA='https://shop.gracieabrams.com/pages/tour',_CX='https://www.charlixcx.com/tour';
 // תאריך העדכון האחרון של הרשימה. מוצג בעמודי האירועים
-var EVUPD='30.12.2026';
+var EVUPD='31.12.2026';
 var EVRAW=[
 // NBA – דני אבדיה (פורטלנד). המשחקים בניו יורק העונה (21.11, 21.12) כבר שוחקו
 ['s','nba','MIA',['2027-01-19'],'דני אבדיה במיאמי: פורטלנד נגד מיאמי היט','Deni Avdija: Portland at Miami Heat','Kaseya Center','0:20',_B,'avdija blazers'],
@@ -135,6 +135,7 @@ var EVRAW=[
 ['f','edm','LAS',['2027-05-21','~','2027-05-23'],'EDC לאס וגאס, סוף שבוע 2','EDC Las Vegas, weekend 2','Las Vegas Motor Speedway','0:30','https://lasvegas.edc.com/','edc'],
 ['f','pop','BCN',['2027-06-03','~','2027-06-05'],'פרימוורה סאונד','Primavera Sound','Parc del Fòrum','0:30','https://www.primaverasound.com/en/barcelona','primavera'],
 ['f','techno','BCN',['2027-06-17','~','2027-06-19'],'סונאר ברצלונה','Sónar Barcelona','Fira Gran Via','0:15','https://sonar.es/en','sonar'],
+['f','edm','AMS',['2027-06-24','~','2027-06-27'],'דפקון 1','Defqon.1 Weekend Festival','Walibi Holland, Biddinghuizen','1:00','https://www.defqon1.com/tickets','defqon'],
 ['f','pop','CPH',['2027-06-26','~','2027-07-03'],'רוסקילדה','Roskilde Festival','Roskilde Festival','0:35','https://www.roskilde-festival.dk/en','roskilde'],
 ['f','pop','BRU',['2027-07-01','~','2027-07-04'],'רוק ורכטר','Rock Werchter','Festivalpark Werchter','0:30','https://www.rockwerchter.be/en/','werchter'],
 ['f','edm','BEG',['2027-07-01','~','2027-07-04'],'אקזיט: החזרה הביתה','EXIT Festival: Homecoming','Petrovaradin Fortress, Novi Sad','1:00','https://www.exitfest.org/en','exitfest'],
@@ -146,7 +147,9 @@ var EVRAW=[
 ['f','techno','AMS',['2027-07-09','~','2027-07-11'],'אוויקנינגס','Awakenings Festival','Hilvarenbeek','1:25','https://www.awakenings.com/en/','awakenings'],
 ['f','edm','BRU',['2027-07-16','~','2027-07-18'],'טומורולנד, סוף שבוע 1','Tomorrowland, weekend 1','De Schorre, Boom','0:35','https://belgium.tomorrowland.com/en/welcome/','tomorrowland'],
 ['f','edm','BRU',['2027-07-23','~','2027-07-25'],'טומורולנד, סוף שבוע 2','Tomorrowland, weekend 2','De Schorre, Boom','0:35','https://belgium.tomorrowland.com/en/welcome/','tomorrowland'],
+['f','techno','AMS',['2027-07-30','~','2027-08-01'],'דקמנטל','Dekmantel Festival','Amsterdamse Bos','0:20','https://dekmantelfestival.com/','dekmantel'],
 ['f','pop','BUD',['2027-08-10','~','2027-08-14'],'סיגט','Sziget Festival','Óbuda Island','0:45','https://szigetfestival.com/en/','sziget'],
+['f','techno','ZRH',['2027-08-14'],'סטריט פרייד ציריך','Street Parade Zurich','Lake Zurich, Utoquai','0:25','https://www.streetparade.com/en/infos','streetparade'],
 ['f','edm','AMS',['2027-08-27','~','2027-08-29'],'מיסטרילנד','Mysteryland','Haarlemmermeer','0:15','https://www.mysteryland.nl/','mysteryland'],
 ['f','street','LON',['2027-08-29','~','2027-08-30'],'קרנבל נוטינג היל','Notting Hill Carnival','Notting Hill','0:35','https://nhcarnival.org/','nottinghill carnival'],
 ['f','street','MUC',['2027-09-18','~','2027-10-03'],'אוקטוברפסט','Oktoberfest','Theresienwiese','0:40','https://www.oktoberfest.de/en','oktoberfest'],
@@ -161,7 +164,7 @@ var EVKEYS={
   euro:['יורוליג','פיינל פור','euroleague','final four'],f1:['פורמולה 1','פורמולה אחת','פורמולה אחד','פורמולה','גרנד פרי','formula 1','formula one','formule 1','fórmula 1','формула 1','формулу 1','فورمولا 1','grand prix','f1','一级方程式'],monza:['מונזה','monza'],silverstone:['סילברסטון','silverstone'],spa:['ספא פרנקורשאן','spa francorchamps'],
   ten:['טניס','tennis','tenis','теннис','تنس','网球'],montecarlo:['מאסטרס מונטה קרלו','monte carlo masters'],romatennis:['מאסטרס רומא','italian open','internazionali'],garros:['רולאן גארוס','רולן גארוס','roland garros'],wimbledon:['ווימבלדון','וימבלדון','wimbledon'],usopen:['us open','יו אס אופן']},
  m:{u2:['u2','יוטו'],bruno:['ברונו מארס','ברונו מרס','bruno mars'],harry:['הארי סטיילס','harry styles'],oasis:['אואזיס','oasis'],celine:['סלין דיון','celine dion','céline dion'],gracie:['גרייסי אברמס','gracie abrams'],charli:['צארלי xcx','charli xcx'],bonjovi:['בון גובי','בון ג׳ובי','bon jovi'],straykids:['סטריי קידס','stray kids']},
- f:{tomorrowland:['טומורולנד','טומורואולנד','tomorrowland'],ultra:['אולטרה מיאמי','אולטרה אירופה','ultra music festival','ultra europe','ultra miami'],coachella:['קואצלה','coachella'],oktoberfest:['אוקטוברפסט','oktoberfest','октоберфест'],sziget:['סיגט','sziget'],primavera:['פרימוורה','primavera sound'],sonar:['סונאר','sónar','sonar'],exitfest:['פסטיבל אקזיט','exit festival'],edc:['edc'],ade:['amsterdam dance event'],kingsday:['יום המלך','kings day'],songkran:['סונגקראן','סונקראן','songkran'],carnival:['קרנבל','carnival','carnaval','карнавал'],nottinghill:['נוטינג היל','notting hill'],awakenings:['אוויקנינגס','awakenings'],mysteryland:['מיסטרילנד','mysteryland'],timewarp:['טיים וורפ','time warp'],roskilde:['רוסקילדה','roskilde'],montreux:['מונטרה','montreux'],madcool:['מאד קול','mad cool'],nosalive:['נוס אלייב','nos alive'],werchter:['rock werchter','werchter'],kappa:['kappa futur','קאפה פיוצר'],techno:['טכנו','techno','техно'],asot:['a state of trance','asot','סטייט אוף טראנס'],luminosity:['לומינוסיטי','luminosity'],boomfest:['בום פסטיבל','פסטיבל בום','boom festival'],ozora:['אוזורה','ozora'],indianspirit:['אינדיאן ספיריט','indian spirit'],psy:['פסיטראנס','psytrance','psy trance','goa trance'],trance:['טראנס','trance','транс','ترانس']}
+ f:{tomorrowland:['טומורולנד','טומורואולנד','tomorrowland'],ultra:['אולטרה מיאמי','אולטרה אירופה','ultra music festival','ultra europe','ultra miami'],coachella:['קואצלה','coachella'],oktoberfest:['אוקטוברפסט','oktoberfest','октоберфест'],sziget:['סיגט','sziget'],primavera:['פרימוורה','primavera sound'],sonar:['סונאר','sónar','sonar'],exitfest:['פסטיבל אקזיט','exit festival'],edc:['edc'],ade:['amsterdam dance event'],kingsday:['יום המלך','kings day'],songkran:['סונגקראן','סונקראן','songkran'],carnival:['קרנבל','carnival','carnaval','карнавал'],nottinghill:['נוטינג היל','notting hill'],awakenings:['אוויקנינגס','awakenings'],mysteryland:['מיסטרילנד','mysteryland'],timewarp:['טיים וורפ','time warp'],roskilde:['רוסקילדה','roskilde'],montreux:['מונטרה','montreux'],madcool:['מאד קול','mad cool'],nosalive:['נוס אלייב','nos alive'],werchter:['rock werchter','werchter'],defqon:['דפקון','defqon'],dekmantel:['דקמנטל','dekmantel'],streetparade:['סטריט פרייד','street parade'],kappa:['kappa futur','קאפה פיוצר'],techno:['טכנו','techno','техно'],asot:['a state of trance','asot','סטייט אוף טראנס'],luminosity:['לומינוסיטי','luminosity'],boomfest:['בום פסטיבל','פסטיבל בום','boom festival'],ozora:['אוזורה','ozora'],indianspirit:['אינדיאן ספיריט','indian spirit'],psy:['פסיטראנס','psytrance','psy trance','goa trance'],trance:['טראנס','trance','транс','ترانس']}
 };
 // הסבר ייחודי לאירוע [עברית, אנגלית]. בשאר השפות מוצג ההסבר הכללי של הקטגוריה
 var EVNOTE={
@@ -202,6 +205,9 @@ var EVNOTE={
 'AMS-2027-07-09-techno':['אחד משמות הטכנו הגדולים באירופה, בפסטיבל פתוח בטבע.','One of Europe’s biggest techno names, outdoors in nature.'],
 'BRU-2027-07-16-edm':['אחד הפסטיבלים המפורסמים בעולם, עם במות מהאגדות. נרשמים מראש באתר עד 12/02/2027, והמכירה הכללית נפתחת ב־13/02.','One of the world’s most famous festivals. Pre-register on the site by 12 February 2027; the general sale opens on 13 February.'],
 'BRU-2027-07-23-edm':['סוף השבוע השני של טומורולנד. הכרטיסים נמכרים מהר מאוד, אז כדאי להירשם מראש.','Tomorrowland’s second weekend. Tickets go very fast, so register early.'],
+'ZRH-2027-08-14-techno':['מצעד טכנו ענק לאורך אגם ציריך, מ־13:00 עד חצות. הכניסה חופשית, בלי כרטיס.','A giant techno parade along Lake Zurich, from 1 pm to midnight. Free entry, no ticket needed.'],
+'AMS-2027-07-30-techno':['טכנו והאוס בתוך יער בקצה אמסטרדם. ב־2027 יש גם מופעי בוקר מ־11:00, כלולים בכל כרטיס סוף שבוע. כרטיסי סוף השבוע כבר במכירה.','Techno and house in a forest on the edge of Amsterdam. In 2027 there are also morning shows from 11 am, included in every weekend ticket. Weekend tickets are on sale.'],
+'AMS-2027-06-24-edm':['סוף שבוע של הארדסטייל בהולנד. מהדורת 2026 בוטלה בגלל החום, ומי שקנה כרטיס יכול להעביר אותו ל־2027, אז הכרטיסים עשויים להיגמר מהר.','A hardstyle weekend in the Netherlands. The 2026 edition was cancelled because of the heat and its ticket holders can move to 2027, so tickets may go fast.'],
 'BUD-2027-08-10-pop':['חמישה ימים על אי בדנובה, בתוך בודפשט. אפשר לישון במלון בעיר.','Five days on a Danube island inside Budapest. You can stay in a city hotel.'],
 'AMS-2027-08-27-edm':['פסטיבל אלקטרוני ותיק ממש ליד שדה התעופה סכיפהול.','A long-running electronic festival right by Schiphol airport.'],
 'LON-2027-08-29-street':['קרנבל קריבי ברחובות לונדון, עם תהלוכות ומערכות סאונד. הכניסה חופשית.','A Caribbean street carnival in London with parades and sound systems. Free entry.'],
