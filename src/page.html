@@ -442,11 +442,21 @@ function evCard(x){const e=x.e,tr=M.evTrip(e,x.day,S),p=M.price(Object.assign({}
  <div class="pp">${e.run?'✈ ':''}${esc(t('fromPP',{p:usd(p.lo)}))} <small>(${esc(t('estimate'))})</small></div>${e.run?`<div class="meta rf">${esc(t('rnFee'))}: <b>${esc(rnFee(e))}</b></div>`:''}${evGo(tr)}
  <div class="eb">${evTixA(e,'ebt')}<button type="button" class="ebt fl" data-pev="${esc(e.id+'|'+x.day)}">${icF}<span>${esc(t('evFl'))}</span></button></div>
  <div class="lkr">${evHotA(e,x.day,null,'shb ht')}${shBtn(e)}<button type="button" class="lk" data-ev="${esc(e.id)}">${esc(t('evDet'))}</button></div></div>`;}
+// חיפוש אומן: מחפש בכל ההופעות, ורק אם אין – בשאר האירועים
+function muRes(v){const get=ty=>M.events({types:ty,from:S.from});let l=M.findIn(get(['music']),v),h='';
+ if(l.length&&S.month){const m=l.filter(x=>x.e.days.some(d=>d.slice(0,7)===S.month));if(m.length)l=m;}
+ if(l.length)h=`<div class="qs">${esc(t('muN',{n:String(l.length)}))}</div>`;
+ else{l=v.trim().length>2?['fest','sport','run'].flatMap(x=>M.findIn(get([x]),v)).slice(0,6):[];
+  h=l.length?`<div class="qs">${esc(t('muElse'))}</div>`:`<div class="mno"><p>${esc(t('muNo',{q:v.trim()}))}</p><a class="sec" href="https://www.google.com/search?q=${encodeURIComponent(v.trim()+' tour dates 2027')}" target="_blank" rel="noopener noreferrer">${esc(t('muWeb'))}</a></div>`;}
+ return h+`<div class="dests">${l.map(evCard).join('')}</div>`;}
+function muType(v){S.evq=v;const on=!!v.trim();$('#evC').hidden=$('#evL').hidden=on;$('#evR').hidden=!on;$('#evR').innerHTML=on?muRes(v):'';}
 function evPicker(o){const k=evKind(),r=M.eventsFor(S);
  // רשימת המסננים תמיד מכל האירועים מהסוג הזה
  const all=M.events({types:S.types.filter(M.isEvType),from:S.from}),cats=k==='run'?['mar','half','r10','trail'].filter(c=>all.some(x=>x.e.run&&x.e.run.tags.includes(c))):[...new Set(all.map(x=>x.e.cat))],mons=[...new Set(all.map(x=>x.day.slice(0,7)))].sort();
  o.push(`<h2 class="qh">${esc(t('evQ_'+k))}</h2><div class="qs">${esc(t('evS'))}</div>`);
- o.push(`<div class="evf"><div class="chips"><button type="button" data-cat=""${!S.evCat&&!S.evk.length?' class="on"':''}>${esc(t('evAll'))}</button>${cats.map(c=>`<button type="button" data-cat="${esc(c)}"${S.evCat===c?' class="on"':''}>${esc(catN(c))}</button>`).join('')}</div><select id="evMon" aria-label="${esc(t('evWhen'))}"><option value="">${esc(t('evAnyMonth'))}</option>${mons.map(m=>`<option value="${m}"${S.month===m?' selected':''}>${esc(ymName(m))}</option>`).join('')}</select></div>`);
+ const chips=`<div class="chips"><button type="button" data-cat=""${!S.evCat&&!S.evk.length?' class="on"':''}>${esc(t('evAll'))}</button>${cats.map(c=>`<button type="button" data-cat="${esc(c)}"${S.evCat===c?' class="on"':''}>${esc(catN(c))}</button>`).join('')}</div>`,sel=`<select id="evMon" aria-label="${esc(t('evWhen'))}"><option value="">${esc(t('evAnyMonth'))}</option>${mons.map(m=>`<option value="${m}"${S.month===m?' selected':''}>${esc(ymName(m))}</option>`).join('')}</select>`;
+ if(k==='music')o.push(`<div class="evq"><input id="evQ" type="search" enterkeyhint="search" autocomplete="off" maxlength="40" placeholder="${esc(t('muQ'))}" aria-label="${esc(t('muQ'))}" value="${esc(S.evq||'')}">${sel}</div><div id="evC"${S.evq?' hidden':''}>${chips}</div><div id="evR" aria-live="polite"${S.evq?'':' hidden'}>${S.evq?muRes(S.evq):''}</div><div id="evL"${S.evq?' hidden':''}>`);
+ else o.push(`<div class="evf">${chips}${sel}</div>`);
  if(r.miss)o.push(`<div class="warn soft">${esc(r.miss==='city'&&S.to?t('evMissCity',{c:cn(S.to)}):r.miss==='date'?t('evMissDate'):t('evMissAny'))}</div>`);
  // במסך הראשון: אחד מכל קטגוריה, כדי שלא יופיעו רק משחקים מאותו סוג
  let l=r.list,n=6;
@@ -454,7 +464,8 @@ function evPicker(o){const k=evKind(),r=M.eventsFor(S);
  o.push(`<div class="dests">${l.map(evCard).join('')}</div>`);
  const tl=[];if(l.length<r.list.length)tl.push(`<button type="button" class="sec" data-more="1">${esc(t('more'))} (${r.list.length-l.length})</button>`);
  if(S.to)tl.push(`<button type="button" class="sec" data-noev="1">${esc(t('evGoAnyway',{c:cn(S.to)}))}</button>`);
- if(tl.length)o.push(`<div class="tools">${tl.join('')}</div>`);}
+ if(tl.length)o.push(`<div class="tools">${tl.join('')}</div>`);
+ if(k==='music')o.push('</div>');}
 function openEv(id){const e=M.evById(id);if(!e)return;const min=M.iso(M.add(M.today(),2)),ds=e.days.filter(d=>d>=min),day=S.ev===id&&S.evDay?S.evDay:(M.events(Object.assign({},S,{types:[e.k],to:null,evk:[],evCat:null})).find(x=>x.e.id===id)||{day:ds[0]||e.days[0]}).day;
  const tr=S.ev===id?{dep:S.dep,ret:S.ret}:M.evTrip(e,day,S),others=ds.filter(d=>d!==day);
  const near=M.eventsIn(e.c,tr.dep,tr.ret||tr.dep,id).slice(0,3);
@@ -506,6 +517,8 @@ $('#planIn').addEventListener('click',e=>{
  const c=e.target.closest('[data-copy]');if(c){const txt=M.rank(S).map(p=>p.name+': '+p.url(S)).join('\n');
   try{navigator.clipboard.writeText(txt).then(()=>{c.textContent=t('copied');},()=>{});}catch(x){}}
 });
+$('#planIn').addEventListener('input',e=>{if(e.target.id==='evQ')muType(e.target.value);});
+$('#planIn').addEventListener('keydown',e=>{if(e.target.id==='evQ'&&e.key==='Enter')e.target.blur();});
 $('#planIn').addEventListener('change',e=>{if(e.target.id==='evMon'){S.month=e.target.value||null;S.dep=S.ret=null;S.evAuto=false;S.showAll=false;renderPlan();return;}if(e.target.dataset.age!=null){S.kids[+e.target.dataset.age]=+e.target.value;S.kidsAgeUnknown=0;renderSum();rerenderResultsOnly();}});
 function rerenderResultsOnly(){const keep=S.askKids;renderPlan();S.askKids=keep;}
 function step(k,d){if(k==='adults')S.adults=Math.max(1,Math.min(9,S.adults+d));
@@ -655,6 +668,8 @@ footer b{font-family:Rubik,sans-serif}
 .chips{display:flex;flex-wrap:wrap;gap:7px}
 .chips button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;min-height:40px;padding:0 14px;font-size:15px;font-weight:500;cursor:pointer}
 .chips button:hover,.chips button.on{border-color:#0b6bde;background:#eef5ff;color:#0a57b5}
+.evq{display:flex;gap:8px;margin-bottom:10px}.evq #evQ{flex:1;min-width:0;height:46px;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);padding:0 16px}.evq #evQ:focus{outline:2px solid #0b6bde;outline-offset:1px}.evq #evMon{min-height:46px;max-width:42%}#evC{margin-bottom:12px}
+.mno{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}.mno p{margin:0 0 12px}.mno .sec{display:inline-flex;align-items:center;text-decoration:none}
 #evMon{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;min-height:40px;padding:0 14px;font-size:15px;font-weight:500}
 .warn.soft{margin:0 0 12px;background:#eef5ff;color:#0d2b4e;border-color:#c9def8}
 .evt{margin:0 0 16px}.evt small{color:#0a57b5;font-weight:700;font-size:14px}.evt p{margin:8px 0;line-height:1.5}

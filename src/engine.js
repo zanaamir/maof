@@ -526,6 +526,24 @@ function events(q){
  return out.filter(function(x){return x.h===best;}).sort(function(a,b){return a.day<b.day?-1:a.day>b.day?1:a.e.id<b.e.id?-1:1;});
 }
 // אם אין תוצאה מדויקת: מרחיבים בהדרגה ואומרים למשתמש מה הורחב
+// ---------- חיפוש אומן, עיר או אולם (מסך ההופעות). AL = כתיבים נוספים לפי cat. אומן חדש: להוסיף כאן כתיבים נפוצים
+var AL={charli:['צרלי','צארלי','שרלי','צרלי אקס סי אקס','charlie xcx','charly','чарли'],gracie:['גרייסי אייברמס','גרייסי אברהמס','gracy','грейси абрамс'],u2:['יו טו','יו 2','בונו','bono','ю2'],
+ celine:['סלין','צלין דיון','seline','selin','селин дион','سيلين ديون'],bonjovi:['גון בון גובי','jon bon jovi','бон джови','بون جوفي'],bruno:['ברונו מרס','бруно марс','برونو مارس'],
+ harry:['הארי סטיילז','הרי סטיילס','הרי סטיילז','гарри стайлс','هاري ستايلز'],oasis:['אואסיס','אוואזיס','גלאגר','gallagher','оазис','أوايسيس'],skz:['סקיז','skz','kpop','k pop','קייפופ','קיי פופ','стрэй кидс','ستراي كيدز']};
+var FW=/^(של|הופעה|הופעות|כרטיס|כרטיסים|מופע|סיבוב|להקת|הזמרת|הזמר|concerts?|tickets?|tour|live|the|show|in|20\d\d)$/;
+function fkey(x){return String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u0591-\u05c7'"`´’‘“”׳״]/g,'').replace(/[ךםןףץ]/g,function(c){return {'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'}[c];}).replace(/[^\p{L}\p{N}]+/gu,' ').trim();}
+function lev(a,b){var p=[],i,j,d,t;for(j=0;j<=b.length;j++)p[j]=j;for(i=1;i<=a.length;i++){d=p[0];p[0]=i;for(j=1;j<=b.length;j++){t=p[j];p[j]=Math.min(p[j]+1,p[j-1]+1,d+(a[i-1]===b[j-1]?0:1));d=t;}}return p[b.length];}
+function near(q,w){var n=q.length,m=n<4?0:n<7?1:2;if(!m||q[0]!==w[0])return false;for(var k=n-1;k<=n+1;k++)if(w.length>=k&&(k>=n||w.length===k)&&lev(q,w.slice(0,k))<=m)return true;return false;}
+function findIn(list,text){var q=fkey(text),all=q.split(' '),tk=all.filter(function(w){return !FW.test(w);});if(!tk.length)tk=all;var full=tk.join('');
+ if(!q)return list;
+ var F=list.map(function(x){var e=x.e,D=DEST[e.c],nm=[e.he,e.en].concat(AL[e.cat]||[]).map(fkey),ct=[D.he,D.en,cname(e.c,'ru')||'',cname(e.c,'ar')||'',cname(e.c,'fr')||'',cname(e.c,'es')||'',cname(e.c,'zh')||''].map(fkey),v=fkey(e.v);
+  return {x:x,joined:nm.concat(ct).map(function(s){return s.replace(/ /g,'');}),strong:nm.concat(ct).join(' ').split(' ').filter(Boolean),venue:v.split(' ')};});
+ function run(fz){return F.filter(function(f){
+  if(f.joined.some(function(s){return s.indexOf(full)===0||(fz&&full.length>3&&near(full,s));}))return true;
+  return tk.every(function(w){var v=[w];if(/^[בל]/.test(w)&&w.length>3)v.push(w.slice(1));
+   return v.some(function(u){return f.strong.some(function(s){return s.indexOf(u)===0||(fz&&near(u,s));})||(u.length>2&&f.venue.some(function(s){return s.indexOf(u)===0;}));});});
+ }).map(function(f){return f.x;});}
+ var r=run(false);return r.length?r:run(true);}
 function eventsFor(q){
  var l=events(q);if(l.length)return {list:l,miss:null};
  function w(o){return events(Object.assign({},q,o));}
@@ -928,6 +946,6 @@ function validate(q){
  return e;
 }
 function plusMonths(n,now){var t=today(now),d=mk(t.getFullYear(),t.getMonth()+1+n,1);return d.getFullYear()+'-'+pad(d.getMonth()+1);}
-return {stay:stay,stayURL:stayURL,runStat:runStat,EVENTS:EVENTS,events:events,eventsFor:eventsFor,eventsIn:eventsIn,evTrip:evTrip,evById:evById,evURL:evURL,isEvType:isEvType,AFF:AFF,LEAD:LEAD,aff:aff,affOn:affOn,BIKE:BIKE,plusMonths:plusMonths,ORIG:ORIG,place:place,cname:cname,hours:hours,distKm:distKm,price:price,fareBase:fareBase,FARES:_FR.FARES,climate:climate,LANGS:LANGS,xlate:xlate,HOTELS:HOTELS,typePool:typePool,mapsURL:mapsURL,bookingURL:bookingURL,SKI:SKI,verdict:verdict,gTfs:gTfs,DEST:DEST,REG:REG,TYPES:TYPES,HOL:HOL,MN:MNAMES,parse:parse,suggest:suggest,PROV:PROV,rank:rank,dates:dates,validate:validate,iso:iso,pd:pd,add:add,diff:diff,today:today,norm:norm};
+return {findIn:findIn,stay:stay,stayURL:stayURL,runStat:runStat,EVENTS:EVENTS,events:events,eventsFor:eventsFor,eventsIn:eventsIn,evTrip:evTrip,evById:evById,evURL:evURL,isEvType:isEvType,AFF:AFF,LEAD:LEAD,aff:aff,affOn:affOn,BIKE:BIKE,plusMonths:plusMonths,ORIG:ORIG,place:place,cname:cname,hours:hours,distKm:distKm,price:price,fareBase:fareBase,FARES:_FR.FARES,climate:climate,LANGS:LANGS,xlate:xlate,HOTELS:HOTELS,typePool:typePool,mapsURL:mapsURL,bookingURL:bookingURL,SKI:SKI,verdict:verdict,gTfs:gTfs,DEST:DEST,REG:REG,TYPES:TYPES,HOL:HOL,MN:MNAMES,parse:parse,suggest:suggest,PROV:PROV,rank:rank,dates:dates,validate:validate,iso:iso,pd:pd,add:add,diff:diff,today:today,norm:norm};
 })();
 if(typeof module!=='undefined')module.exports=Maof;
