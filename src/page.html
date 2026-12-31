@@ -367,12 +367,17 @@ function warns(){const w=[],tot=S.adults+S.kids.length+S.infants;
  return w.map(x=>`<div class="warn">${esc(x)}</div>`).join('');}
 function vBadge(c){const v=M.verdict(c,S);return v?`<span class="b ${v.lvl}">${esc(t('b_'+v.lvl))}</span>`:'';}
 function ppFrom(c){const p=M.price(Object.assign({},S,{adults:1,kids:[],infants:0,bags:false}),c);return p?usd(p.lo):'';}
+// מלון באזור לפי התאריכים שנבחרו. בסקי ובאופניים: ליד האתר הראשון ברשימה ולא ליד השדה
+const hotN=c=>S.types.includes('bike')&&M.BIKE[c]?M.BIKE[c].r[0]:S.types.includes('ski')&&M.SKI[c]?M.SKI[c].r[0]:null;
+const hotA=(c,r,cls)=>`<a class="${cls||'shb ht hd'}" data-out="booking" href="${esc(M.hotelURL(c,S,r&&(typeof r[3]==='string'?r[3]:r[2])))}" target="_blank" rel="noopener sponsored">${icH}<span>${esc(t('evHot'))}</span></a>`;
+function hotBar(){const r=hotN(S.to),u=M.hotelURL(S.to,S,r&&(typeof r[3]==='string'?r[3]:r[2])),q=new URL(u).searchParams,pl=r?(L==='he'?r[0]:M.spot(typeof r[3]==='string'?r[3]:r[2]).split(',')[0]):cn(S.to);
+ return `<a class="hbar" data-out="booking" href="${esc(u)}" target="_blank" rel="noopener sponsored">${icH}<span><b>${esc(t('evHot'))}</b><small>${esc(pl)} · ${isoT(esc(fmt(q.get('checkin'))+' – '+fmt(q.get('checkout'))))}</small></span><em aria-hidden="true">${arrow()}</em></a>`;}
 function destCard(x){const d=x.d,h=M.hours(S.from,d.c);
  const extra=(S.types.includes('ski')&&M.SKI[d.c]?`<button type="button" class="lk" data-ski="${d.c}">${esc(t('skiBtn'))}</button>`:'')+(S.types.includes('bike')&&M.BIKE[d.c]?`<button type="button" class="lk" data-bike="${d.c}">${esc(t('bikeBtn'))}</button>`:'')+(S.types.includes('beach')&&M.HOTELS[d.c]?`<button type="button" class="lk" data-hot="${d.c}">${esc(t('hotBtn'))}</button>`:'');
  return `<div class="dc" data-pick="${d.c}"><h3>${esc(cn(d.c))}</h3><div class="meta">${esc(country(d.iso))} · ${esc(t('hrs',{h:String(h)}))}</div>
  <div class="bdg">${vBadge(d.c)}${S.from==='TLV'&&d.dir?`<span class="b">${esc(t('directB'))}</span>`:''}</div>
  <div class="pp">${esc(t('fromPP',{p:ppFrom(d.c)}))} <small>(${esc(t('estimate'))})</small></div>${extra}
- <button type="button" class="pick" data-pick="${d.c}">${esc(t('pickD',{c:cn(d.c)}))} ${arrow()}</button></div>`;}
+ <button type="button" class="pick" data-pick="${d.c}">${esc(t('pickD',{c:cn(d.c)}))} ${arrow()}</button>${hotA(d.c,hotN(d.c))}</div>`;}
 function results(o){
   if(S.ev){const e=M.evById(S.ev),inR=e.end?(S.dep<=e.end&&(!S.ret||S.ret>=S.evDay)):(S.dep<=S.evDay&&(!S.ret||S.ret>=S.evDay));
   if(!inR)o.push(`<div class="warn">${esc(t('evOut',{e:evN(e)}))}</div>`);
@@ -384,6 +389,7 @@ function results(o){
  const pr=S.to?M.price(S):null;
  const vq=S.to?M.verdict(S.to,S):null;
  o.push(`<h2 class="ph2">${esc(t('ptitle',{n:String(list.length)}))}</h2><div class="ready">${esc(t('ready2'))}${vq?` <span class="b ${vq.lvl} vb">${esc(t('b_'+vq.lvl))} · ⁦${vq.lo}°–${vq.hi}°C⁩</span>`:''}</div>`);
+ if(S.to&&!S.ev)o.push(hotBar());
  o.push(`<div class="pgrid">${list.map((p,i)=>`<a class="pt" data-p="${p.id}" style="--pc:${PCOL[p.id]}" href="${esc(p.url(S))}" target="_blank" rel="noopener${M.affOn(p.id)?' sponsored':''}"${i===0?` data-main="1" data-name="${esc(p.name)}"`:''}>${p.id===M.LEAD?`<i class="rec ptn">${esc(t('partnerT'))}</i>`:i===recI?`<i class="rec">★ ${esc(t('recommended'))}</i>`:''}<b>${esc(p.name)}</b><small>${esc(t('p_'+p.id))}</small>${pr?`<div class="pp"><span>${esc(t('estLbl'))}</span><strong>${usd(pr.lo)}–${usd(pr.hi)}</strong></div>`:''}<span class="cta">${esc(t('showP'))}<em aria-hidden="true">${arrow()}</em></span></a>`).join('')}</div>`);
  if(pr)o.push(`<div class="free">ⓘ ${esc(t(S.oneway?'estNoteOW':'estNote'))}</div>`);
  o.push(`<div class="free">✓ ${esc(t('freeNote'))}</div>`);
@@ -566,11 +572,11 @@ $('#sheet').addEventListener('change',e=>{const id=e.target.id,v=e.target.value;
 function stars(r){const v=Math.round(r*2)/2;let s='';for(let i=1;i<=5;i++)s+=v>=i?'★':v>=i-.5?'⯪':'☆';return `<span class="stars" title="Google">${s}</span> <small>Google</small>`;}
 function infoOpen(html){$('#infoBox').innerHTML=html+`<button type="button" class="mdone" id="iX">${esc(t('close'))}</button>`;$('#info').classList.remove('hid');setTimeout(()=>$('#iX').focus(),20);loadStars();}
 function openSki(c){const k=M.SKI[c];if(!k)return;
- infoOpen(`<h3>${esc(t('skiT',{c:cn(c)}))}</h3><div class="s2">${esc(t('skiS',{m:k.season.map(mon).join(', ')}))}</div>${k.r.map(r=>{const nm=L==='he'?r[0]:r[3].replace(/ (ski|ski resort|ski area|Resort ski)$/i,'');return `<div class="ri"><b>${esc(nm)}</b><em>~${esc(r[1])}</em><div class="tg">${(r.tags||[]).map(x=>`<span class="b">${esc(tag(x))}</span>`).join('')}</div><a href="${esc(M.mapsURL(r[3]))}" target="_blank" rel="noopener" data-q="${esc(r[3])}">${esc(t('rating'))} ${arrow()}</a></div>`;}).join('')}`);}
+ infoOpen(`<h3>${esc(t('skiT',{c:cn(c)}))}</h3><div class="s2">${esc(t('skiS',{m:k.season.map(mon).join(', ')}))}</div>${k.r.map(r=>{const nm=L==='he'?r[0]:r[3].replace(/ (ski|ski resort|ski area|Resort ski)$/i,'');return `<div class="ri"><b>${esc(nm)}</b><em>~${esc(r[1])}</em><div class="tg">${(r.tags||[]).map(x=>`<span class="b">${esc(tag(x))}</span>`).join('')}</div><a href="${esc(M.mapsURL(r[3]))}" target="_blank" rel="noopener" data-q="${esc(r[3])}">${esc(t('rating'))} ${arrow()}</a>${hotA(c,r)}</div>`;}).join('')}`);}
 function openHot(c){const H=M.HOTELS[c];if(!H)return;
  infoOpen(`<h3>${esc(t('hotT',{c:cn(c)}))}</h3><div class="s2">${esc(t('hotS'))}</div>${H.h.map(h=>`<div class="ri"><b dir="ltr" style="text-align:start">${esc(h[0])}</b><div class="tg">${(h.tags||[]).map(x=>`<span class="b">${esc(tag(x))}</span>`).join('')}</div><a href="${esc(M.mapsURL(h[0]+' '+H.ss))}" target="_blank" rel="noopener" data-q="${esc(h[0]+' '+H.ss)}">${esc(t('rating'))} ${arrow()}</a></div>`).join('')}<a class="bk" href="${esc(M.bookingURL(c,S))}" target="_blank" rel="noopener">${esc(t('allHot'))}</a>`);}
 function openBike(c){const B=M.BIKE[c];if(!B)return;
- infoOpen(`<h3>${esc(t('bikeT',{c:cn(c)}))}</h3><div class="s2">${esc(t('bikeS'))}</div>${B.r.map(r=>`<div class="ri"><b>${esc(L==='he'?r[0]:r[2].replace(/ (mountain bike|cycling|bike trails|bike tour)$/i,''))}</b><em>~${esc(r[1])}</em><div class="tg"><span class="b ${r[3].includes(M.verdict(c,Object.assign({},S,{types:['bike']}))?.mo)?'good':''}">${esc(t('openM',{m:r[3].map(m=>mon(m).slice(0,L==='zh'?3:4)).join(' · ')}))}</span>${r[4].map(x=>`<span class="b">${esc(tag(x))}</span>`).join('')}</div><a href="${esc(M.mapsURL(r[2]))}" target="_blank" rel="noopener" data-q="${esc(r[2])}">${esc(t('rating'))} ${arrow()}</a></div>`).join('')}`);}
+ infoOpen(`<h3>${esc(t('bikeT',{c:cn(c)}))}</h3><div class="s2">${esc(t('bikeS'))}</div>${B.r.map(r=>`<div class="ri"><b>${esc(L==='he'?r[0]:r[2].replace(/ (mountain bike|cycling|bike trails|bike tour)$/i,''))}</b><em>~${esc(r[1])}</em><div class="tg"><span class="b ${r[3].includes(M.verdict(c,Object.assign({},S,{types:['bike']}))?.mo)?'good':''}">${esc(t('openM',{m:r[3].map(m=>mon(m).slice(0,L==='zh'?3:4)).join(' · ')}))}</span>${r[4].map(x=>`<span class="b">${esc(tag(x))}</span>`).join('')}</div><a href="${esc(M.mapsURL(r[2]))}" target="_blank" rel="noopener" data-q="${esc(r[2])}">${esc(t('rating'))} ${arrow()}</a>${hotA(c,r)}</div>`).join('')}`);}
 function autoInfo(){if(!S||!S.to)return;if(S.types.includes('bike')&&M.BIKE[S.to])openBike(S.to);else if(S.types.includes('ski')&&M.SKI[S.to])openSki(S.to);else if(S.types.includes('beach')&&M.HOTELS[S.to])openHot(S.to);}
 $('#info').addEventListener('click',e=>{const pe=e.target.closest('[data-pev]');if(pe){pickEv(pe.dataset.pev);return;}if(e.target.id==='info'||e.target.id==='iX')$('#info').classList.add('hid');});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#info').classList.add('hid');$('#sheet').classList.add('hid');}});
@@ -681,6 +687,8 @@ footer b{font-family:Rubik,sans-serif}
 #infoBox .pick{width:100%;margin-top:6px}
 .al{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--line)}.al small{display:block;color:var(--mute);font-size:14px}
 .ego{display:flex;gap:18px;flex-wrap:wrap;font-size:15.5px;margin:4px 0}.ego b{color:#0d2b4e;font-size:17px}
+.hbar{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid #0b6bde;border-radius:16px;padding:11px 16px;margin:10px 0;color:#0b57b5;text-decoration:none}.hbar span{flex:1;min-width:0}.hbar b{display:block;font-size:17px;font-weight:700}.hbar small{display:block;font-size:14px;color:var(--mute)}.hbar em{font-style:normal;font-size:19px}.hbar:hover{background:#f3f8ff}
+.dc .shb.hd{display:flex;width:100%;margin-top:4px}
 .eb{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:6px}.ebt{display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;border:2px solid #0b6bde;border-radius:999px;background:#0b6bde;color:#fff;font:inherit;font-weight:800;font-size:17.5px;text-decoration:none;cursor:pointer;padding:4px 10px;text-align:center;line-height:1.15}.ebt:hover{background:#0957b6;border-color:#0957b6}.ebt.fl{background:#0d2b4e;border-color:#0d2b4e}.ebt.fl:hover{background:#081d36}.ebt.h{background:#fff;color:#0a57b5}.ebt svg{flex:none}
 .dc .lkr{flex-wrap:wrap;row-gap:0}.dc .lkr .lk,.evt .lkr .lk{min-height:44px;border:0;background:none;color:#0a57b5;font:inherit;font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;align-self:center}.shb.ht{color:#0a57b5}
 .pax1{display:flex;align-items:center;gap:14px;margin:14px 0 0;font-weight:700}.pax1 .stp{min-width:150px}.pax1 .lk{border:0;background:none;color:#0a57b5;font:inherit;font-weight:700;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}

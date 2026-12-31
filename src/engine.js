@@ -785,6 +785,16 @@ function typePool(types,region){
   return true;});
 }
 function mapsURL(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);}
+// איפה מחפשים מלון ליד אתר סקי או מסלול רכיבה: העיירה ולא השדה. סדר הרשימה חשוב
+var SPOT=[['Chamonix','Chamonix, France'],['Morzine','Morzine, France'],['Verbier','Verbier, Switzerland'],['Flaine','Flaine, France'],['Clusaz','La Clusaz, France'],['Huez',"Alpe d'Huez, France"],['Les 2 Alpes','Les Deux Alpes, France'],['Val Thorens','Val Thorens, France'],['Tignes','Tignes, France'],['La Plagne','La Plagne, France'],
+ ['Stubai','Neustift im Stubaital, Austria'],['Mayrhofen','Mayrhofen, Austria'],['Ischgl','Ischgl, Austria'],['St. Anton','St. Anton am Arlberg, Austria'],['Sölden','Sölden, Austria'],['Saalbach','Saalbach, Austria'],['Kaprun','Kaprun, Austria'],['Gastein','Bad Gastein, Austria'],['Obertauern','Obertauern, Austria'],['Flachau','Flachau, Austria'],
+ ['Campiglio','Madonna di Campiglio, Italy'],['Folgarida','Folgarida, Italy'],['Val di Sole','Folgarida, Italy'],['Canazei','Canazei, Italy'],['Val Gardena','Selva di Val Gardena, Italy'],['Sauze','Sauze d\'Oulx, Italy'],['Sestriere','Sestriere, Italy'],['Bardonecchia','Bardonecchia, Italy'],['Cervinia','Breuil-Cervinia, Italy'],['Livigno','Livigno, Italy'],['Bormio','Bormio, Italy'],['Courmayeur','Courmayeur, Italy'],
+ ['Garmisch','Garmisch-Partenkirchen, Germany'],['Kitzbühel','Kitzbühel, Austria'],['Wilder Kaiser','Brixen im Thale, Austria'],['Zillertal','Zell am Ziller, Austria'],['Flims','Flims, Switzerland'],['LAAX','Laax, Switzerland'],['Engelberg','Engelberg, Switzerland'],['Davos','Davos, Switzerland'],['Moritz','St. Moritz, Switzerland'],['Lenzerheide','Lenzerheide, Switzerland'],
+ ['Bansko','Bansko, Bulgaria'],['Borovets','Borovets, Bulgaria'],['Pamporovo','Pamporovo, Bulgaria'],['Gudauri','Gudauri, Georgia'],['Bakuriani','Bakuriani, Georgia'],['Breckenridge','Breckenridge, Colorado, USA'],['Keystone','Keystone, Colorado, USA'],['Vail','Vail, Colorado, USA'],['Aspen','Aspen, Colorado, USA'],['Trestle','Winter Park, Colorado, USA'],
+ ['Les Gets','Les Gets, France'],['Avoriaz','Avoriaz, France'],['Leogang','Leogang, Austria'],['Finale Ligure','Finale Ligure, Italy'],['Riva del Garda','Riva del Garda, Italy'],['Madone','Menton, France'],['Sa Calobra','Soller, Mallorca, Spain'],['Pollença','Port de Pollenca, Mallorca, Spain'],['Teide','Vilaflor, Tenerife, Spain'],['Girona','Girona, Spain'],['Wachau','Krems an der Donau, Austria'],['Amsterdam','Amsterdam, Netherlands']];
+function spot(n){for(var i=0;i<SPOT.length;i++)if(n.indexOf(SPOT[i][0])>=0)return SPOT[i][1];return '';}
+// n = השם באנגלית של אתר הסקי או המסלול (לא חובה)
+function hotelURL(c,q,n){return bookingURL(c,Object.assign({},q,{ss:n&&spot(n)||undefined}));}
 function bookingURL(c,q){var H=HOTELS[c];var d=dates(q);var kids=(q.kids||[]).concat(Array(q.infants||0).fill(0));
  var to=d.ret||iso(add(pd(d.dep),q.nights||7)),ss=q.ss||(H?H.ss:DEST[c].en),he=(q.lang||'he')==='he';
  // Stay22: רק כפרמטרים נפרדים. עם link= התאריכים הולכים לאיבוד (נבדק 28/12/2026)
@@ -946,6 +956,6 @@ function validate(q){
  return e;
 }
 function plusMonths(n,now){var t=today(now),d=mk(t.getFullYear(),t.getMonth()+1+n,1);return d.getFullYear()+'-'+pad(d.getMonth()+1);}
-return {findIn:findIn,stay:stay,stayURL:stayURL,runStat:runStat,EVENTS:EVENTS,events:events,eventsFor:eventsFor,eventsIn:eventsIn,evTrip:evTrip,evById:evById,evURL:evURL,isEvType:isEvType,AFF:AFF,LEAD:LEAD,aff:aff,affOn:affOn,BIKE:BIKE,plusMonths:plusMonths,ORIG:ORIG,place:place,cname:cname,hours:hours,distKm:distKm,price:price,fareBase:fareBase,FARES:_FR.FARES,climate:climate,LANGS:LANGS,xlate:xlate,HOTELS:HOTELS,typePool:typePool,mapsURL:mapsURL,bookingURL:bookingURL,SKI:SKI,verdict:verdict,gTfs:gTfs,DEST:DEST,REG:REG,TYPES:TYPES,HOL:HOL,MN:MNAMES,parse:parse,suggest:suggest,PROV:PROV,rank:rank,dates:dates,validate:validate,iso:iso,pd:pd,add:add,diff:diff,today:today,norm:norm};
+return {spot:spot,hotelURL:hotelURL,findIn:findIn,stay:stay,stayURL:stayURL,runStat:runStat,EVENTS:EVENTS,events:events,eventsFor:eventsFor,eventsIn:eventsIn,evTrip:evTrip,evById:evById,evURL:evURL,isEvType:isEvType,AFF:AFF,LEAD:LEAD,aff:aff,affOn:affOn,BIKE:BIKE,plusMonths:plusMonths,ORIG:ORIG,place:place,cname:cname,hours:hours,distKm:distKm,price:price,fareBase:fareBase,FARES:_FR.FARES,climate:climate,LANGS:LANGS,xlate:xlate,HOTELS:HOTELS,typePool:typePool,mapsURL:mapsURL,bookingURL:bookingURL,SKI:SKI,verdict:verdict,gTfs:gTfs,DEST:DEST,REG:REG,TYPES:TYPES,HOL:HOL,MN:MNAMES,parse:parse,suggest:suggest,PROV:PROV,rank:rank,dates:dates,validate:validate,iso:iso,pd:pd,add:add,diff:diff,today:today,norm:norm};
 })();
 if(typeof module!=='undefined')module.exports=Maof;
