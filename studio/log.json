@@ -68,5 +68,23 @@
 "demo",
 "end"
 ]
+},
+{
+"date": "2026-12-31",
+"slug": "street-parade-zurich-free",
+"title": "מצעד טכנו ענק, בציריך. והכניסה חופשית",
+"events": [
+"ZRH-2027-08-14-techno"
+],
+"hook": "beams",
+"types": [
+"hook",
+"path",
+"facts",
+"demo",
+"demo",
+"demo",
+"end"
+]
 }
 ]
