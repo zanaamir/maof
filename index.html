@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-g9WrntuWWmVNKSY1T+PnGZ9oXGmWjnv4uv6L0ZDBuik=' 'sha256-PpMsYsZ5rIXBgFnkw6EyHtvzP4Gqc+SkKslXa04v8Qs=' 'sha256-FJmv2/FapJusDwQMb7DfC0E9iS1iTQtzPKfui4y/NFY='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://flyvo-count.flyvo-app.workers.dev; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-g9WrntuWWmVNKSY1T+PnGZ9oXGmWjnv4uv6L0ZDBuik=' 'sha256-k0FvDGQwi98ryegufVB8M4da6nZwSbVECcvnIB3cFak=' 'sha256-FJmv2/FapJusDwQMb7DfC0E9iS1iTQtzPKfui4y/NFY='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://flyvo-count.flyvo-app.workers.dev; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>השוואת טיסות ב־Skyscanner, Google ו־KAYAK בחיפוש אחד | Flyvo</title>
@@ -479,13 +479,13 @@ MNL:[['views','villas'],['beach','luxury']],RIO:[['iconic','beach'],['luxury','v
 if(typeof module!=='undefined')module.exports={CITY:CITY,ORIGINS:ORIGINS,CLIM:CLIM,SKITAG:SKITAG,HOTTAG:HOTTAG};
 
 // אירועים לטיסה: ספורט (s), הופעות (m), פסטיבלים ומסיבות (f).
-// כל תאריך נבדק מול האתר הרשמי או מול שני מקורות לפחות. נבדק לאחרונה: 01.01.2027
+// כל תאריך נבדק מול האתר הרשמי או מול שני מקורות לפחות. נבדק לאחרונה: 02.01.2027
 // [סוג, קטגוריה, יעד, תאריכים (כמה מופעים) או [התחלה,'~',סיום], שם בעברית, שם באנגלית, מקום, זמן נסיעה מהשדה, קישור רשמי ('' = חיפוש כרטיסים בגוגל), מילות זיהוי, דגלים]
 // דגלים: t = היום המדויק עוד עשוי לזוז · x = הכרטיסים הרשמיים אזלו
 var _B='https://www.nba.com/blazers/schedule',_C='https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase-fixtures-a/',_F='https://www.formula1.com/en/racing/2027';
 var _BM='https://www.brunomars.com/tour',_U2='https://www.u2.com/tours',_HS='https://www.hstyles.co.uk/tour',_OA='https://oasisinet.com/',_GA='https://shop.gracieabrams.com/pages/tour',_CX='https://www.charlixcx.com/tour';
 // תאריך העדכון האחרון של הרשימה. מוצג בעמודי האירועים
-var EVUPD='01.01.2027';
+var EVUPD='02.01.2027';
 var EVRAW=[
 // NBA – דני אבדיה (פורטלנד). המשחקים בניו יורק העונה (21.11, 21.12) כבר שוחקו
 ['s','nba','MIA',['2027-01-19'],'דני אבדיה במיאמי: פורטלנד נגד מיאמי היט','Deni Avdija: Portland at Miami Heat','Kaseya Center','0:20',_B,'avdija blazers'],
@@ -564,6 +564,9 @@ var EVRAW=[
 ['m','u2','BER',['2027-06-30','2027-07-01'],'U2','U2','Olympiastadion','0:45',_U2,'u2'],
 ['m','u2','MIL',['2027-07-05','2027-07-06','2027-07-09'],'U2','U2','San Siro','0:45',_U2,'u2'],
 ['m','celine','PAR',['2027-05-08','2027-05-12','2027-05-14','2027-05-15','2027-05-19','2027-05-21','2027-05-22','2027-05-26','2027-05-28','2027-05-29'],'סלין דיון','Céline Dion','Plenitude Arena','0:45','https://www.celinedion.com/','celine'],
+['m','muse','LIS',['2027-01-10'],'מיוז','Muse','MEO Arena','0:10','https://www.livenation.com/artist/K8vZ9175E5V/muse-events','muse'],
+['m','muse','MAD',['2027-01-19','2027-01-20'],'מיוז','Muse','Movistar Arena','0:25','https://www.livenation.com/artist/K8vZ9175E5V/muse-events','muse'],
+['m','muse','LON',['2027-06-26'],'מיוז','Muse','Hyde Park, London','0:35','https://www.livenation.com/artist/K8vZ9175E5V/muse-events','muse'],
 ['m','bonjovi','AMS',['2027-06-01'],'בון ג׳ובי','Bon Jovi','Goffertpark, Nijmegen','1:30','https://www.bonjovi.com/live.php','bonjovi'],
 ['m','bonjovi','VIE',['2027-06-11'],'בון ג׳ובי','Bon Jovi','Ernst-Happel-Stadion','0:25','https://www.bonjovi.com/live.php','bonjovi'],
 ['m','bonjovi','MUC',['2027-06-16'],'בון ג׳ובי','Bon Jovi','Allianz Arena','0:25','https://www.bonjovi.com/live.php','bonjovi'],
@@ -648,7 +651,7 @@ var EVKEYS={
   clasico:['קלאסיקו','אל קלאסיקו','el clasico','clásico','clasico'],real:['ריאל מדריד','real madrid'],barca:['בארסה','barca','barça','fc barcelona'],atletico:['אתלטיקו מדריד','אתלטיקו'],psg:['פסז','פריז סן זרמן','psg'],bayern:['באיירן מינכן','באיירן','bayern'],arsenal:['ארסנל','arsenal'],tottenham:['טוטנהאם','tottenham'],liverpool:['ליברפול','liverpool'],inter:['אינטר מילאנו','אינטר','inter milan'],napoli:['napoli fc'],premier:['פרמייר ליג','ליגה האנגלית','premier league'],
   euro:['יורוליג','פיינל פור','euroleague','final four'],f1:['פורמולה 1','פורמולה אחת','פורמולה אחד','פורמולה','גרנד פרי','formula 1','formula one','formule 1','fórmula 1','формула 1','формулу 1','فورمولا 1','grand prix','f1','一级方程式'],monza:['מונזה','monza'],silverstone:['סילברסטון','silverstone'],spa:['ספא פרנקורשאן','spa francorchamps'],
   ten:['טניס','tennis','tenis','теннис','تنس','网球'],montecarlo:['מאסטרס מונטה קרלו','monte carlo masters'],romatennis:['מאסטרס רומא','italian open','internazionali'],garros:['רולאן גארוס','רולן גארוס','roland garros'],wimbledon:['ווימבלדון','וימבלדון','wimbledon'],usopen:['us open','יו אס אופן']},
- m:{u2:['u2','יוטו'],bruno:['ברונו מארס','ברונו מרס','bruno mars'],harry:['הארי סטיילס','harry styles'],oasis:['אואזיס','oasis'],celine:['סלין דיון','celine dion','céline dion'],gracie:['גרייסי אברמס','gracie abrams'],charli:['צארלי xcx','charli xcx'],bonjovi:['בון גובי','בון ג׳ובי','bon jovi'],straykids:['סטריי קידס','stray kids']},
+ m:{u2:['u2','יוטו'],bruno:['ברונו מארס','ברונו מרס','bruno mars'],harry:['הארי סטיילס','harry styles'],oasis:['אואזיס','oasis'],celine:['סלין דיון','celine dion','céline dion'],gracie:['גרייסי אברמס','gracie abrams'],charli:['צארלי xcx','charli xcx'],muse:['מיוז','להקת מיוז','muse'],bonjovi:['בון גובי','בון ג׳ובי','bon jovi'],straykids:['סטריי קידס','stray kids']},
  f:{tomorrowland:['טומורולנד','טומורואולנד','tomorrowland'],ultra:['אולטרה מיאמי','אולטרה אירופה','ultra music festival','ultra europe','ultra miami'],coachella:['קואצלה','coachella'],oktoberfest:['אוקטוברפסט','oktoberfest','октоберфест'],sziget:['סיגט','sziget'],primavera:['פרימוורה','primavera sound'],sonar:['סונאר','sónar','sonar'],exitfest:['פסטיבל אקזיט','exit festival'],edc:['edc'],ade:['amsterdam dance event'],kingsday:['יום המלך','kings day'],songkran:['סונגקראן','סונקראן','songkran'],ivrea:['איבריאה','קרב התפוזים','מלחמת התפוזים','ivrea','battle of the oranges'],venicecarnival:['קרנבל ונציה','הקרנבל בונציה','venice carnival','carnevale di venezia'],nicecarnival:['קרנבל ניס','nice carnival','carnaval de nice'],lemon:['פסטיבל הלימון','פסטיבל הלימונים','lemon festival','fête du citron','fete du citron'],tenerifecarnival:['קרנבל טנריף','tenerife carnival','carnaval de tenerife'],carnival:['קרנבל','carnival','carnaval','карнавал'],nottinghill:['נוטינג היל','notting hill'],awakenings:['אוויקנינגס','awakenings'],mysteryland:['מיסטרילנד','mysteryland'],timewarp:['טיים וורפ','time warp'],roskilde:['רוסקילדה','roskilde'],montreux:['מונטרה','montreux'],madcool:['מאד קול','mad cool'],nosalive:['נוס אלייב','nos alive'],werchter:['rock werchter','werchter'],defqon:['דפקון','defqon'],dekmantel:['דקמנטל','dekmantel'],streetparade:['סטריט פרייד','street parade'],kappa:['kappa futur','קאפה פיוצר'],techno:['טכנו','techno','техно'],asot:['a state of trance','asot','סטייט אוף טראנס'],luminosity:['לומינוסיטי','luminosity'],boomfest:['בום פסטיבל','פסטיבל בום','boom festival'],ozora:['אוזורה','ozora'],indianspirit:['אינדיאן ספיריט','indian spirit'],psy:['פסיטראנס','psytrance','psy trance','goa trance'],trance:['טראנס','trance','транс','ترانس']}
 };
 // הסבר ייחודי לאירוע [עברית, אנגלית]. בשאר השפות מוצג ההסבר הכללי של הקטגוריה
@@ -714,7 +717,7 @@ var EVNOTE={
 if(typeof module!=='undefined'&&module.exports)module.exports={EVUPD:EVUPD,EVRAW:EVRAW,EVKEYS:EVKEYS,EVNOTE:EVNOTE};
 
 // מירוצי ריצה בחו״ל. אותו מבנה רעיוני כמו events.js, עם פרטי הרשמה.
-// מקורות: האתר הרשמי של המירוץ, לוח AIMS (ההתאחדות הבינלאומית של המרתונים), SuperHalfs ו־UTMB World Series. נבדק: 31.12.2026
+// מקורות: האתר הרשמי של המירוץ, לוח AIMS (ההתאחדות הבינלאומית של המרתונים), SuperHalfs ו־UTMB World Series. נבדק: 02.01.2027
 // שדות: c=יעד, d=[התחלה, סיום], cat=mar|half|trail|r10 (המרחק הראשי), he/en, v=מקום, dr=זמן מהשדה, u=אתר רשמי ('' = חיפוש הרשמה בגוגל),
 //  km=מרחקים בק״מ, fee=[מ, עד] בדולרים (ערך אחד = "החל מ"), est: 's' = לפי מירוצים דומים, 'y' = לפי מחירי 2026, '' = מחיר 2027 שפורסם
 //  st=[מצב, תאריך, תאריך]: o פתוח (עד תאריך) · f ייפתח בתאריך · b הגרלה (מתאריך, עד תאריך) · r ההרשמה הרגילה נסגרה · c לבדוק באתר הרשמי
@@ -722,7 +725,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports={EVUPD:EVUPD,EVRAW
 var RUNS=[
 {c:'LCA',d:['2027-01-24'],cat:'half',he:'מרתון ניקוסיה',en:'Nicosia Marathon',v:'Nicosia',dr:'0:45',u:'https://nicosiamarathon.com',km:[42.2,21.1,10,5,1],fee:[35,60],est:'s',st:['c'],at:'2026-12-29',n:['ריצה חורפית בבירת קפריסין, פחות משעה טיסה מהבית. יש מרחקים לכולם.','A winter race in Cyprus’s capital, with a distance for everyone.']},
 {c:'PFO',d:['2027-02-27','2027-02-28'],cat:'mar',he:'מרתון קפריסין בפאפוס',en:'Cyprus Marathon Paphos',v:'Paphos',dr:'0:25',u:'https://www.cyprusmarathon.com/',km:[42.2,21.1,10,5],fee:[35,85],est:'s',st:['c'],at:'2026-12-29',n:['סוף שבוע של ריצה ליד הים בפאפוס, בסוף החורף ובטיסה קצרה.','A running weekend by the sea in Paphos, at the end of winter.']},
-{c:'MLA',d:['2027-02-28'],cat:'half',he:'מרתון מלטה',en:'Malta Marathon',v:'Mdina – Sliema',dr:'0:25',u:'https://www.maltamarathon.com',km:[42.2,21.1,5],fee:[30,80],est:'',st:['o','2027-01-15'],at:'2027-01-01',n:['מהעיר העתיקה מדינה ועד הים בסליימה, ברובו בירידה. אפשר גם ללכת את חצי המרתון.','From the old city of Mdina down to the sea in Sliema, mostly downhill. You can also walk the half.']},
+{c:'MLA',d:['2027-02-28'],cat:'half',he:'מרתון מלטה',en:'Malta Marathon',v:'Mdina – Sliema',dr:'0:25',u:'https://www.maltamarathon.com',km:[42.2,21.1,5],fee:[30,80],est:'',st:['o','2027-01-15'],at:'2027-01-02',n:['מהעיר העתיקה מדינה ועד הים בסליימה, ברובו בירידה. אפשר גם ללכת את חצי המרתון.','From the old city of Mdina down to the sea in Sliema, mostly downhill. You can also walk the half.']},
 {c:'ROM',d:['2027-02-28'],cat:'half',he:'חצי מרתון רומא–אוסטיה',en:'RomaOstia Half Marathon',v:'EUR – Ostia, Rome',dr:'0:35',u:'https://in.njuko.com/romaostia-half-marathon-20271742320997421?currentPage=select-competition',km:[21.1],fee:[45,65],est:'s',st:['o','2027-02-15'],at:'2026-12-30',n:['מתחילים ברומא ומסיימים מול הים באוסטיה. צריך Runcard ואישור רפואי, אז בודקים את התנאים לפני שנרשמים.','Starts in Rome and finishes by the sea in Ostia. You need a Runcard and a medical certificate, so check the conditions before you register.']},
 {c:'LIS',d:['2027-03-07'],cat:'half',he:'חצי מרתון ליסבון',en:'Lisbon Half Marathon',v:'25 de Abril Bridge',dr:'0:25',u:'https://www.superhalfs.com/en/',km:[21.1],fee:[50,95],est:'',st:['r'],at:'2026-12-28',n:['חצי מרתון מהיר ונופי שמתחיל על הגשר מעל נהר הטז׳ו.','A fast, scenic half that starts on the bridge over the Tagus.']},
 {c:'BCN',d:['2027-03-14'],cat:'mar',he:'מרתון ברצלונה',en:'Barcelona Marathon',v:'Passeig de Gràcia',dr:'0:25',u:'',km:[42.2],fee:[95],est:'',st:['r'],at:'2026-12-28',n:['ריצה בין האתרים הגדולים של ברצלונה, במזג אוויר נוח של מרץ.','A run past Barcelona’s landmarks in comfortable March weather.']},
@@ -731,21 +734,21 @@ var RUNS=[
 {c:'LCA',d:['2027-04-03','2027-04-04'],cat:'half',he:'מרתון לימסול',en:'Limassol Marathon',v:'Molos Park, Limassol',dr:'0:50',u:'https://www.limassolmarathon.com',km:[42.2,21.1,10,5,1],fee:[30,65],est:'',st:['o','2027-03-31'],at:'2026-12-28',n:['מסלול שטוח לאורך הים, קרוב לבית. יש גם 10, 5 וריצת ילדים, אז זה מתאים למשפחה.','A flat course along the seafront, with 10K, 5K and kids’ races too.']},
 {c:'MIL',d:['2027-04-04'],cat:'mar',he:'מרתון מילאנו',en:'Milan Marathon',v:'Corso Sempione',dr:'0:50',u:'',km:[42.2],fee:[110,130],est:'',st:['o','2027-03-31'],at:'2026-12-28',n:['מרתון שטוח ומהיר בעיר, בזמן הכי נעים בשנה במילאנו.','A flat, fast city marathon at a pleasant time of year in Milan.']},
 {c:'PAR',d:['2027-04-04'],cat:'mar',he:'מרתון פריז',en:'Paris Marathon',v:'Champs-Élysées',dr:'0:50',u:'',km:[42.2],fee:[195],est:'',st:['r'],at:'2026-12-28',n:['המהדורה ה־50 של המרתון, עם זינוק בשאנז אליזה.','The 50th edition, starting on the Champs-Élysées.']},
-{c:'MAD',d:['2027-04-04'],cat:'half',he:'חצי מרתון מדריד',en:'Madrid Half Marathon',v:'Madrid',dr:'0:25',u:'',km:[21.1],fee:[40,70],est:'s',st:['o','2027-03-21'],at:'2026-12-28',n:['חצי מרתון אביבי בבירת ספרד, קל לשלב עם סוף שבוע בעיר.','A spring half in Spain’s capital, easy to combine with a city weekend.']},
+{c:'MAD',d:['2027-04-04'],cat:'half',he:'חצי מרתון מדריד',en:'Madrid Half Marathon',v:'Madrid',dr:'0:25',u:'',km:[21.1],fee:[40,70],est:'s',st:['o','2027-03-21'],at:'2027-01-02',n:['חצי מרתון אביבי בבירת ספרד, קל לשלב עם סוף שבוע בעיר.','A spring half in Spain’s capital, easy to combine with a city weekend.']},
 {c:'BER',d:['2027-04-04'],cat:'half',he:'חצי מרתון ברלין',en:'Berlin Half Marathon',v:'Berlin',dr:'0:35',u:'https://www.superhalfs.com/en/',km:[21.1],fee:[105],est:'',st:['r'],at:'2026-12-28',n:['מסלול שטוח שעובר דרך האתרים הגדולים של ברלין.','A flat course past Berlin’s big sights.']},
 {c:'SKG',d:['2027-04-04'],cat:'mar',he:'מרתון אלכסנדר הגדול בסלוניקי',en:'Alexander the Great Marathon',v:'Thessaloniki',dr:'0:30',u:'https://atgm.gr/?lang=en',km:[42.2,10,5],fee:[29,53],est:'',st:['o','2027-03-10'],at:'2026-12-29',n:['ריצה באביב בסלוניקי, שעתיים וחצי טיסה, עם טברנות וטיילת בסוף.','A spring run in Thessaloniki, with tavernas and the seafront at the end.']},
-{c:'TFS',d:['2027-04-08','2027-04-10'],cat:'trail',he:'טנריף בלוטרייל, ריצת שטח',en:'Tenerife Bluetrail',v:'Tenerife',dr:'0:45',u:'https://tenerife.utmb.world/',km:[24,47,68],fee:[45,220],est:'s',st:['o','2027-03-10'],at:'2026-12-28',n:['ריצת שטח על אי געשי, בין הים להר הטיידה. המרחקים הארוכים, 82 ו־110 ק״מ, כבר אזלו.','Trail running on a volcanic island, between the sea and Mount Teide. The longest distances, 82K and 110K, are sold out.']},
+{c:'TFS',d:['2027-04-08','2027-04-10'],cat:'trail',he:'טנריף בלוטרייל, ריצת שטח',en:'Tenerife Bluetrail',v:'Tenerife',dr:'0:45',u:'https://tenerife.utmb.world/',km:[24,47,68],fee:[45,220],est:'s',st:['r'],at:'2027-01-02',n:['ריצת שטח על אי געשי, בין הים להר הטיידה. כל המרחקים מ־24 ק״מ ומעלה כבר מלאים.','Trail running on a volcanic island, between the sea and Mount Teide. All distances from 24K up are already full.']},
 {c:'HER',d:['2027-04-11'],cat:'mar',he:'מרתון כרתים',en:'Crete Marathon',v:'Chania',dr:'2:15',u:'https://crete-marathon.gr/en/registrations/fees/',km:[42.2,10,5],fee:[16,47],est:'',st:['o','2027-04-04'],at:'2026-12-29',n:['ריצה באביב באי, לפני עונת התיירים. חאניה נמצאת בצד השני של האי, אז שוכרים רכב.','A spring run before the tourist season. Chania is across the island, so rent a car.']},
 {c:'BEG',d:['2027-04-17','2027-04-18'],cat:'mar',he:'מרתון בלגרד',en:'Belgrade Marathon',v:'Belgrade',dr:'0:30',u:'',km:[42.2,21.1],fee:[45],est:'',st:['o','2027-03-31'],at:'2026-12-28',n:['אחד המרתונים הזולים באירופה. חצי המרתון ביום שבת והמרתון ביום ראשון.','One of Europe’s cheaper marathons: the half on Saturday, the marathon on Sunday.']},
 {c:'RHO',d:['2027-04-18'],cat:'mar',he:'מרתון רודוס',en:'Rhodes Marathon',v:'Rhodes Town',dr:'0:25',u:'https://track.myrace.gr/en/event/5969/registrations.html',km:[42.2,21.1,10,5],fee:[18,64],est:'',st:['o','2027-04-07'],at:'2026-12-30',n:['ריצה על שפת הים ברודוס, כשהאי עוד שקט ונעים.','A seaside run in Rhodes while the island is still quiet.']},
-{c:'KRK',d:['2027-04-18'],cat:'mar',he:'מרתון קרקוב',en:'Cracovia Marathon',v:'Kraków',dr:'0:25',u:'',km:[42.2],fee:[45,85],est:'s',st:['f','2027-01-04'],at:'2026-12-28',n:['ריצה בעיר עתיקה ויפה, עם מלונות ואוכל במחירים נוחים.','A run through a beautiful old city with friendly prices.']},
+{c:'KRK',d:['2027-04-18'],cat:'mar',he:'מרתון קרקוב',en:'Cracovia Marathon',v:'Kraków',dr:'0:25',u:'https://cracoviamaraton.pl/',km:[42.2],fee:[45,85],est:'s',st:['f','2027-01-04'],at:'2027-01-02',n:['ריצה בעיר עתיקה ויפה, עם מלונות ואוכל במחירים נוחים.','A run through a beautiful old city with friendly prices.']},
 {c:'VIE',d:['2027-04-18'],cat:'mar',he:'מרתון וינה',en:'Vienna City Marathon',v:'Ringstraße',dr:'0:25',u:'',km:[42.2,21.1],fee:[180],est:'',st:['r'],at:'2026-12-28',n:['מסלול מהיר שמסתיים בשדרת הרינג, בין הארמונות.','A fast course that finishes on the palace-lined Ringstraße.']},
 {c:'LON',d:['2027-04-24','2027-04-25'],cat:'mar',he:'מרתון לונדון',en:'London Marathon',v:'Greenwich – The Mall',dr:'1:00',u:'',km:[42.2],fee:[375],est:'',st:['r'],at:'2026-12-28',n:['ב־2027 המרתון נמשך יומיים, עם כ־100,000 רצים. כל אחד רץ יום אחד.','In 2027 it runs over two days with about 100,000 runners, one day each.']},
 {c:'MAD',d:['2027-04-25'],cat:'mar',he:'מרתון מדריד, רוקנרול',en:'Rock ’n’ Roll Madrid Marathon',v:'Madrid',dr:'0:25',u:'',km:[42.2,21.1],fee:[140],est:'',st:['o','2027-04-11'],at:'2026-12-28',n:['ריצה עם להקות לאורך המסלול. יש עליות, אז לא באים לכאן בשביל שיא.','A run with live bands along the course. It has hills, so not one for a record.']},
 {c:'DBV',d:['2027-04-25'],cat:'half',he:'חצי מרתון דוברובניק',en:'Dubrovnik Half Marathon',v:'Dubrovnik Old Town',dr:'0:30',u:'https://du-motion.com/races/half-marathon',km:[21.1,5],fee:[82],est:'',st:['o','2027-03-31'],at:'2026-12-30',n:['ריצה מעל הים ליד חומות העיר העתיקה.','A run above the sea beside the old city walls.']},
 {c:'ATH',d:['2027-04-25'],cat:'half',he:'חצי מרתון פוסידון באתונה',en:'Poseidon Athens Half Marathon',v:'Athens Riviera',dr:'0:45',u:'',km:[21.1],fee:[25,50],est:'s',st:['c'],at:'2026-12-30',n:['חצי מרתון לאורך הים באתונה, במרחק של שעתיים טיסה.','A half marathon along the Athens coast.']},
 {c:'PRG',d:['2027-05-02'],cat:'mar',he:'מרתון פראג',en:'Prague Marathon',v:'Old Town, Prague',dr:'0:35',u:'',km:[42.2],fee:[140],est:'',st:['r'],at:'2026-12-28',n:['ריצה על הגשרים ובעיר העתיקה, אחד המסלולים היפים באירופה.','Over the bridges and through the old town: one of Europe’s prettiest courses.']},
-{c:'GVA',d:['2027-05-08','2027-05-09'],cat:'mar',he:'מרתון ז׳נבה',en:'Geneva Marathon',v:'Lake Geneva',dr:'0:20',u:'https://www.generaligenevemarathon.com/en/marathon',km:[42.2,10,5],fee:[50,150],est:'s',st:['o','2027-05-06'],at:'2026-12-28',n:['מהכפרים אל האגם, מול הרי האלפים. חצי המרתון אזל, ולמרתון נשארו מקומות אחרונים.','From the villages to the lake, facing the Alps. The half is sold out and the marathon has its last places.']},
+{c:'GVA',d:['2027-05-08','2027-05-09'],cat:'mar',he:'מרתון ז׳נבה',en:'Geneva Marathon',v:'Lake Geneva',dr:'0:20',u:'https://www.generaligenevemarathon.com/en/marathon',km:[42.2,10,5],fee:[50,150],est:'s',st:['o','2027-05-06'],at:'2027-01-02',n:['מהכפרים אל האגם, מול הרי האלפים. חצי המרתון אזל, ולמרתון נשארו מקומות אחרונים.','From the villages to the lake, facing the Alps. The half is sold out and the marathon has its last places.']},
 {c:'RIX',d:['2027-05-15','2027-05-16'],cat:'mar',he:'מרתון ריגה',en:'Riga Marathon',v:'Riga Old Town',dr:'0:25',u:'https://www.superhalfs.com/en/',km:[42.2,21.1],fee:[90],est:'',st:['o','2027-05-15'],at:'2026-12-28',n:['עיר עתיקה קטנה, מסלול שטוח וימים ארוכים של מאי.','A small old town, a flat course and long May days.']},
 {c:'SZG',d:['2027-05-23'],cat:'mar',he:'מרתון זלצבורג',en:'Salzburg Marathon',v:'Salzburg',dr:'0:20',u:'',km:[42.2,21.1,10],fee:[110],est:'',st:['o'],at:'2026-12-28',n:['ריצה בין המבצר, הנהר והרי האלפים, וממשיכים לחופשה באגמים.','Run between the fortress, the river and the Alps, then on to the lakes.']},
 {c:'EDI',d:['2027-05-29','2027-05-30'],cat:'mar',he:'פסטיבל המרתון של אדינבורו',en:'Edinburgh Marathon Festival',v:'Potterrow, Edinburgh',dr:'0:30',u:'',km:[42.2,21.1,10,5],fee:[110],est:'',st:['o'],at:'2026-12-28',n:['סוף שבוע שלם של מירוצים, מהעיר העתיקה ועד החוף.','A whole weekend of races, from the old town out to the coast.']},
@@ -793,7 +796,7 @@ TYO:{a:1408,m:{1:1050,3:1700,9:1655},at:'2026-10-23'},
 LAX:{a:1316,m:{2:919,6:1501,7:1652},at:'2026-10-23'},
 MIL:{a:327,m:{2:175,8:521,9:430},at:'2026-10-26'},
 VIE:{a:387,m:{1:219,2:219,8:546,9:531},at:'2026-10-26'},
-MAD:{a:412,m:{1:346,2:346,8:538,9:528},at:'2026-10-25'},
+MAD:{a:411,m:{1:339,8:542,9:530},at:'2026-12-28'},
 LIS:{a:548,m:{2:375,7:732,9:743},at:'2026-10-27'},
 SOF:{a:269,m:{1:202,8:402,9:387},at:'2026-10-25'},
 PRG:{a:400,m:{2:287,8:526,9:482},at:'2026-12-24'},
@@ -803,11 +806,11 @@ WAW:{a:368,m:{2:233,8:483,9:494},at:'2026-12-24'},
 LCA:{a:203,m:{1:131,4:228,8:291},at:'2026-10-27'},
 HER:{a:356,m:{2:544,8:427,10:282},at:'2026-10-27'},
 VRN:{a:491,m:{8:608,9:562,10:343},at:'2026-10-26'},
-BOJ:{a:393,m:{6:304},at:'2026-10-20'},
+BOJ:{a:393,m:{6:303},at:'2026-12-30'},
 ZRH:{a:495,m:{1:353,7:643,8:642},at:'2026-12-29'},
-MUC:{a:537,m:{2:417,8:645,9:607},at:'2026-10-25'},
-BRU:{a:419,m:{2:341,6:539,7:661},at:'2026-10-24'},
-FRA:{a:525,m:{1:387,8:674,9:677},at:'2026-10-20'}
+MUC:{a:541,m:{2:436,8:650,9:610},at:'2026-12-29'},
+BRU:{a:453,m:{2:361,7:666,10:592},at:'2026-12-28'},
+FRA:{a:504,m:{1:389,8:681,9:669},at:'2026-12-29'}
 };
 // יעדי לואו־קוסט שעוד אין להם דף נתונים: הערכה שנתית לפי המחיר הזול בפועל מול רומא, אתונה ובודפשט (בדיקה מ־23.12.2026)
 var FAREG={PFO:220,NAP:255,VCE:300,TRN:320,KRK:310,VAR:300,RHO:290};
@@ -1343,7 +1346,7 @@ function events(q){
 // אם אין תוצאה מדויקת: מרחיבים בהדרגה ואומרים למשתמש מה הורחב
 // ---------- חיפוש אומן, עיר או אולם (מסך ההופעות). AL = כתיבים נוספים לפי cat. אומן חדש: להוסיף כאן כתיבים נפוצים
 var AL={charli:['צרלי','צארלי','שרלי','צרלי אקס סי אקס','charlie xcx','charly','чарли'],gracie:['גרייסי אייברמס','גרייסי אברהמס','gracy','грейси абрамс'],u2:['יו טו','יו 2','בונו','bono','ю2'],
- celine:['סלין','צלין דיון','seline','selin','селин дион','سيلين ديون'],bonjovi:['גון בון גובי','jon bon jovi','бон джови','بون جوفي'],bruno:['ברונו מרס','бруно марс','برونو مارس'],
+ celine:['סלין','צלין דיון','seline','selin','селин дион','سيلين ديون'],muse:['מיוס','מיוזז','ميوز','мьюз'],bonjovi:['גון בון גובי','jon bon jovi','бон джови','بون جوفي'],bruno:['ברונו מרס','бруно марс','برونو مارس'],
  harry:['הארי סטיילז','הרי סטיילס','הרי סטיילז','гарри стайлс','هاري ستايلز'],oasis:['אואסיס','אוואזיס','גלאגר','gallagher','оазис','أوايسيس'],skz:['סקיז','skz','kpop','k pop','קייפופ','קיי פופ','стрэй кидс','ستراي كيدز']};
 var FW=/^(של|הופעה|הופעות|כרטיס|כרטיסים|מופע|סיבוב|להקת|הזמרת|הזמר|concerts?|tickets?|tour|live|the|show|in|20\d\d)$/;
 function fkey(x){return String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u0591-\u05c7'"`´’‘“”׳״]/g,'').replace(/[ךםןףץ]/g,function(c){return {'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'}[c];}).replace(/[^\p{L}\p{N}]+/gu,' ').trim();}

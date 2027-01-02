@@ -104,5 +104,23 @@
 "demo",
 "end"
 ]
+},
+{
+"date": "2027-01-02",
+"slug": "utmb-one-run-three-countries",
+"title": "ריצה אחת, שלוש מדינות",
+"events": [
+"GVA-2027-08-22-trail"
+],
+"hook": "alps",
+"types": [
+"hook",
+"path",
+"facts",
+"demo",
+"demo",
+"demo",
+"end"
+]
 }
 ]
